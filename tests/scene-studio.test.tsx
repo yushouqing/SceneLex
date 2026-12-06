@@ -1,10 +1,16 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { AppStateProvider } from '@/context/AppStateProvider';
 import { SceneStudioClient } from '@/components/scene/SceneStudioClient';
-import { getSceneBySlug } from '@/data/scenes';
+import { UnitHubClient } from '@/components/atlas/UnitHubClient';
+import { getSceneBySlug, getSceneByUnitId } from '@/data/scenes';
+import { getUnitById } from '@/data/units';
 
-describe('SceneStudioClient 4-Mode Studio', () => {
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('SceneStudioClient 4-Mode Studio & Auto-Tour', () => {
   it('switches across Explore, Blind Recall, Sentence Lab, and Story & Dialogue modes', () => {
     const scene = getSceneBySlug('kitchen-vocabulary')!;
     render(
@@ -47,5 +53,45 @@ describe('SceneStudioClient 4-Mode Studio', () => {
     expect(screen.getByTestId('blind-recall-panel')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'b' });
     expect(screen.queryByTestId('blind-recall-panel')).toBeNull();
+  });
+
+  it('runs Audio Auto-Tour cleanly and stops when toggled off or switching modes', () => {
+    vi.useFakeTimers();
+    const scene = getSceneBySlug('classroom-everyday')!;
+    render(
+      <AppStateProvider>
+        <SceneStudioClient scene={scene} />
+      </AppStateProvider>
+    );
+    const tourBtn = screen.getByRole('button', { name: /全图跟读漫游/i });
+    expect(tourBtn).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(tourBtn);
+    expect(screen.getByRole('button', { name: /停止漫游跟读/i })).toHaveAttribute('aria-pressed', 'true');
+
+    act(() => {
+      vi.advanceTimersByTime(2500);
+    });
+    expect(screen.getByRole('button', { name: /停止漫游跟读/i })).toHaveAttribute('aria-pressed', 'true');
+
+    // Switching mode stops Auto-Tour cleanly
+    fireEvent.click(screen.getByRole('tab', { name: /盲测|Blind/i }));
+    expect(screen.getByRole('button', { name: /全图跟读漫游/i })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('renders UnitHubClient with live scene preview and full topic directory', () => {
+    const unit = getUnitById('academic-study')!;
+    const scene = getSceneByUnitId('academic-study')!;
+    render(
+      <AppStateProvider>
+        <UnitHubClient unit={unit} scene={scene} />
+      </AppStateProvider>
+    );
+    expect(screen.getByRole('heading', { name: /Academic Study/i })).toBeInTheDocument();
+    expect(screen.getByText(/thesis statement/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /进入 4 模式全景互动场景/i })).toHaveAttribute(
+      'href',
+      '/scenes/academic-writing-research'
+    );
   });
 });

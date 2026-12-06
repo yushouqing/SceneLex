@@ -10,8 +10,12 @@ import {
   Eye,
   Volume2,
   ArrowLeft,
+  ArrowRight,
   Check,
   Sparkles,
+  Play,
+  Square,
+  Layers,
 } from 'lucide-react';
 import { LivingSceneCanvas } from './LivingSceneCanvas';
 import { VocabDetailCard } from './VocabDetailCard';
@@ -20,6 +24,8 @@ import { SentenceGrammarLab } from './SentenceGrammarLab';
 import { StoryDialogueLab } from './StoryDialogueLab';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
+import { SCENES } from '@/data/scenes';
+import { getUnitById } from '@/data/units';
 import type { Hotspot, SceneData } from '@/types/scenelex';
 
 type StudioMode = 'explore' | 'blind' | 'sentence' | 'story';
@@ -43,8 +49,21 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
   const advancingRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Audio Auto-Tour ("全图跟读漫游")
+  const [isAutoTour, setIsAutoTour] = useState(false);
+  const autoTourTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const autoTourIndexRef = useRef(0);
+
   const selectedHotspot = scene.hotspots.find((h) => h.id === selectedId) ?? scene.hotspots[0];
   const currentBlindTarget = !blindFinished ? blindQueue[blindIdx] ?? null : null;
+
+  const stopAutoTour = useCallback(() => {
+    if (autoTourTimerRef.current) {
+      clearInterval(autoTourTimerRef.current);
+      autoTourTimerRef.current = null;
+    }
+    setIsAutoTour(false);
+  }, []);
 
   const clearPendingTimer = useCallback(() => {
     if (timerRef.current) {
@@ -54,7 +73,47 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     advancingRef.current = false;
   }, []);
 
-  useEffect(() => clearPendingTimer, [clearPendingTimer]);
+  useEffect(() => {
+    return () => {
+      clearPendingTimer();
+      if (autoTourTimerRef.current) {
+        clearInterval(autoTourTimerRef.current);
+        autoTourTimerRef.current = null;
+      }
+    };
+  }, [clearPendingTimer]);
+
+  const toggleAutoTour = useCallback(() => {
+    if (isAutoTour) {
+      stopAutoTour();
+      return;
+    }
+    if (scene.hotspots.length === 0) return;
+    clearPendingTimer();
+    setMode('explore');
+    const currentIdx = scene.hotspots.findIndex((h) => h.id === selectedId);
+    const startIdx = currentIdx >= 0 ? currentIdx : 0;
+    autoTourIndexRef.current = startIdx;
+    const first = scene.hotspots[startIdx];
+    if (first) {
+      setSelectedId(first.id);
+      speakText(first.vocab.word);
+    }
+    setIsAutoTour(true);
+    autoTourTimerRef.current = setInterval(() => {
+      const next = autoTourIndexRef.current + 1;
+      if (next >= scene.hotspots.length) {
+        stopAutoTour();
+        return;
+      }
+      autoTourIndexRef.current = next;
+      const item = scene.hotspots[next];
+      if (item) {
+        setSelectedId(item.id);
+        speakText(item.vocab.word);
+      }
+    }, 2400);
+  }, [isAutoTour, stopAutoTour, clearPendingTimer, scene.hotspots, selectedId]);
 
   const startBlindRound = useCallback(() => {
     clearPendingTimer();
@@ -116,6 +175,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
         return;
       }
 
+      stopAutoTour();
       setSelectedId(hotspot.id);
       speakText(hotspot.vocab.word);
     },
@@ -129,6 +189,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       blindIdx,
       advanceBlindQuestion,
       addToReview,
+      stopAutoTour,
     ]
   );
 
@@ -159,6 +220,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       }
       if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
+        stopAutoTour();
         if (mode === 'blind') {
           clearPendingTimer();
           setMode('explore');
@@ -189,7 +251,12 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mode, selectedHotspot, selectedId, scene.hotspots, startBlindRound, clearPendingTimer]);
+  }, [mode, selectedHotspot, selectedId, scene.hotspots, startBlindRound, clearPendingTimer, stopAutoTour]);
+
+  const currentSceneIndex = SCENES.findIndex((s) => s.slug === scene.slug);
+  const prevScene = currentSceneIndex > 0 ? SCENES[currentSceneIndex - 1] : null;
+  const nextScene = currentSceneIndex >= 0 && currentSceneIndex < SCENES.length - 1 ? SCENES[currentSceneIndex + 1] : null;
+  const parentUnit = getUnitById(scene.unitId);
 
   const masteredInScene = scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length;
   const tabs: Array<{ id: StudioMode; label: string; icon: typeof Compass }> = [
@@ -209,13 +276,27 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--color-primary)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            {locale === 'zh-TW' ? '返回 12 單元全景地圖' : '返回 12 单元全景地图'}
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[var(--text-muted)]">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 hover:text-[var(--color-primary)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              {locale === 'zh-TW' ? '12 領域全景地圖' : '12 领域全景地图'}
+            </Link>
+            {parentUnit && (
+              <>
+                <span aria-hidden="true">/</span>
+                <Link
+                  href={`/units/${parentUnit.id}`}
+                  className="inline-flex items-center gap-1 hover:text-[var(--color-primary)]"
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  Unit {parentUnit.number}: {locale === 'zh-TW' ? parentUnit.zhTW : parentUnit.zhCN}
+                </Link>
+              </>
+            )}
+          </div>
           <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
             <span
               className="rounded-md px-2 py-0.5 font-mono-code text-xs font-bold text-white"
@@ -264,6 +345,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
                 aria-selected={active}
                 onClick={() => {
                   clearPendingTimer();
+                  stopAutoTour();
                   if (tab.id === 'blind') startBlindRound();
                   setMode(tab.id);
                 }}
@@ -282,6 +364,26 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
+          <button
+            type="button"
+            aria-pressed={isAutoTour}
+            onClick={toggleAutoTour}
+            className={[
+              'inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 font-semibold transition cursor-pointer',
+              isAutoTour
+                ? 'bg-[var(--color-accent)] text-[var(--on-accent)] shadow-sm'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--color-primary)]',
+            ].join(' ')}
+          >
+            {isAutoTour ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+            {isAutoTour
+              ? locale === 'zh-TW'
+                ? '停止漫遊跟讀'
+                : '停止漫游跟读'
+              : locale === 'zh-TW'
+                ? '全圖跟讀漫遊'
+                : '全图跟读漫游'}
+          </button>
           <button
             type="button"
             onClick={() => setShowChinese((v) => !v)}
@@ -430,6 +532,48 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
           {mode === 'story' && <StoryDialogueLab scene={scene} locale={locale} />}
         </div>
       </div>
+
+      {/* Seamless 12-Domain Prev / Next Navigation Footer */}
+      <nav
+        aria-label="Adjacent learning domains"
+        className="mt-8 grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-2"
+      >
+        {prevScene ? (
+          <Link
+            href={`/scenes/${prevScene.slug}`}
+            className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 transition hover:border-[var(--color-primary)] hover:shadow-sm"
+          >
+            <ArrowLeft className="h-5 w-5 shrink-0 text-[var(--color-primary)]" />
+            <div className="min-w-0">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+                {locale === 'zh-TW' ? '上一個人生領域' : '上一个人生领域'} · {prevScene.topicCode}
+              </div>
+              <div className="truncate font-bold text-[var(--text-primary)]">
+                {prevScene.title.en} · {locale === 'zh-TW' ? prevScene.title.zhTW : prevScene.title.zhCN}
+              </div>
+            </div>
+          </Link>
+        ) : (
+          <div />
+        )}
+
+        {nextScene && (
+          <Link
+            href={`/scenes/${nextScene.slug}`}
+            className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-right transition hover:border-[var(--color-primary)] hover:shadow-sm"
+          >
+            <div className="min-w-0 flex-1">
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+                {locale === 'zh-TW' ? '下一個人生領域' : '下一个人生领域'} · {nextScene.topicCode}
+              </div>
+              <div className="truncate font-bold text-[var(--text-primary)]">
+                {nextScene.title.en} · {locale === 'zh-TW' ? nextScene.title.zhTW : nextScene.title.zhCN}
+              </div>
+            </div>
+            <ArrowRight className="h-5 w-5 shrink-0 text-[var(--color-primary)]" />
+          </Link>
+        )}
+      </nav>
     </div>
   );
 }

@@ -1,15 +1,42 @@
+import { ClassroomArtwork } from './ClassroomArtwork';
+import { PeopleRoutinesArtwork } from './PeopleRoutinesArtwork';
 import { KitchenArtwork } from './KitchenArtwork';
 import { CoffeeShopArtwork } from './CoffeeShopArtwork';
+import { ClothingWardrobeArtwork } from './ClothingWardrobeArtwork';
 import { HealthClinicArtwork } from './HealthClinicArtwork';
+import { CommunityCyberArtwork } from './CommunityCyberArtwork';
+import { AirportTravelArtwork } from './AirportTravelArtwork';
+import { JobInterviewArtwork } from './JobInterviewArtwork';
+import { WorkplaceITArtwork } from './WorkplaceITArtwork';
+import { AcademicWritingArtwork } from './AcademicWritingArtwork';
+import { RecreationHobbiesArtwork } from './RecreationHobbiesArtwork';
 
 export function SceneArtwork({ sceneId }: { sceneId: string }) {
   switch (sceneId) {
+    case 'unit-01-classroom':
+      return <ClassroomArtwork />;
+    case 'unit-02-people':
+      return <PeopleRoutinesArtwork />;
     case 'unit-03-kitchen':
       return <KitchenArtwork />;
     case 'unit-04-coffee-shop':
       return <CoffeeShopArtwork />;
+    case 'unit-05-clothing':
+      return <ClothingWardrobeArtwork />;
     case 'unit-06-health-insurance':
       return <HealthClinicArtwork />;
+    case 'unit-07-community':
+      return <CommunityCyberArtwork />;
+    case 'unit-08-transportation':
+      return <AirportTravelArtwork />;
+    case 'unit-09-job-search':
+      return <JobInterviewArtwork />;
+    case 'unit-10-workplace':
+      return <WorkplaceITArtwork />;
+    case 'unit-11-academic':
+      return <AcademicWritingArtwork />;
+    case 'unit-12-recreation':
+      return <RecreationHobbiesArtwork />;
     default:
       return <KitchenArtwork />;
   }
