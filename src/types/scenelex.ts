@@ -161,6 +161,13 @@ export interface DailyRecord {
   total: number;
 }
 
+export type StudyTrack = 'all' | 'k12' | 'exam' | 'abroad';
+
+export interface MistakeEntry {
+  count: number;
+  lastMissed: string;
+}
+
 export interface UserState {
   version: 1;
   locale: Locale;
@@ -170,6 +177,9 @@ export interface UserState {
   masteredWordIds: string[];
   cards: Record<string, StoredCard>;
   dailyRecords: Record<string, DailyRecord>;
+  studyTrack?: StudyTrack;
+  soundEnabled?: boolean;
+  mistakes?: Record<string, MistakeEntry>;
 }
 
 export interface DailyChallengeData {

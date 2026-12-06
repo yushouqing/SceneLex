@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Volume2, BookmarkPlus, CheckCircle2, KeyRound, GraduationCap, ExternalLink } from 'lucide-react';
+import { Volume2, BookmarkPlus, CheckCircle2, KeyRound, GraduationCap, ExternalLink, Lightbulb } from 'lucide-react';
 import { speakText } from '@/lib/speech';
+import { getPhonicsBreakdown } from '@/lib/phonics';
 import type { Hotspot, Locale } from '@/types/scenelex';
 
 interface VocabDetailCardProps {
@@ -27,6 +28,7 @@ export function VocabDetailCard({
   const { vocab } = hotspot;
   const meaning = locale === 'zh-TW' ? vocab.zhTW : vocab.zhCN;
   const exampleZh = locale === 'zh-TW' ? vocab.example.zhTW : vocab.example.zhCN;
+  const phonics = getPhonicsBreakdown(vocab.word, vocab.ipa);
 
   return (
     <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm">
@@ -47,6 +49,27 @@ export function VocabDetailCard({
             <p className="font-mono-code text-xs text-[var(--text-muted)]">
               {vocab.ipa} · {vocab.partOfSpeech}
             </p>
+            {phonics.syllableCount > 1 && (
+              <div
+                aria-label="Syllable stress breakdown"
+                className="mt-1 inline-flex flex-wrap items-center gap-0.5 rounded-md bg-[var(--bg-muted)] px-2 py-0.5 font-mono-code text-[11px] text-[var(--text-muted)]"
+              >
+                {phonics.chunks.map((c, idx) => (
+                  <span key={idx} className="inline-flex items-center">
+                    {idx > 0 && <span className="mx-0.5 opacity-50">·</span>}
+                    <span
+                      className={
+                        c.stressed
+                          ? 'rounded bg-[var(--color-primary-soft)] px-1 font-extrabold text-[var(--color-primary)] uppercase'
+                          : ''
+                      }
+                    >
+                      {c.text}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -84,6 +107,14 @@ export function VocabDetailCard({
             </span>
           ))}
       </div>
+
+      {/* Visual Mnemonic / Spelling Hook */}
+      {phonics.tip && (
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+          <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <span>{locale === 'zh-TW' ? phonics.tip.zhTW : phonics.tip.zhCN}</span>
+        </div>
+      )}
 
       {/* Meaning */}
       <div className="mt-4">

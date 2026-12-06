@@ -68,6 +68,146 @@ body {
   outline-offset: 2px;
 }
 
+/* ===== Living Ambient World Micro-Animations (GPU-composited) ===== */
+@keyframes sceneFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes sceneTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes sceneSteam {
+  0% { transform: translateY(8px); opacity: 0; }
+  35% { opacity: 0.65; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
+
+@keyframes sceneWave {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(14px); }
+}
+
+@keyframes sceneFlicker {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes hotspotSonar {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes hotspotBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.12); }
+  70% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+.ambient-float {
+  animation: sceneFloat 5.5s ease-in-out infinite;
+}
+
+.ambient-twinkle {
+  animation: sceneTwinkle 3.2s ease-in-out infinite;
+}
+
+.ambient-steam {
+  animation: sceneSteam 3.6s ease-out infinite;
+}
+
+.ambient-wave {
+  animation: sceneWave 6s ease-in-out infinite;
+}
+
+.ambient-flicker {
+  animation: sceneFlicker 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-sonar {
+  animation: hotspotSonar 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop {
+  animation: hotspotBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-shake {
+  animation: wrongShake 0.35s ease-in-out;
+}
+
+/* Silhouette Recall (Brain-Science Active Mental Imagery Retrieval) */
+.scene-silhouette-active [data-scene-object="true"] {
+  filter: brightness(0.08) contrast(2.2) saturate(0);
+  transition: filter 0.35s ease;
+}
+
+.scene-silhouette-active [data-scene-object="true"][data-revealed="true"] {
+  filter: none;
+}
+
+/* ===== 3D Perspective & Physical Flip Utilities ===== */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* ===== Print-Ready A4 Study Sheet Styles (Zero-Backend Teaching Aid) ===== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  body.printing-study-sheet > *:not(#scenelex-print-root) {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

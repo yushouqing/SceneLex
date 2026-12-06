@@ -13,10 +13,22 @@ import { RecreationHobbiesArtwork } from './RecreationHobbiesArtwork';
 import { TopicVisualBoardArtwork } from './TopicVisualBoardArtwork';
 import { TOPIC_VISUALS } from '@/data/scenes';
 
-export function SceneArtwork({ sceneId }: { sceneId: string }) {
+export interface SceneArtworkProps {
+  sceneId: string;
+  parallax?: { x: number; y: number };
+  revealedIds?: Set<string>;
+}
+
+export function SceneArtwork({ sceneId, parallax, revealedIds }: SceneArtworkProps) {
   const topicVisual = TOPIC_VISUALS[sceneId];
   if (topicVisual) {
-    return <TopicVisualBoardArtwork visual={topicVisual} />;
+    return (
+      <TopicVisualBoardArtwork
+        visual={topicVisual}
+        parallax={parallax}
+        revealedIds={revealedIds}
+      />
+    );
   }
 
   switch (sceneId) {

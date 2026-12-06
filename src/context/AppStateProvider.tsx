@@ -20,19 +20,27 @@ import {
   updateDailyStreak,
 } from '@/lib/fsrs-store';
 import { getTodayDateString } from '@/lib/daily-challenge';
+import { setSoundEffectsEnabled } from '@/lib/sound-fx';
 import { getVocabById } from '@/data/scenes';
-import type { DailyRecord, Locale, UserState } from '@/types/scenelex';
+import type { DailyRecord, Locale, MistakeEntry, StudyTrack, UserState } from '@/types/scenelex';
 
 interface AppStateContextValue {
   state: UserState;
   hydrated: boolean;
   locale: Locale;
+  studyTrack: StudyTrack;
+  soundEnabled: boolean;
+  mistakes: Record<string, MistakeEntry>;
   dueReviewIds: string[];
   masteredSet: Set<string>;
   setLocale: (locale: Locale) => void;
+  setStudyTrack: (track: StudyTrack) => void;
+  toggleSound: () => void;
   toggleTheme: () => void;
   markMastered: (vocabId: string, sceneSlug?: string) => void;
   addToReview: (vocabId: string) => void;
+  recordMistake: (vocabId: string) => void;
+  clearMistake: (vocabId: string) => void;
   rateReview: (vocabId: string, rating: 1 | 2 | 3 | 4) => void;
   recordDailyResult: (record: DailyRecord) => void;
   replaceState: (next: UserState) => void;
@@ -47,12 +55,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const loaded = loadUserState();
     setState(loaded);
+    setSoundEffectsEnabled(loaded.soundEnabled ?? true);
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
     saveUserState(state);
+    setSoundEffectsEnabled(state.soundEnabled ?? true);
     if (typeof document !== 'undefined') {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
       document.documentElement.lang = state.locale;
@@ -61,6 +71,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const setLocale = useCallback((locale: Locale) => {
     setState((prev) => ({ ...prev, locale }));
+  }, []);
+
+  const setStudyTrack = useCallback((studyTrack: StudyTrack) => {
+    setState((prev) => ({ ...prev, studyTrack }));
+  }, []);
+
+  const toggleSound = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      soundEnabled: !(prev.soundEnabled ?? true),
+    }));
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -79,6 +100,32 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const addToReview = useCallback((vocabId: string) => {
     setState((prev) => enqueueForReview(prev, vocabId, new Date()));
+  }, []);
+
+  const recordMistake = useCallback((vocabId: string) => {
+    setState((prev) => {
+      const enqueued = enqueueForReview(prev, vocabId, new Date());
+      const existing = enqueued.mistakes?.[vocabId];
+      return {
+        ...enqueued,
+        mistakes: {
+          ...(enqueued.mistakes ?? {}),
+          [vocabId]: {
+            count: (existing?.count ?? 0) + 1,
+            lastMissed: new Date().toISOString(),
+          },
+        },
+      };
+    });
+  }, []);
+
+  const clearMistake = useCallback((vocabId: string) => {
+    setState((prev) => {
+      if (!prev.mistakes || !prev.mistakes[vocabId]) return prev;
+      const nextMistakes = { ...prev.mistakes };
+      delete nextMistakes[vocabId];
+      return { ...prev, mistakes: nextMistakes };
+    });
   }, []);
 
   const rateReview = useCallback((vocabId: string, rating: 1 | 2 | 3 | 4) => {
@@ -110,18 +157,28 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [state]
   );
   const masteredSet = useMemo(() => new Set(state.masteredWordIds), [state.masteredWordIds]);
+  const studyTrack: StudyTrack = state.studyTrack ?? 'all';
+  const soundEnabled = state.soundEnabled ?? true;
+  const mistakes = useMemo(() => state.mistakes ?? {}, [state.mistakes]);
 
   const value = useMemo<AppStateContextValue>(
     () => ({
       state,
       hydrated,
       locale: state.locale,
+      studyTrack,
+      soundEnabled,
+      mistakes,
       dueReviewIds,
       masteredSet,
       setLocale,
+      setStudyTrack,
+      toggleSound,
       toggleTheme,
       markMastered,
       addToReview,
+      recordMistake,
+      clearMistake,
       rateReview,
       recordDailyResult,
       replaceState,
@@ -129,12 +186,19 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [
       state,
       hydrated,
+      studyTrack,
+      soundEnabled,
+      mistakes,
       dueReviewIds,
       masteredSet,
       setLocale,
+      setStudyTrack,
+      toggleSound,
       toggleTheme,
       markMastered,
       addToReview,
+      recordMistake,
+      clearMistake,
       rateReview,
       recordDailyResult,
       replaceState,

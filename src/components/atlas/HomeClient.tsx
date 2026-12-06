@@ -1,18 +1,87 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, CalendarCheck, Sparkles, Volume2, BookMarked, Layers, Compass } from 'lucide-react';
+import {
+  ArrowRight,
+  CalendarCheck,
+  Sparkles,
+  Volume2,
+  BookMarked,
+  Layers,
+  Compass,
+  GraduationCap,
+  Plane,
+  Backpack,
+} from 'lucide-react';
 import { SCENES, getAllVocab } from '@/data/scenes';
 import { TOTAL_TOPICS, UNITS } from '@/data/units';
 import { GlobalSearchBar } from '@/components/atlas/GlobalSearchBar';
 import { MasteryAtlasGrid } from '@/components/atlas/MasteryAtlasGrid';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
 import { useAppState } from '@/context/AppStateProvider';
+import type { StudyTrack } from '@/types/scenelex';
+
+const TRACK_META: Record<
+  StudyTrack,
+  {
+    labelCN: string;
+    labelTW: string;
+    hintCN: string;
+    hintTW: string;
+    links: Array<{ slug: string; title: string }>;
+  }
+> = {
+  all: {
+    labelCN: '全部全景学习',
+    labelTW: '全部全景學習',
+    hintCN: '完整覆盖 12 大人生领域 × 168 主题，支持 2.5D 视差、3D 立体实景、听写与 A4 打印。',
+    hintTW: '完整覆蓋 12 大人生領域 × 168 主題，支援 2.5D 視差、3D 立體實景、聽寫與 A4 列印。',
+    links: [
+      { slug: 'kitchen-vocabulary', title: '3.6 厨房全景' },
+      { slug: 'the-universe-astronomy', title: '11.10 浩瀚宇宙' },
+      { slug: 'coffee-shop-menu', title: '4.12 咖啡点单' },
+    ],
+  },
+  k12: {
+    labelCN: 'K12 启蒙与新课标',
+    labelTW: 'K12 啟蒙與課綱',
+    hintCN: '精选 A1–A2 日常高频、校园、动植物与自然拼读音节主题，支持一键打印空白默写卷。',
+    hintTW: '精選 A1–A2 日常高頻、校園、動植物與自然拼讀音節主題，支援一鍵列印空白默寫卷。',
+    links: [
+      { slug: 'meeting-and-greeting', title: '1.1 见面问候' },
+      { slug: 'fruit-market', title: '4.2 水果市场' },
+      { slug: 'marine-amphibians-reptiles', title: '11.13 海洋生物' },
+    ],
+  },
+  exam: {
+    labelCN: '中高考 / 四六级 Core 3000',
+    labelTW: '升學考試 Core 3000',
+    hintCN: '紧扣牛津 Core 3000 核心词、微语法易错介词、听写拼词本与错题专项强化。',
+    hintTW: '緊扣牛津 Core 3000 核心詞、微語法易錯介系詞、聽寫拼詞本與錯題專項強化。',
+    links: [
+      { slug: 'classroom-everyday', title: '1.4 校园生存' },
+      { slug: 'energy-and-environment', title: '11.17 能源环保' },
+      { slug: 'academic-writing-research', title: '11.2 学术写作' },
+    ],
+  },
+  abroad: {
+    labelCN: '出国留学 / 职场生存 AWL',
+    labelTW: '海外留學 / 職場實戰 AWL',
+    hintCN: '直击租房、医保看病、机场通关、外企面试、IT 办公与 AWL 学术研究高频场景。',
+    hintTW: '直擊租屋、醫保看病、機場通關、外商面試、IT 辦公與 AWL 學術研究高頻場景。',
+    links: [
+      { slug: 'health-insurance-clinic', title: '6.12 医疗保险' },
+      { slug: 'airport-travel-hub', title: '8.9 国际机场' },
+      { slug: 'job-interview-soft-skills', title: '9.9 英文面试' },
+    ],
+  },
+};
 
 export function HomeClient() {
-  const { locale } = useAppState();
+  const { locale, studyTrack, setStudyTrack } = useAppState();
   const isTW = locale === 'zh-TW';
   const liveVocabCount = getAllVocab().length;
+  const activeTrack = TRACK_META[studyTrack];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -121,6 +190,61 @@ export function HomeClient() {
       {/* Instant Bilingual Search */}
       <section className="mt-8" aria-label="Bilingual search">
         <GlobalSearchBar />
+      </section>
+
+      {/* Student Study-Aid Track Switcher (K12 / Exam / Study Abroad) */}
+      <section
+        aria-label="Study tracks"
+        className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-sm sm:p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                ['all', Compass],
+                ['k12', Backpack],
+                ['exam', GraduationCap],
+                ['abroad', Plane],
+              ] as Array<[StudyTrack, typeof Compass]>
+            ).map(([trackId, Icon]) => {
+              const selected = studyTrack === trackId;
+              const info = TRACK_META[trackId];
+              return (
+                <button
+                  key={trackId}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setStudyTrack(trackId)}
+                  className={[
+                    'inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold transition cursor-pointer',
+                    selected
+                      ? 'bg-[var(--color-primary)] text-[var(--on-primary)] shadow-sm'
+                      : 'bg-[var(--bg-muted)] text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+                  ].join(' ')}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {isTW ? info.labelTW : info.labelCN}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {activeTrack.links.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/scenes/${item.slug}`}
+                className="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-[var(--color-primary-soft)] px-2.5 text-[11px] font-bold text-[var(--color-primary)] hover:underline"
+              >
+                {item.title}
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            ))}
+          </div>
+        </div>
+        <p className="mt-2.5 text-xs text-[var(--text-muted)]">
+          {isTW ? activeTrack.hintTW : activeTrack.hintCN}
+        </p>
       </section>
 
       {/* Full 12-Unit × 168-Topic Visual Mastery Atlas (All 12 Live!) */}
