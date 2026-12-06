@@ -23,8 +23,8 @@ export function HomeClient() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-bold text-[var(--color-primary)]">
               <Sparkles className="h-3.5 w-3.5" />
               {isTW
-                ? '12 大人生領域全數上線 · 100% 免費公益 · 免登入 · 零廣告'
-                : '12 大人生领域全数上线 · 100% 免费公益 · 免登录 · 零广告'}
+                ? `12 大領域 × ${TOTAL_TOPICS} 主題全數上線 · 100% 免費公益 · 免登入 · 零廣告`
+                : `12 大领域 × ${TOTAL_TOPICS} 主题全数上线 · 100% 免费公益 · 免登录 · 零广告`}
             </span>
 
             <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-[var(--text-primary)] sm:text-5xl">
@@ -71,16 +71,18 @@ export function HomeClient() {
             <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-5 text-xs">
               <div>
                 <div className="font-mono-code text-lg font-bold text-[var(--color-primary)]">
-                  {SCENES.length} / {UNITS.length}
+                  {SCENES.length} / {TOTAL_TOPICS}
                 </div>
                 <div className="text-[var(--text-muted)]">
-                  {isTW ? '全領域互動場景已上線' : '全领域互动场景已上线'}
+                  {isTW ? '12 領域全主題互動上線' : '12 领域全主题互动上线'}
                 </div>
               </div>
               <div>
-                <div className="font-mono-code text-lg font-bold text-[var(--color-accent)]">{liveVocabCount}</div>
+                <div className="font-mono-code text-lg font-bold text-[var(--color-accent)]">
+                  {liveVocabCount.toLocaleString()}
+                </div>
                 <div className="text-[var(--text-muted)]">
-                  {isTW ? '精製雙軌互動詞條' : '精制双轨互动词条'}
+                  {isTW ? '雙軌互動實景詞條' : '双轨互动实景词条'}
                 </div>
               </div>
               <div>

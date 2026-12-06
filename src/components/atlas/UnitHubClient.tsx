@@ -10,8 +10,10 @@ import {
   Volume2,
   Compass,
   Layers,
+  Star,
 } from 'lucide-react';
 import { UNITS } from '@/data/units';
+import { getSceneBySlug, getScenesByUnitId, isFlagshipScene } from '@/data/scenes';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
@@ -26,9 +28,19 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
   const { locale, masteredSet } = useAppState();
   const isTW = locale === 'zh-TW';
 
-  const masteredCount = scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length;
-  const totalWords = scene.hotspots.length;
-  const pct = totalWords > 0 ? Math.round((masteredCount / totalWords) * 100) : 0;
+  const unitScenes = getScenesByUnitId(unit.id);
+  const firstTopicScene = unitScenes[0] ?? scene;
+
+  // Unit-wide mastery across EVERY topic inside this unit
+  const totalUnitWords = unitScenes.reduce((sum, s) => sum + s.hotspots.length, 0);
+  const masteredUnitWords = unitScenes.reduce(
+    (sum, s) => sum + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
+    0
+  );
+  const completedTopicsCount = unitScenes.filter(
+    (s) => s.hotspots.length > 0 && s.hotspots.every((h) => masteredSet.has(h.vocab.id))
+  ).length;
+  const pct = totalUnitWords > 0 ? Math.round((masteredUnitWords / totalUnitWords) * 100) : 0;
 
   const unitIdx = UNITS.findIndex((u) => u.id === unit.id);
   const prevUnit = unitIdx > 0 ? UNITS[unitIdx - 1] : null;
@@ -60,9 +72,9 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
             >
               Unit {unit.number} / 12
             </span>
-            <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--bg-muted)] px-2.5 py-1 font-mono-code text-xs font-semibold text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--color-primary-soft)] px-2.5 py-1 font-mono-code text-xs font-bold text-[var(--color-primary)]">
               <Layers className="h-3.5 w-3.5" />
-              {unit.topics.length} {isTW ? '結構化主題' : '结构化主题'}
+              {unitScenes.length} / {unit.topics.length} {isTW ? '主題全數可互動' : '主题全数可互动'}
             </span>
           </div>
 
@@ -77,14 +89,16 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
             {isTW ? unit.summary.zhTW : unit.summary.zhCN}
           </p>
 
-          {/* Progress Bar */}
+          {/* Unit-Wide Mastery Bar */}
           <div className="mt-5 rounded-2xl bg-[var(--bg-muted)] p-4">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="text-[var(--text-primary)]">
-                {isTW ? '本領域互動掌握度' : '本领域互动掌握度'}
+                {isTW
+                  ? `全單元掌握進度（已完成 ${completedTopicsCount}/${unit.topics.length} 主題）`
+                  : `全单元掌握进度（已完成 ${completedTopicsCount}/${unit.topics.length} 主题）`}
               </span>
               <span className="font-mono-code text-[var(--color-primary)]">
-                {masteredCount} / {totalWords} ({pct}%)
+                {masteredUnitWords} / {totalUnitWords} ({pct}%)
               </span>
             </div>
             <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-card)]">
@@ -97,17 +111,26 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href={`/scenes/${scene.slug}`}
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--color-primary)] px-6 text-sm font-bold text-[var(--on-primary)] shadow-md transition hover:opacity-95"
+              href={`/scenes/${firstTopicScene.slug}`}
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--color-primary)] px-5 text-sm font-bold text-[var(--on-primary)] shadow-md transition hover:opacity-95"
             >
               <Compass className="h-4 w-4" />
-              {isTW ? '進入 4 模式全景互動場景' : '进入 4 模式全景互动场景'}
+              {isTW ? `從 ${firstTopicScene.topicCode} 依序開始學` : `从 ${firstTopicScene.topicCode} 依序开始学`}
               <ArrowRight className="h-4 w-4" />
             </Link>
+            {firstTopicScene.slug !== scene.slug && (
+              <Link
+                href={`/scenes/${scene.slug}`}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-4 text-sm font-bold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+              >
+                <Star className="h-4 w-4 text-amber-500" />
+                {isTW ? `直達王牌全景 ${scene.topicCode}` : `直达王牌全景 ${scene.topicCode}`}
+              </Link>
+            )}
           </div>
         </div>
 
-        {/* Interactive SVG Scene Preview Card */}
+        {/* Interactive SVG Flagship Scene Preview Card */}
         <div className="lg:col-span-6">
           <Link
             href={`/scenes/${scene.slug}`}
@@ -136,15 +159,114 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
         </div>
       </header>
 
-      {/* Instant Audio Vocabulary Preview Strip */}
+      {/* Complete Interactive Unit Topic Directory — ALL Topics Live & Clickable */}
+      <section aria-labelledby="unit-topics-heading" className="mt-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
+              100% Interactive Unit Curriculum · {unit.topics.length} Live Topics
+            </span>
+            <h2 id="unit-topics-heading" className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
+              {isTW
+                ? `本單元全部 ${unit.topics.length} 個專業互動主題（任選即學）`
+                : `本单元全部 ${unit.topics.length} 个专业互动主题（任选即学）`}
+            </h2>
+          </div>
+          <span className="rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
+            {isTW
+              ? `共 ${totalUnitWords} 個雙軌互動詞條 · 含微語法與實戰對話`
+              : `共 ${totalUnitWords} 个双轨互动词条 · 含微语法与实战对话`}
+          </span>
+        </div>
+
+        <ol className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {unit.topics.map((topic) => {
+            const topicScene = topic.liveSceneSlug ? getSceneBySlug(topic.liveSceneSlug) : undefined;
+            const topicTotal = topicScene ? topicScene.hotspots.length : 0;
+            const topicMastered = topicScene
+              ? topicScene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length
+              : 0;
+            const isComplete = topicTotal > 0 && topicMastered === topicTotal;
+            const flagship = Boolean(topic.liveSceneSlug && isFlagshipScene(topic.liveSceneSlug));
+
+            return (
+              <li key={topic.code}>
+                <Link
+                  href={`/scenes/${topic.liveSceneSlug ?? scene.slug}`}
+                  className={[
+                    'group flex h-full flex-col justify-between gap-2.5 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:shadow-md',
+                    flagship
+                      ? 'border-2 border-[var(--color-primary)] bg-[var(--color-primary-soft)]'
+                      : 'border border-[var(--border-subtle)] bg-[var(--bg-muted)]/45 hover:border-[var(--color-primary)] hover:bg-[var(--bg-card)]',
+                  ].join(' ')}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 font-mono-code text-[11px] font-bold">
+                        <span
+                          className="rounded-md px-1.5 py-0.5 text-white"
+                          style={{ backgroundColor: unit.color }}
+                        >
+                          {topic.code}
+                        </span>
+                        {flagship && (
+                          <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                            <Star className="h-2.5 w-2.5" />
+                            {isTW ? '王牌全景' : '王牌全景'}
+                          </span>
+                        )}
+                        {topic.isStory && (
+                          <span className="inline-flex items-center gap-0.5 rounded-md bg-[var(--bg-card)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--color-accent)]">
+                            <BookOpen className="h-2.5 w-2.5" />
+                            {isTW ? '壓軸故事' : '压轴故事'}
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-1.5 text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--color-primary)]">
+                        {topic.en}
+                      </div>
+                      <div className="text-xs text-[var(--text-muted)]">
+                        {isTW ? topic.zhTW : topic.zhCN}
+                      </div>
+                    </div>
+                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--color-primary)]" />
+                  </div>
+
+                  {/* Per-topic mastery pill */}
+                  <div className="flex items-center justify-between border-t border-[var(--border-subtle)]/70 pt-2 text-[11px]">
+                    <span className="text-[var(--text-muted)]">
+                      {isTW ? '圖解點讀 · 盲測 · 語法 · 對話' : '图解点读 · 盲测 · 语法 · 对话'}
+                    </span>
+                    <span
+                      className={[
+                        'inline-flex items-center gap-1 font-mono-code font-bold',
+                        isComplete
+                          ? 'text-green-600 dark:text-green-400'
+                          : topicMastered > 0
+                            ? 'text-[var(--color-primary)]'
+                            : 'text-[var(--text-muted)]',
+                      ].join(' ')}
+                    >
+                      {isComplete && <Check className="h-3 w-3" />}
+                      {topicMastered}/{topicTotal}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* Instant Audio Flagship Vocabulary Preview Strip */}
       <section aria-labelledby="unit-vocab-heading" className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
-              Dual-Track Vocabulary Preview · {totalWords} Items
+              Flagship Scene Preview · {scene.topicCode} ({scene.hotspots.length} Items)
             </span>
             <h2 id="unit-vocab-heading" className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
-              {isTW ? '本領域核心雙軌詞表（點擊即聽發音）' : '本领域核心双轨词表（点击即听发音）'}
+              {isTW ? '本單元王牌全景詞表速覽（點擊即聽發音）' : '本单元王牌全景词表速览（点击即听发音）'}
             </h2>
           </div>
           <Link
@@ -209,71 +331,6 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
             );
           })}
         </div>
-      </section>
-
-      {/* Complete Structured Unit Topic Roadmap */}
-      <section aria-labelledby="unit-topics-heading" className="mt-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
-              Structured Curriculum Directory
-            </span>
-            <h2 id="unit-topics-heading" className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
-              {isTW ? `本單元全部 ${unit.topics.length} 個學習主題` : `本单元全部 ${unit.topics.length} 个学习主题`}
-            </h2>
-          </div>
-          <span className="rounded-full bg-[var(--bg-muted)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]">
-            {isTW ? '含壓軸情境故事與微語法' : '含压轴情境故事与微语法'}
-          </span>
-        </div>
-
-        <ol className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {unit.topics.map((topic) => (
-            <li key={topic.code}>
-              {topic.liveSceneSlug ? (
-                <Link
-                  href={`/scenes/${topic.liveSceneSlug}`}
-                  className="flex h-full items-center justify-between gap-2 rounded-2xl border-2 border-[var(--color-primary)] bg-[var(--color-primary-soft)] p-3.5 transition hover:shadow-sm"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 font-mono-code text-[11px] font-bold text-[var(--color-primary)]">
-                      <span>{topic.code}</span>
-                      <span>·</span>
-                      <span>{isTW ? '王牌全景互動場景' : '王牌全景互动场景'}</span>
-                    </div>
-                    <div className="mt-0.5 truncate text-sm font-bold text-[var(--text-primary)]">
-                      {topic.en}
-                    </div>
-                    <div className="truncate text-xs text-[var(--text-muted)]">
-                      {isTW ? topic.zhTW : topic.zhCN}
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />
-                </Link>
-              ) : (
-                <div className="flex h-full items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)]/60 p-3.5">
-                  <div className="min-w-0">
-                    <div className="font-mono-code text-[11px] font-semibold text-[var(--text-muted)]">
-                      {topic.code}
-                    </div>
-                    <div className="mt-0.5 truncate text-sm font-semibold text-[var(--text-primary)]">
-                      {topic.en}
-                    </div>
-                    <div className="truncate text-xs text-[var(--text-muted)]">
-                      {isTW ? topic.zhTW : topic.zhCN}
-                    </div>
-                  </div>
-                  {topic.isStory && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--bg-card)] px-2 py-1 text-[10px] font-semibold text-[var(--color-accent)]">
-                      <BookOpen className="h-3 w-3" />
-                      Story
-                    </span>
-                  )}
-                </div>
-              )}
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* Prev / Next Domain Switcher */}

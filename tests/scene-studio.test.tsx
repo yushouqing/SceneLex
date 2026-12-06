@@ -79,7 +79,7 @@ describe('SceneStudioClient 4-Mode Studio & Auto-Tour', () => {
     expect(screen.getByRole('button', { name: /全图跟读漫游/i })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('renders UnitHubClient with live scene preview and full topic directory', () => {
+  it('renders UnitHubClient with ALL unit topics clickable and live', () => {
     const unit = getUnitById('academic-study')!;
     const scene = getSceneByUnitId('academic-study')!;
     render(
@@ -89,9 +89,28 @@ describe('SceneStudioClient 4-Mode Studio & Auto-Tour', () => {
     );
     expect(screen.getByRole('heading', { name: /Academic Study/i })).toBeInTheDocument();
     expect(screen.getByText(/thesis statement/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /进入 4 模式全景互动场景/i })).toHaveAttribute(
-      'href',
-      '/scenes/academic-writing-research'
+    // Every single one of the 18 topics in Unit 11 must have a live link
+    for (const topic of unit.topics) {
+      const links = screen.getAllByRole('link').filter(
+        (el) => el.getAttribute('href') === `/scenes/${topic.liveSceneSlug}`
+      );
+      expect(links.length, `Missing live link for ${topic.code} ${topic.en}`).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('renders a newly authored Topic Visual Board scene (11.10 The Universe) across all 4 modes', () => {
+    const scene = getSceneBySlug('the-universe-astronomy')!;
+    expect(scene).toBeDefined();
+    render(
+      <AppStateProvider>
+        <SceneStudioClient scene={scene} />
+      </AppStateProvider>
     );
+    expect(screen.getByRole('heading', { name: /The Universe & Space Exploration/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^solar system$/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /拼句|Sentence/i }));
+    expect(screen.getByTestId('sentence-grammar-lab')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /故事|Story/i }));
+    expect(screen.getByTestId('story-dialogue-lab')).toBeInTheDocument();
   });
 });

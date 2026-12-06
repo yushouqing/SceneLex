@@ -10,8 +10,15 @@ import { JobInterviewArtwork } from './JobInterviewArtwork';
 import { WorkplaceITArtwork } from './WorkplaceITArtwork';
 import { AcademicWritingArtwork } from './AcademicWritingArtwork';
 import { RecreationHobbiesArtwork } from './RecreationHobbiesArtwork';
+import { TopicVisualBoardArtwork } from './TopicVisualBoardArtwork';
+import { TOPIC_VISUALS } from '@/data/scenes';
 
 export function SceneArtwork({ sceneId }: { sceneId: string }) {
+  const topicVisual = TOPIC_VISUALS[sceneId];
+  if (topicVisual) {
+    return <TopicVisualBoardArtwork visual={topicVisual} />;
+  }
+
   switch (sceneId) {
     case 'unit-01-classroom':
       return <ClassroomArtwork />;

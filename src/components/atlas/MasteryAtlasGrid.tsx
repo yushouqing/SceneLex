@@ -10,9 +10,16 @@ import {
   Sparkles,
   Layers,
   Award,
+  Star,
 } from 'lucide-react';
 import { UNITS, TOTAL_TOPICS } from '@/data/units';
-import { SCENES, getSceneByUnitId } from '@/data/scenes';
+import {
+  SCENES,
+  getSceneBySlug,
+  getSceneByUnitId,
+  getScenesByUnitId,
+  isFlagshipScene,
+} from '@/data/scenes';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
 import { useAppState } from '@/context/AppStateProvider';
 
@@ -24,15 +31,15 @@ export function MasteryAtlasGrid() {
   const [expandedUnitId, setExpandedUnitId] = useState<string | null>(null);
   const [category, setCategory] = useState<AtlasCategory>('all');
 
-  // Global 12-domain mastery stats
+  // Global 12-domain × 168-topic mastery stats
   const totalInteractiveWords = SCENES.reduce((acc, s) => acc + s.hotspots.length, 0);
   const totalMasteredWords = SCENES.reduce(
     (acc, s) => acc + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
     0
   );
   const litDomainsCount = UNITS.filter((u) => {
-    const scene = getSceneByUnitId(u.id);
-    return scene ? scene.hotspots.some((h) => masteredSet.has(h.vocab.id)) : false;
+    const unitScenes = getScenesByUnitId(u.id);
+    return unitScenes.some((s) => s.hotspots.some((h) => masteredSet.has(h.vocab.id)));
   }).length;
   const globalPct =
     totalInteractiveWords > 0 ? Math.round((totalMasteredWords / totalInteractiveWords) * 100) : 0;
@@ -57,15 +64,15 @@ export function MasteryAtlasGrid() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
-            Visual Mastery Atlas · 12 / 12 Live Domains × {TOTAL_TOPICS} Topics
+            Visual Mastery Atlas · 12 / 12 Domains × {SCENES.length} / {TOTAL_TOPICS} Live Topics
           </span>
           <h2 id="atlas-heading" className="mt-1 font-display text-3xl font-bold text-[var(--text-primary)]">
             {isTW ? '12 大人生領域全景互動圖譜' : '12 大人生领域全景互动图谱'}
           </h2>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             {isTW
-              ? '12 大領域全數配備原創互動矢量場景（點讀・漫遊・盲測・微語法・故事對話）與完整 168 主題學習目錄。'
-              : '12 大领域全数配备原创交互矢量场景（点读·漫游·盲测·微语法·故事对话）与完整 168 主题学习目录。'}
+              ? `12 大領域下全部 ${TOTAL_TOPICS} 個主題已 100% 專業實作（點讀・全圖漫遊・盲測・微語法・故事對話），點開任一單元或主題即刻開學。`
+              : `12 大领域下全部 ${TOTAL_TOPICS} 个主题已 100% 专业实现（点读·全图漫游·盲测·微语法·故事对话），点开任一单元或主题即刻开练。`}
           </p>
         </div>
 
@@ -106,8 +113,8 @@ export function MasteryAtlasGrid() {
             <div>
               <div className="text-sm font-bold text-[var(--text-primary)]">
                 {isTW
-                  ? `已點亮 ${litDomainsCount} / 12 大人生領域`
-                  : `已点亮 ${litDomainsCount} / 12 大人生领域`}
+                  ? `已點亮 ${litDomainsCount} / 12 大人生領域 · ${SCENES.length} / ${TOTAL_TOPICS} 主題全解鎖`
+                  : `已点亮 ${litDomainsCount} / 12 大人生领域 · ${SCENES.length} / ${TOTAL_TOPICS} 主题全解锁`}
               </div>
               <div className="text-xs text-[var(--text-muted)]">
                 {isTW
@@ -120,16 +127,18 @@ export function MasteryAtlasGrid() {
           {/* 12-Segment Domain Lighting Strip */}
           <div className="flex flex-wrap items-center gap-1.5" aria-label="12-domain mastery indicator">
             {UNITS.map((u) => {
-              const scene = getSceneByUnitId(u.id);
-              const masteredInUnit = scene
-                ? scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length
-                : 0;
+              const unitScenes = getScenesByUnitId(u.id);
+              const totalInUnit = unitScenes.reduce((acc, s) => acc + s.hotspots.length, 0);
+              const masteredInUnit = unitScenes.reduce(
+                (acc, s) => acc + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
+                0
+              );
               const isLit = masteredInUnit > 0;
               return (
                 <Link
                   key={u.id}
-                  href={scene ? `/scenes/${scene.slug}` : `/units/${u.id}`}
-                  title={`Unit ${u.number}: ${u.en} (${isTW ? u.zhTW : u.zhCN}) — ${masteredInUnit}/${scene?.hotspots.length ?? 0}`}
+                  href={`/units/${u.id}`}
+                  title={`Unit ${u.number}: ${u.en} (${isTW ? u.zhTW : u.zhCN}) — ${masteredInUnit}/${totalInUnit}`}
                   className="inline-flex h-7 w-7 items-center justify-center rounded-lg font-mono-code text-[11px] font-bold transition hover:scale-110"
                   style={{
                     backgroundColor: isLit ? u.color : 'var(--bg-muted)',
@@ -149,24 +158,24 @@ export function MasteryAtlasGrid() {
       <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filteredUnits.map((unit) => {
           const isOpen = expandedUnitId === unit.id;
-          const scene = getSceneByUnitId(unit.id);
-          const totalLiveWords = scene ? scene.hotspots.length : 0;
-          const objCount = scene ? scene.hotspots.filter((h) => h.kind === 'object').length : 0;
-          const actCount = scene ? scene.hotspots.filter((h) => h.kind === 'action').length : 0;
-          const masteredCount = scene
-            ? scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length
-            : 0;
-          const pct = totalLiveWords > 0 ? Math.round((masteredCount / totalLiveWords) * 100) : 0;
+          const flagshipScene = getSceneByUnitId(unit.id);
+          const unitScenes = getScenesByUnitId(unit.id);
+          const totalUnitWords = unitScenes.reduce((acc, s) => acc + s.hotspots.length, 0);
+          const masteredUnitWords = unitScenes.reduce(
+            (acc, s) => acc + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
+            0
+          );
+          const pct = totalUnitWords > 0 ? Math.round((masteredUnitWords / totalUnitWords) * 100) : 0;
 
           return (
             <article
               key={unit.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md"
             >
-              {/* Illustrated Live Scene Thumbnail */}
-              {scene && (
+              {/* Illustrated Flagship Scene Thumbnail */}
+              {flagshipScene && (
                 <Link
-                  href={`/scenes/${scene.slug}`}
+                  href={`/units/${unit.id}`}
                   className="relative block aspect-[1200/760] w-full overflow-hidden bg-[var(--bg-muted)]"
                 >
                   <svg
@@ -174,7 +183,7 @@ export function MasteryAtlasGrid() {
                     className="h-full w-full transition duration-300 group-hover:scale-[1.02]"
                     aria-hidden="true"
                   >
-                    <SceneArtwork sceneId={scene.id} />
+                    <SceneArtwork sceneId={flagshipScene.id} />
                   </svg>
                   <div className="absolute left-3 top-3 flex items-center gap-1.5">
                     <span
@@ -184,11 +193,11 @@ export function MasteryAtlasGrid() {
                       Unit {unit.number}
                     </span>
                     <span className="rounded-lg bg-slate-900/75 px-2 py-1 font-mono-code text-[11px] font-semibold text-white backdrop-blur-sm">
-                      {scene.topicCode}
+                      {unit.topics.length}/{unit.topics.length} {isTW ? '主題' : '主题'}
                     </span>
                   </div>
                   <div className="absolute bottom-2.5 right-2.5 rounded-lg bg-slate-900/80 px-2.5 py-1 font-mono-code text-[11px] font-semibold text-teal-200 backdrop-blur-sm">
-                    ① {objCount} · A {actCount}
+                    {totalUnitWords} {isTW ? '雙軌詞' : '双轨词'}
                   </div>
                 </Link>
               )}
@@ -202,14 +211,14 @@ export function MasteryAtlasGrid() {
                         {isTW ? unit.zhTW : unit.zhCN}
                       </span>
                     </h3>
-                    {scene && (
+                    {flagshipScene && (
                       <div className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">
-                        {isTW ? scene.title.zhTW : scene.title.zhCN}
+                        {isTW ? `王牌全景：${flagshipScene.title.zhTW}` : `王牌全景：${flagshipScene.title.zhCN}`}
                       </div>
                     )}
                   </div>
-                  <span className="shrink-0 rounded-md bg-[var(--bg-muted)] px-2 py-0.5 font-mono-code text-[11px] font-semibold text-[var(--text-muted)]">
-                    {unit.topics.length} {isTW ? '主題' : '主题'}
+                  <span className="shrink-0 rounded-md bg-[var(--color-primary-soft)] px-2 py-0.5 font-mono-code text-[11px] font-bold text-[var(--color-primary)]">
+                    {unit.topics.length} {isTW ? '主題全開' : '主题全开'}
                   </span>
                 </div>
 
@@ -217,47 +226,45 @@ export function MasteryAtlasGrid() {
                   {isTW ? unit.summary.zhTW : unit.summary.zhCN}
                 </p>
 
-                {/* Mastery Progress Bar */}
-                {scene && (
-                  <div className="mt-3.5">
-                    <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                      <span>{isTW ? '本領域互動掌握度' : '本领域互动掌握度'}</span>
-                      <span className="font-mono-code font-bold text-[var(--color-primary)]">
-                        {masteredCount} / {totalLiveWords} ({pct}%)
-                      </span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
-                      <div
-                        className="h-full rounded-full transition-all duration-300"
-                        style={{ width: `${pct}%`, backgroundColor: unit.color }}
-                      />
-                    </div>
+                {/* Unit-wide Mastery Progress Bar */}
+                <div className="mt-3.5">
+                  <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                    <span>{isTW ? '全單元互動掌握度' : '全单元互动掌握度'}</span>
+                    <span className="font-mono-code font-bold text-[var(--color-primary)]">
+                      {masteredUnitWords} / {totalUnitWords} ({pct}%)
+                    </span>
                   </div>
-                )}
-
-                {/* Dual Action Row: Enter Interactive Scene + Unit Hub */}
-                {scene && (
-                  <div className="mt-4 grid grid-cols-12 gap-2">
-                    <Link
-                      href={`/scenes/${scene.slug}`}
-                      className="col-span-8 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
-                      style={{ backgroundColor: unit.color }}
-                    >
-                      <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                      <span>{isTW ? '進入互動場景' : '进入互动场景'}</span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                    </Link>
-                    <Link
-                      href={`/units/${unit.id}`}
-                      className="col-span-4 inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-                    >
-                      <Layers className="h-3.5 w-3.5 shrink-0" />
-                      <span>{isTW ? '總覽' : '总览'}</span>
-                    </Link>
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{ width: `${pct}%`, backgroundColor: unit.color }}
+                    />
                   </div>
-                )}
+                </div>
 
-                {/* Expand Full Topic Roadmap */}
+                {/* Dual Action Row: Unit Full Directory + Flagship Panoramic Scene */}
+                <div className="mt-4 grid grid-cols-12 gap-2">
+                  <Link
+                    href={`/units/${unit.id}`}
+                    className="col-span-7 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
+                    style={{ backgroundColor: unit.color }}
+                  >
+                    <Layers className="h-3.5 w-3.5 shrink-0" />
+                    <span>{isTW ? `全部 ${unit.topics.length} 主題` : `全部 ${unit.topics.length} 主题`}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                  {flagshipScene && (
+                    <Link
+                      href={`/scenes/${flagshipScene.slug}`}
+                      className="col-span-5 inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    >
+                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                      <span>{isTW ? '全景場景' : '全景场景'}</span>
+                    </Link>
+                  )}
+                </div>
+
+                {/* Expand Full Clickable Topic Roadmap */}
                 <div className="mt-auto pt-3">
                   <button
                     type="button"
@@ -267,45 +274,57 @@ export function MasteryAtlasGrid() {
                     <span>
                       {isOpen
                         ? isTW
-                          ? '收起全部主題列表'
-                          : '收起全部主题列表'
+                          ? '收起主題速覽'
+                          : '收起主题速览'
                         : isTW
-                          ? `查看全部 ${unit.topics.length} 個結構化主題`
-                          : `查看全部 ${unit.topics.length} 个结构化主题`}
+                          ? `快速直達全部 ${unit.topics.length} 個主題`
+                          : `快速直达全部 ${unit.topics.length} 个主题`}
                     </span>
                     {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                   </button>
 
                   {isOpen && (
-                    <ul className="mt-2 max-h-[240px] space-y-1 overflow-y-auto pr-1 text-xs">
-                      {unit.topics.map((topic) => (
-                        <li key={topic.code}>
-                          {topic.liveSceneSlug ? (
+                    <ul className="mt-2 max-h-[260px] space-y-1 overflow-y-auto pr-1 text-xs">
+                      {unit.topics.map((topic) => {
+                        const slug = topic.liveSceneSlug ?? flagshipScene?.slug ?? '';
+                        const topicScene = getSceneBySlug(slug);
+                        const masteredInTopic = topicScene
+                          ? topicScene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length
+                          : 0;
+                        const totalInTopic = topicScene ? topicScene.hotspots.length : 0;
+                        const flagship = isFlagshipScene(slug);
+
+                        return (
+                          <li key={topic.code}>
                             <Link
-                              href={`/scenes/${topic.liveSceneSlug}`}
-                              className="flex items-center justify-between rounded-lg bg-[var(--color-primary-soft)] px-2.5 py-1.5 font-semibold text-[var(--color-primary)]"
+                              href={`/scenes/${slug}`}
+                              className={[
+                                'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 transition',
+                                flagship
+                                  ? 'bg-[var(--color-primary-soft)] font-semibold text-[var(--color-primary)]'
+                                  : 'text-[var(--text-primary)] hover:bg-[var(--bg-muted)]',
+                              ].join(' ')}
                             >
-                              <span className="truncate">
-                                {topic.code} {topic.en} ({isTW ? topic.zhTW : topic.zhCN})
-                              </span>
-                              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                            </Link>
-                          ) : (
-                            <div className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[var(--text-muted)]">
-                              <span className="truncate">
-                                <span className="font-mono-code mr-1.5 text-[11px]">{topic.code}</span>
-                                {topic.en} · {isTW ? topic.zhTW : topic.zhCN}
-                              </span>
-                              {topic.isStory && (
-                                <span className="ml-1 inline-flex shrink-0 items-center gap-0.5 rounded bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px]">
-                                  <BookOpen className="h-2.5 w-2.5" />
-                                  Story
+                              <span className="flex items-center gap-1.5 truncate">
+                                <span className="font-mono-code text-[11px] font-bold text-[var(--text-muted)]">
+                                  {topic.code}
                                 </span>
-                              )}
-                            </div>
-                          )}
-                        </li>
-                      ))}
+                                <span className="truncate">
+                                  {topic.en} · {isTW ? topic.zhTW : topic.zhCN}
+                                </span>
+                              </span>
+                              <span className="flex shrink-0 items-center gap-1.5">
+                                {flagship && <Star className="h-3 w-3 text-amber-500" />}
+                                {topic.isStory && <BookOpen className="h-3 w-3 text-[var(--color-accent)]" />}
+                                <span className="font-mono-code text-[10px] text-[var(--text-muted)]">
+                                  {masteredInTopic}/{totalInTopic}
+                                </span>
+                                <ArrowRight className="h-3 w-3 text-[var(--color-primary)]" />
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
                   )}
                 </div>

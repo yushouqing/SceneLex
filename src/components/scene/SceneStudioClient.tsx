@@ -427,7 +427,12 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
               <Sparkles className="h-4 w-4" />
               {locale === 'zh-TW' ? '拓展詞彙帶 More Vocabulary ✦' : '页底拓展词汇带 More Vocabulary ✦'}
             </div>
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div
+              className={[
+                'mt-3 grid grid-cols-1 gap-3',
+                scene.moreVocabulary.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3',
+              ].join(' ')}
+            >
               {scene.moreVocabulary.map((item) => (
                 <div key={item.term} className="rounded-xl bg-[var(--bg-muted)] p-3">
                   <div className="flex items-center justify-between">
@@ -533,9 +538,9 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
         </div>
       </div>
 
-      {/* Seamless 12-Domain Prev / Next Navigation Footer */}
+      {/* Seamless 168-Topic Prev / Next Navigation Footer */}
       <nav
-        aria-label="Adjacent learning domains"
+        aria-label="Adjacent learning topics"
         className="mt-8 grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-2"
       >
         {prevScene ? (
@@ -546,7 +551,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
             <ArrowLeft className="h-5 w-5 shrink-0 text-[var(--color-primary)]" />
             <div className="min-w-0">
               <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                {locale === 'zh-TW' ? '上一個人生領域' : '上一个人生领域'} · {prevScene.topicCode}
+                {locale === 'zh-TW' ? '上一個主題' : '上一个主题'} · {prevScene.topicCode}
               </div>
               <div className="truncate font-bold text-[var(--text-primary)]">
                 {prevScene.title.en} · {locale === 'zh-TW' ? prevScene.title.zhTW : prevScene.title.zhCN}
@@ -564,7 +569,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
           >
             <div className="min-w-0 flex-1">
               <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                {locale === 'zh-TW' ? '下一個人生領域' : '下一个人生领域'} · {nextScene.topicCode}
+                {locale === 'zh-TW' ? '下一個主題' : '下一个主题'} · {nextScene.topicCode}
               </div>
               <div className="truncate font-bold text-[var(--text-primary)]">
                 {nextScene.title.en} · {locale === 'zh-TW' ? nextScene.title.zhTW : nextScene.title.zhCN}
