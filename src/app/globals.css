@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg-canvas: #FAF8F4;
@@ -77,6 +78,23 @@ body {
 .btn-tactile:active {
   transform: translateY(2px);
   border-bottom-width: 1px;
+}
+
+/* ===== Unified 3D Polymer Clay Diorama Contour Polish ===== */
+.clay-diorama-art path,
+.clay-diorama-art rect,
+.clay-diorama-art circle,
+.clay-diorama-art ellipse,
+.clay-diorama-art polygon,
+.clay-diorama-art line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.clay-diorama-art [stroke="#1E293B"],
+.clay-diorama-art [stroke="#0F172A"] {
+  stroke: #3B2F26;
+  stroke-opacity: 0.42;
 }
 
 /* ===== Living Ambient World Micro-Animations (GPU-composited) ===== */

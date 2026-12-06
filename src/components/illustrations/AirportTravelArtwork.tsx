@@ -114,7 +114,15 @@ export function AirportTravelArtwork() {
         <circle cx="800" cy="450" r="10" fill="#64748B" />
         {[0, 72, 144, 216, 288].map((deg) => {
           const rad = (deg * Math.PI) / 180;
-          return <circle key={deg} cx={800 + Math.cos(rad) * 19} cy={450 + Math.sin(rad) * 19} r="3.5" fill="#1E293B" />;
+          return (
+            <circle
+              key={deg}
+              cx={Number((800 + Math.cos(rad) * 19).toFixed(2))}
+              cy={Number((450 + Math.sin(rad) * 19).toFixed(2))}
+              r="3.5"
+              fill="#1E293B"
+            />
+          );
         })}
       </g>
 

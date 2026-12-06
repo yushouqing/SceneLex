@@ -4,7 +4,7 @@ import { AppStateProvider } from '@/context/AppStateProvider';
 import { SceneStudioClient } from '@/components/scene/SceneStudioClient';
 import { ReviewDeckClient } from '@/components/review/ReviewDeckClient';
 import { HomeClient } from '@/components/atlas/HomeClient';
-import { getSceneBySlug } from '@/data/scenes';
+import { SCENES, TOPIC_VISUALS, getSceneBySlug } from '@/data/scenes';
 import { NEURAL_AUDIO_US } from '@/data/audio-manifest';
 import { CHINGLISH_VS_NATIVE } from '@/data/chinglish';
 import { CLAY_ARTWORK_BY_SCENE_ID, CLAY_HOTSPOT_OVERRIDES } from '@/components/illustrations/ClayArtworkMap';
@@ -18,12 +18,58 @@ import {
 } from '@/lib/sound-fx';
 
 describe('SceneLex 3.0 Visual, Audio & Pedagogical Upgrades', () => {
-  it('ships studio-grade pre-synthesized Neural Human Voice clips for flagship words and Chinglish phrases', () => {
+  it('ships 100% studio-grade Neural Human Voice coverage across ALL 168 scenes x 2,066 words + Chinglish phrases', () => {
     const keys = Object.keys(NEURAL_AUDIO_US);
-    expect(keys.length).toBeGreaterThanOrEqual(190);
+    expect(keys.length).toBeGreaterThanOrEqual(2300);
     expect(NEURAL_AUDIO_US['blender']).toMatch(/^\/audio\/us\/.*\.mp3$/);
     expect(NEURAL_AUDIO_US['boarding pass']).toMatch(/^\/audio\/us\/.*\.mp3$/);
     expect(NEURAL_AUDIO_US['turn on the light']).toMatch(/^\/audio\/us\/.*\.mp3$/);
+
+    // Every single vocabulary word across all 168 scenes must map to a Neural MP3
+    for (const scene of SCENES) {
+      for (const h of scene.hotspots) {
+        const key = h.vocab.word.replace(/\(.*?\)/g, '').trim().toLowerCase();
+        expect(NEURAL_AUDIO_US[key], `Missing neural MP3 for "${h.vocab.word}" in ${scene.slug}`).toMatch(
+          /^\/audio\/us\/.*\.mp3$/
+        );
+        // Bounds & badge sanity check across all 168 scenes
+        expect(h.x, `${h.id} x`).toBeGreaterThanOrEqual(0);
+        expect(h.y, `${h.id} y`).toBeGreaterThanOrEqual(0);
+        expect(h.x + h.w, `${h.id} x+w`).toBeLessThanOrEqual(1200);
+        expect(h.y + h.h, `${h.id} y+h`).toBeLessThanOrEqual(760);
+        expect(h.badgeX, `${h.id} badgeX`).toBeGreaterThanOrEqual(h.x);
+        expect(h.badgeX, `${h.id} badgeX`).toBeLessThanOrEqual(h.x + h.w);
+        expect(h.badgeY, `${h.id} badgeY`).toBeGreaterThanOrEqual(h.y);
+        expect(h.badgeY, `${h.id} badgeY`).toBeLessThanOrEqual(h.y + h.h);
+      }
+    }
+  });
+
+  it('prevents cross-domain icon substring collisions in topic visual resolver (word-boundary + domain-first)', () => {
+    const astronomy = getSceneBySlug('the-universe-astronomy')!;
+    const astroVisual = TOPIC_VISUALS[astronomy.id]!;
+    expect(astroVisual.objectSubjects).toContain('ringed-saturn');
+    expect(astroVisual.objectSubjects).toContain('telescope');
+    expect(astroVisual.objectSubjects).toContain('solar-eclipse');
+    // 2-phase exact slot guarantee: earlier fallbacks must NOT steal telescope / eclipse
+    const telescopeIdx = astronomy.hotspots.findIndex((h) => h.vocab.word.toLowerCase().includes('telescope'));
+    const eclipseIdx = astronomy.hotspots.findIndex((h) => h.vocab.word.toLowerCase().includes('eclipse'));
+    if (telescopeIdx >= 0 && telescopeIdx < 8) {
+      expect(astroVisual.objectSubjects[telescopeIdx]).toBe('telescope');
+    }
+    if (eclipseIdx >= 0 && eclipseIdx < 8) {
+      expect(astroVisual.objectSubjects[eclipseIdx]).toBe('solar-eclipse');
+    }
+    expect(astroVisual.objectSubjects).not.toContain('crosswalk-street');
+    expect(astroVisual.objectSubjects).not.toContain('wallet-cash');
+    expect(astroVisual.objectSubjects).not.toContain('ambulance');
+    expect(astroVisual.objectSubjects).not.toContain('briefcase-resume');
+
+    const fruit = getSceneBySlug('fruit-market')!;
+    const fruitVisual = TOPIC_VISUALS[fruit.id]!;
+    expect(fruitVisual.objectSubjects).not.toContain('farm-tractor');
+    expect(fruitVisual.objectSubjects).not.toContain('snow-flake');
+    expect(fruitVisual.objectSubjects).not.toContain('ambulance');
   });
 
   it('registers 3D polymer clay dioramas and applies calibrated hotspot coordinates cleanly', () => {

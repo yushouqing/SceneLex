@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, Eye, EyeOff, Volume2, Play, Square, Monitor } from 'lucide-react';
 import { LivingSceneCanvas } from './LivingSceneCanvas';
 import { speakText } from '@/lib/speech';
@@ -41,24 +41,29 @@ export function ClassroomProjectorOverlay({
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  const autoIdxRef = useRef(0);
+
   useEffect(() => {
     if (!autoPlaying) return;
-    let idx = scene.hotspots.findIndex((h) => h.id === selectedId);
-    if (idx < 0) idx = 0;
+    const startIdx = scene.hotspots.findIndex((h) => h.id === selectedId);
+    autoIdxRef.current = startIdx >= 0 ? startIdx : 0;
     const timer = setInterval(() => {
-      idx += 1;
-      if (idx >= scene.hotspots.length) {
+      const nextIdx = autoIdxRef.current + 1;
+      if (nextIdx >= scene.hotspots.length) {
         setAutoPlaying(false);
         return;
       }
-      const next = scene.hotspots[idx];
+      autoIdxRef.current = nextIdx;
+      const next = scene.hotspots[nextIdx];
       if (next) {
         setSelectedId(next.id);
         speakText(next.vocab.word);
       }
     }, 2600);
     return () => clearInterval(timer);
-  }, [autoPlaying, scene.hotspots, selectedId]);
+    // Intentionally omit selectedId so interval doesn't tear down on each step
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlaying, scene.hotspots]);
 
   const handleSelect = (h: Hotspot) => {
     setAutoPlaying(false);

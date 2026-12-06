@@ -17,10 +17,10 @@ export function ClassroomArtwork() {
           return (
             <line
               key={deg}
-              x1={109 + Math.cos(rad) * 28}
-              y1={119 + Math.sin(rad) * 28}
-              x2={109 + Math.cos(rad) * 33}
-              y2={119 + Math.sin(rad) * 33}
+              x1={Number((109 + Math.cos(rad) * 28).toFixed(2))}
+              y1={Number((119 + Math.sin(rad) * 28).toFixed(2))}
+              x2={Number((109 + Math.cos(rad) * 33).toFixed(2))}
+              y2={Number((119 + Math.sin(rad) * 33).toFixed(2))}
               stroke="#334155"
               strokeWidth={deg % 90 === 0 ? '2.4' : '1.3'}
             />

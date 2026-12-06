@@ -193,14 +193,16 @@ export function renderScienceNatureLeisureObject(subject: ConcreteObjectKey, acc
           <line x1="100" y1="92" x2="100" y2="144" stroke="#16A34A" strokeWidth="6" strokeLinecap="round" />
           {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((d) => {
             const r = (d * Math.PI) / 180;
+            const px = Number((100 + Math.cos(r) * 32).toFixed(2));
+            const py = Number((64 + Math.sin(r) * 32).toFixed(2));
             return (
               <ellipse
                 key={d}
-                cx={100 + Math.cos(r) * 32}
-                cy={64 + Math.sin(r) * 32}
+                cx={px}
+                cy={py}
                 rx="13"
                 ry="8"
-                transform={`rotate(${d} ${100 + Math.cos(r) * 32} ${64 + Math.sin(r) * 32})`}
+                transform={`rotate(${d} ${px} ${py})`}
                 fill="#FACC15"
                 stroke="#1E293B"
                 strokeWidth="2"
@@ -316,10 +318,10 @@ export function renderScienceNatureLeisureObject(subject: ConcreteObjectKey, acc
             return (
               <line
                 key={d}
-                x1={100 - Math.cos(r) * 56}
-                y1={80 - Math.sin(r) * 56}
-                x2={100 + Math.cos(r) * 56}
-                y2={80 + Math.sin(r) * 56}
+                x1={Number((100 - Math.cos(r) * 56).toFixed(2))}
+                y1={Number((80 - Math.sin(r) * 56).toFixed(2))}
+                x2={Number((100 + Math.cos(r) * 56).toFixed(2))}
+                y2={Number((80 + Math.sin(r) * 56).toFixed(2))}
                 stroke="#94A3B8"
                 strokeWidth="2"
               />

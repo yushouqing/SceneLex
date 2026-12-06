@@ -6,6 +6,7 @@ import { CalendarCheck, Volume2, Copy, Check, RotateCcw, ArrowRight } from 'luci
 import { SCENES } from '@/data/scenes';
 import { formatDailyShareCard, getDailyChallenge, getTodayDateString } from '@/lib/daily-challenge';
 import { speakText } from '@/lib/speech';
+import { playCelebrationFanfare, playCorrectChime, playWrongBuzz } from '@/lib/sound-fx';
 import { LivingSceneCanvas } from '@/components/scene/LivingSceneCanvas';
 import { useAppState } from '@/context/AppStateProvider';
 import type { Hotspot } from '@/types/scenelex';
@@ -69,13 +70,16 @@ export function DailyChallengeClient() {
       );
 
       if (isCorrect) {
+        playCorrectChime(nextResults.filter(Boolean).length);
         markMastered(currentTarget.vocab.id, challenge.scene.slug);
         triggerSpeak(currentTarget.vocab.word);
       } else {
+        playWrongBuzz();
         addToReview(currentTarget.vocab.id);
       }
 
       if (nextResults.length >= challenge.items.length) {
+        playCelebrationFanfare();
         recordDailyResult({
           date: todayStr,
           sceneSlug: challenge.scene.slug,

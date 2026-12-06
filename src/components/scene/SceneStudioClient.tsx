@@ -425,12 +425,16 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
                 </Link>
               </>
             )}
-            {hasClayArtwork && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-accent-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-accent)]">
-                <Sparkles className="h-3 w-3" />
-                {isTW ? '3D 粘土微縮實景' : '3D 粘土微缩实景'}
-              </span>
-            )}
+            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-accent-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-accent)]">
+              <Sparkles className="h-3 w-3" />
+              {hasClayArtwork
+                ? isTW
+                  ? '3D 粘土微縮模型'
+                  : '3D 粘土微缩模型'
+                : isTW
+                  ? '3D 粘土微縮實景'
+                  : '3D 粘土微缩实景'}
+            </span>
           </div>
 
           <div className="mt-1.5 flex flex-wrap items-baseline gap-2.5">

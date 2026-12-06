@@ -11,6 +11,7 @@ import { WorkplaceITArtwork } from './WorkplaceITArtwork';
 import { AcademicWritingArtwork } from './AcademicWritingArtwork';
 import { RecreationHobbiesArtwork } from './RecreationHobbiesArtwork';
 import { TopicVisualBoardArtwork } from './TopicVisualBoardArtwork';
+import { ClayDioramaStage } from './ClayStudioDefs';
 import { getClayArtworkUrl } from './ClayArtworkMap';
 import { TOPIC_VISUALS } from '@/data/scenes';
 
@@ -18,6 +19,52 @@ export interface SceneArtworkProps {
   sceneId: string;
   parallax?: { x: number; y: number };
   revealedIds?: Set<string>;
+}
+
+const FLAGSHIP_ACCENT_BY_ID: Record<string, string> = {
+  'unit-01-classroom': '#15803D',
+  'unit-02-people': '#0D9488',
+  'unit-03-kitchen': '#65A30D',
+  'unit-04-coffee-shop': '#C2410C',
+  'unit-05-clothing': '#DB2777',
+  'unit-06-health-insurance': '#0284C7',
+  'unit-07-community': '#7C3AED',
+  'unit-08-transportation': '#2563EB',
+  'unit-09-job-search': '#0F766E',
+  'unit-10-workplace': '#4F46E5',
+  'unit-11-academic': '#B45309',
+  'unit-12-recreation': '#059669',
+};
+
+function renderFlagshipSvg(sceneId: string) {
+  switch (sceneId) {
+    case 'unit-01-classroom':
+      return <ClassroomArtwork />;
+    case 'unit-02-people':
+      return <PeopleRoutinesArtwork />;
+    case 'unit-03-kitchen':
+      return <KitchenArtwork />;
+    case 'unit-04-coffee-shop':
+      return <CoffeeShopArtwork />;
+    case 'unit-05-clothing':
+      return <ClothingWardrobeArtwork />;
+    case 'unit-06-health-insurance':
+      return <HealthClinicArtwork />;
+    case 'unit-07-community':
+      return <CommunityCyberArtwork />;
+    case 'unit-08-transportation':
+      return <AirportTravelArtwork />;
+    case 'unit-09-job-search':
+      return <JobInterviewArtwork />;
+    case 'unit-10-workplace':
+      return <WorkplaceITArtwork />;
+    case 'unit-11-academic':
+      return <AcademicWritingArtwork />;
+    case 'unit-12-recreation':
+      return <RecreationHobbiesArtwork />;
+    default:
+      return <KitchenArtwork />;
+  }
 }
 
 export function SceneArtwork({ sceneId, parallax, revealedIds }: SceneArtworkProps) {
@@ -49,32 +96,10 @@ export function SceneArtwork({ sceneId, parallax, revealedIds }: SceneArtworkPro
     );
   }
 
-  switch (sceneId) {
-    case 'unit-01-classroom':
-      return <ClassroomArtwork />;
-    case 'unit-02-people':
-      return <PeopleRoutinesArtwork />;
-    case 'unit-03-kitchen':
-      return <KitchenArtwork />;
-    case 'unit-04-coffee-shop':
-      return <CoffeeShopArtwork />;
-    case 'unit-05-clothing':
-      return <ClothingWardrobeArtwork />;
-    case 'unit-06-health-insurance':
-      return <HealthClinicArtwork />;
-    case 'unit-07-community':
-      return <CommunityCyberArtwork />;
-    case 'unit-08-transportation':
-      return <AirportTravelArtwork />;
-    case 'unit-09-job-search':
-      return <JobInterviewArtwork />;
-    case 'unit-10-workplace':
-      return <WorkplaceITArtwork />;
-    case 'unit-11-academic':
-      return <AcademicWritingArtwork />;
-    case 'unit-12-recreation':
-      return <RecreationHobbiesArtwork />;
-    default:
-      return <KitchenArtwork />;
-  }
+  const accent = FLAGSHIP_ACCENT_BY_ID[sceneId] ?? '#0F766E';
+  return (
+    <ClayDioramaStage uid={`flagship-${sceneId}`} accentColor={accent} sculptWholeScene>
+      {renderFlagshipSvg(sceneId)}
+    </ClayDioramaStage>
+  );
 }

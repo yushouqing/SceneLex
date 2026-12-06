@@ -205,13 +205,15 @@ export function LivingSceneCanvas({
               ? `${h.badge} ${h.kind === 'action' ? 'action' : 'item'}`
               : `${h.badge} ${h.vocab.word} ${meaning}`;
 
-            const leftPct = (h.x / VIEWBOX_W) * 100;
-            const topPct = (h.y / VIEWBOX_H) * 100;
-            const widthPct = (h.w / VIEWBOX_W) * 100;
-            const heightPct = (h.h / VIEWBOX_H) * 100;
-            const badgeLeftInBox = ((h.badgeX - h.x) / h.w) * 100;
-            const badgeTopInBox = ((h.badgeY - h.y) / h.h) * 100;
+            const leftPct = Number(((h.x / VIEWBOX_W) * 100).toFixed(3));
+            const topPct = Number(((h.y / VIEWBOX_H) * 100).toFixed(3));
+            const widthPct = Number(((h.w / VIEWBOX_W) * 100).toFixed(3));
+            const heightPct = Number(((h.h / VIEWBOX_H) * 100).toFixed(3));
+            const badgeLeftInBox = Number((((h.badgeX - h.x) / h.w) * 100).toFixed(3));
+            const badgeTopInBox = Number((((h.badgeY - h.y) / h.h) * 100).toFixed(3));
             const nearTop = h.badgeY < 160;
+            const nearLeft = h.badgeX < 175;
+            const nearRight = h.badgeX > 1025;
             const isPulsing = pulseState?.id === h.id;
 
             return (
@@ -241,8 +243,8 @@ export function LivingSceneCanvas({
                   <span
                     key={pulseState.key}
                     style={{
-                      left: `${Math.min(92, Math.max(8, badgeLeftInBox))}%`,
-                      top: `${Math.min(90, Math.max(10, badgeTopInBox))}%`,
+                      left: `${Number(Math.min(92, Math.max(8, badgeLeftInBox)).toFixed(3))}%`,
+                      top: `${Number(Math.min(90, Math.max(10, badgeTopInBox)).toFixed(3))}%`,
                     }}
                     className={[
                       'pointer-events-none absolute -ml-4 -mt-4 h-8 w-8 rounded-full border-2 animate-sonar',
@@ -254,8 +256,8 @@ export function LivingSceneCanvas({
                 {/* Tactile Badge Pin */}
                 <span
                   style={{
-                    left: `${Math.min(92, Math.max(8, badgeLeftInBox))}%`,
-                    top: `${Math.min(90, Math.max(10, badgeTopInBox))}%`,
+                    left: `${Number(Math.min(92, Math.max(8, badgeLeftInBox)).toFixed(3))}%`,
+                    top: `${Number(Math.min(90, Math.max(10, badgeTopInBox)).toFixed(3))}%`,
                   }}
                   className={[
                     'absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center text-xs font-extrabold shadow-lg transition-transform duration-150 group-hover:scale-115',
@@ -283,17 +285,22 @@ export function LivingSceneCanvas({
                   )}
                 </span>
 
-                {/* Crisp Floating Word Plaque */}
+                {/* Crisp Floating Word Plaque (edge-safe on all 4 sides) */}
                 {!blindMode && (isSelected || hoveredId === h.id) && (!hideEnglish || showChinese) && (
                   <span
                     style={{
-                      left: `${Math.min(82, Math.max(18, badgeLeftInBox))}%`,
+                      left: nearLeft
+                        ? '4%'
+                        : nearRight
+                          ? '96%'
+                          : `${Number(Math.min(82, Math.max(18, badgeLeftInBox)).toFixed(3))}%`,
                       top: nearTop
-                        ? `${Math.min(98, badgeTopInBox + 42)}%`
-                        : `${Math.max(4, badgeTopInBox - 34)}%`,
+                        ? `${Number(Math.min(98, badgeTopInBox + 42).toFixed(3))}%`
+                        : `${Number(Math.max(4, badgeTopInBox - 34).toFixed(3))}%`,
                     }}
                     className={[
-                      'pointer-events-none absolute z-20 -translate-x-1/2 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 px-3 py-1.5 text-left shadow-xl backdrop-blur-sm',
+                      'pointer-events-none absolute z-20 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 px-3 py-1.5 text-left shadow-xl backdrop-blur-sm',
+                      nearLeft ? 'translate-x-0' : nearRight ? '-translate-x-full' : '-translate-x-1/2',
                       nearTop ? 'translate-y-2' : '-translate-y-full',
                     ].join(' ')}
                   >
@@ -314,9 +321,9 @@ export function LivingSceneCanvas({
           })}
         </div>
 
-        {/* Minimal Floating Bottom-Right Glass Pill (Zoom + Spotlight) — Zero Top Bar Clutter! */}
+        {/* Minimal Floating Top-Right Glass Pill (Zoom + Spotlight) — High Contrast & Zero Tile Overlap */}
         {!compact && (
-          <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1 rounded-full border border-white/60 bg-white/85 px-2 py-1 text-[11px] shadow-md backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/85">
+          <div className="absolute right-3 top-3 z-20 flex items-center gap-1 rounded-full border border-[#E6E0D4] bg-white/95 px-2 py-1 text-[11px] text-[#161B22] shadow-md backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100">
             {toolbarActions}
             {!blindMode && (
               <button
@@ -328,7 +335,7 @@ export function LivingSceneCanvas({
                   'inline-flex h-7 items-center gap-1 rounded-full px-2 font-semibold transition cursor-pointer',
                   spotlightEnabled
                     ? 'bg-[var(--color-accent)] text-white'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+                    : 'text-[#525B68] hover:text-[#161B22] dark:text-slate-300 dark:hover:text-white',
                 ].join(' ')}
               >
                 <Focus className="h-3.5 w-3.5" />
@@ -340,11 +347,11 @@ export function LivingSceneCanvas({
               onClick={() => cycleZoom(-0.35)}
               disabled={zoom <= 1}
               aria-label="Zoom out"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-black/5 disabled:opacity-35 cursor-pointer"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 disabled:opacity-35 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
-            <span className="font-mono-code min-w-[36px] text-center text-[10px] font-bold text-[var(--text-muted)]">
+            <span className="font-mono-code min-w-[36px] text-center text-[10px] font-bold text-[#525B68] dark:text-slate-300">
               {Math.round(zoom * 100)}%
             </span>
             <button
@@ -352,7 +359,7 @@ export function LivingSceneCanvas({
               onClick={() => cycleZoom(0.35)}
               disabled={zoom >= 1.75}
               aria-label="Zoom in"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-black/5 disabled:opacity-35 cursor-pointer"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 disabled:opacity-35 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
@@ -361,7 +368,7 @@ export function LivingSceneCanvas({
                 type="button"
                 onClick={() => setZoom(1)}
                 aria-label="Reset zoom"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-black/5 cursor-pointer"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>

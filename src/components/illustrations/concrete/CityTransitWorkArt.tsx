@@ -196,7 +196,17 @@ export function renderCityTransitWorkObject(subject: ConcreteObjectKey, accent: 
           <circle cx="100" cy="80" r="30" fill="#E2E8F0" stroke="#1E293B" strokeWidth="2.5" />
           {[0, 60, 120, 180, 240, 300].map((d) => {
             const r = (d * Math.PI) / 180;
-            return <line key={d} x1="100" y1="80" x2={100 + Math.cos(r) * 28} y2={80 + Math.sin(r) * 28} stroke="#475569" strokeWidth="4" />;
+            return (
+              <line
+                key={d}
+                x1="100"
+                y1="80"
+                x2={Number((100 + Math.cos(r) * 28).toFixed(2))}
+                y2={Number((80 + Math.sin(r) * 28).toFixed(2))}
+                stroke="#475569"
+                strokeWidth="4"
+              />
+            );
           })}
           <circle cx="100" cy="80" r="10" fill={accent} stroke="#1E293B" strokeWidth="2" />
         </g>
@@ -277,8 +287,8 @@ export function renderCityTransitWorkObject(subject: ConcreteObjectKey, accent: 
             return (
               <circle
                 key={d}
-                cx={80 + Math.cos(r) * 40}
-                cy={78 + Math.sin(r) * 40}
+                cx={Number((80 + Math.cos(r) * 40).toFixed(2))}
+                cy={Number((78 + Math.sin(r) * 40).toFixed(2))}
                 r="7"
                 fill="#94A3B8"
                 stroke="#1E293B"

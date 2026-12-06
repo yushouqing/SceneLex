@@ -2,170 +2,179 @@ import type { TopicVocabDraft, VisualMotif } from '@/data/topics/types';
 import type { ConcreteActionKey, ConcreteObjectKey } from './types';
 
 /**
+ * Wraps each raw keyword list in strict word boundaries (`\b(?:...)\b`) so short tokens
+ * like `er`, `hr`, `lane`, `bill`, `eat`, `ask`, `hem` NEVER match inside unrelated words
+ * (e.g. `perfectly`, `through`, `planet`, `billions`, `create`, `task`, `chemistry`).
+ */
+function wb(source: string): RegExp {
+  return new RegExp(`\\b(?:${source})\\b`, 'i');
+}
+
+/**
  * High-precision keyword patterns mapping real English vocabulary terms to
- * unmistakable concrete full-color Ligne-Claire illustrations.
+ * unmistakable concrete full-color 3D clay illustrations.
  */
 const OBJECT_KEYWORD_RULES: ReadonlyArray<[RegExp, ConcreteObjectKey]> = [
   // Greetings, People, Family, Everyday
-  [/handshake|greet|hello|welcome|introduce|farewell|handshake/, 'handshake'],
-  [/conversation|small talk|speech|bubble|chat|compliment|apolog|all-hands|feedback|valedictorian|subtitles/, 'speech-chat'],
-  [/passport|id card|driver|license|transcript|diploma|degree|amendment|constitution|certificate|document|form|signature|birth|marriage|invitation|rsvp/, 'id-passport'],
-  [/school|campus|college|university|commencement|cafeteria|classroom|principal|dorm/, 'school-hall'],
-  [/syllabus|textbook|book|novel|dictionary|notebook|curriculum|prerequisite|notes|bibliography|citation|plot|essay/, 'book-stack'],
-  [/backpack|schoolbag|knapsack|daypack/, 'backpack'],
-  [/sunscreen|sunlight|sunny|weather|forecast|golden hour|heat|warm|breeze|season|rainbow|climate/, 'sun-clouds'],
-  [/rain|umbrella|storm|monsoon|thunder|flood|puddle|drizzle/, 'rain-umbrella'],
-  [/snow|winter|frost|blizzard|ice skate|skating|rink|cold|freezing/, 'snow-flake'],
-  [/phone|smartphone|voicemail|caller|text message|call|mobile|power bank|charger/, 'smartphone'],
-  [/calculator|number|ordinal|decimal|percentage|fraction|inventory|budget|finance|scoreboard|math/, 'calculator'],
-  [/ruler|measure|inch|meter|pound|ounce|tape|radius|diameter|dimension|size|hem/, 'ruler-tape'],
-  [/clock|time|hour|minute|quarter|alarm|shift|overtime|deadline|schedule|version history/, 'wall-clock'],
-  [/calendar|date|month|week|year|pto|appointment|holiday|anniversary|birthday/, 'wall-calendar'],
-  [/color|shade|palette|crimson|navy|emerald|pastel|paint|pattern|stripe|plaid/, 'color-palette'],
-  [/compass|preposition|between|behind|above|across|north|direction|overlook|landmark/, 'compass-pin'],
-  [/wallet|cash|coin|money|bill|tuition|salary|paycheck|receipt|tip|price|discount|coupon|ticket|admission|credit card/, 'wallet-cash'],
-  [/shopping|bag|checkout|sale|bargain|mall|boutique|return|refund|cart/, 'shopping-bag'],
-  [/family|parent|relative|cousin|sibling|reunion|child|adult|toddler|teenager|senior|supervisor|hr|human resources|alumni|cast|tradition/, 'family-group'],
-  [/portrait|face|smile|freckle|beard|mustache|tall|appearance|describe|age/, 'smiling-face'],
-  [/hair|curly|braid|ponytail|bangs|barber|salon|shampoo|comb/, 'hair-style'],
-  [/baby|stroller|diaper|crib|daycare|nanny|childcare|pediatric/, 'baby-stroller'],
-  [/feeling|emotion|happy|anxious|proud|grateful|empathy|calm|yoga|stamina|sportsmanship|kind/, 'heart-mood'],
+  [wb('handshake|greet\\w*|hello|welcome|introduce|farewell'), 'handshake'],
+  [wb('conversation|small talk|speech|bubble|chat|compliment|apolog\\w*|all-hands|feedback|valedictorian|subtitles?'), 'speech-chat'],
+  [wb('passport|id card|driver|license|transcript|diploma|degree|amendment|constitution|certificate|document|form|signature|birth|marriage|invitation|rsvp'), 'id-passport'],
+  [wb('school|campus|college|university|commencement|cafeteria|classroom|principal|dorm'), 'school-hall'],
+  [wb('syllabus|textbook|books?|novels?|dictionary|notebook|curriculum|prerequisite|notes|bibliography|citation|plot|essay'), 'book-stack'],
+  [wb('backpack|schoolbag|knapsack|daypack'), 'backpack'],
+  [wb('sunscreen|sunlight|sunny|weather|forecast|golden hour|heat|warm|breeze|seasons?|rainbow|climate'), 'sun-clouds'],
+  [wb('rain|umbrella|storm|monsoon|thunder|flood|puddle|drizzle'), 'rain-umbrella'],
+  [wb('snow\\w*|winter|frost|blizzard|ice skate|skating|rink|freezing'), 'snow-flake'],
+  [wb('phones?|smartphone|voicemail|caller|text message|mobile|power bank|charger'), 'smartphone'],
+  [wb('calculator|numbers?|ordinal|decimal|percentage|fraction|inventory|budget|finance|scoreboard|math'), 'calculator'],
+  [wb('ruler|measure\\w*|inch|meter|pound|ounce|tape|radius|diameter|dimension|size|hem'), 'ruler-tape'],
+  [wb('clock|time|hour|minute|quarter|alarm|shift|overtime|deadline|schedule|version history'), 'wall-clock'],
+  [wb('calendar|date|month|week|year|pto|appointment|holiday|anniversary|birthday'), 'wall-calendar'],
+  [wb('colors?|shade|palette|crimson|navy|emerald|pastel|paint|pattern|stripe|plaid'), 'color-palette'],
+  [wb('compass|preposition|between|behind|above|across|north|direction|overlook|landmark'), 'compass-pin'],
+  [wb('wallet|cash|coins?|money|bill|tuition|salary|paycheck|receipt|tip|price|discount|coupon|ticket|admission|credit card'), 'wallet-cash'],
+  [wb('shopping|bag|checkout|sale|bargain|mall|boutique|return|refund|cart'), 'shopping-bag'],
+  [wb('family|parents?|relatives?|cousins?|siblings?|reunion|child|children|adult|toddler|teenager|senior|supervisor|hr|human resources|alumni|cast|tradition'), 'family-group'],
+  [wb('portrait|face|smile|freckles?|beard|mustache|tall|appearance|describe|age'), 'smiling-face'],
+  [wb('hair|curly|braids?|ponytail|bangs|barber|salon|shampoo|comb'), 'hair-style'],
+  [wb('baby|stroller|diaper|crib|daycare|nanny|childcare|pediatric'), 'baby-stroller'],
+  [wb('feelings?|emotions?|happy|anxious|proud|grateful|empathy|calm|yoga|stamina|sportsmanship|kind'), 'heart-mood'],
   // Housing
-  [/house|yard|porch|roof|chimney|lawn|patio|suburb|home|mailbox|fence/, 'house-yard'],
-  [/key|lease|rent|landlord|tenant|deposit|mortgage|lock|doorknob/, 'house-keys'],
-  [/apartment|condo|balcony|elevator|lobby|floor|hallway|high-rise/, 'apartment-tower'],
-  [/dining|table|chair|buffet|feast|potluck|thanksgiving|toast/, 'dining-table'],
-  [/sofa|couch|living room|armchair|coffee table|rug|curtain|cushion/, 'plush-sofa'],
-  [/bath|tub|shower|towel|sink|faucet|mirror|soap|toilet|bathroom/, 'bathtub-spa'],
-  [/bed|pillow|blanket|mattress|bedroom|bunk|closet|nightstand|sheet/, 'cozy-bed'],
-  [/lamp|light|bulb|ceiling|switch|outlet|lantern/, 'floor-lamp'],
-  [/broom|vacuum|mop|dust|sweep|chore|housework/, 'broom-vacuum'],
-  [/spray|sponge|detergent|bleach|bucket|wipe|cleaner|sanitize/, 'spray-bucket'],
-  [/wrench|hammer|screwdriver|drill|pliers|nail|screw|leak|pipe|repair|plumber|tool|hardware/, 'wrench-hammer'],
+  [wb('house|yard|porch|roof|chimney|lawn|patio|suburb|home|mailbox|fence'), 'house-yard'],
+  [wb('keys?|lease|rent|landlord|tenant|deposit|mortgage|lock|doorknob'), 'house-keys'],
+  [wb('apartment|condo|balcony|elevator|lobby|floor|hallway|high-rise'), 'apartment-tower'],
+  [wb('dining|table|chair|buffet|feast|potluck|thanksgiving|toast'), 'dining-table'],
+  [wb('sofa|couch|living room|armchair|coffee table|rug|curtain|cushion'), 'plush-sofa'],
+  [wb('bath|bathtub|tub|shower|towel|sink|faucet|mirror|soap|toilet|bathroom'), 'bathtub-spa'],
+  [wb('bed|pillow|blanket|mattress|bedroom|bunk|closet|nightstand|sheet'), 'cozy-bed'],
+  [wb('lamp|light|bulb|ceiling|switch|outlet|lantern'), 'floor-lamp'],
+  [wb('broom|vacuum|mop|dust|sweep|chore|housework'), 'broom-vacuum'],
+  [wb('spray|sponge|detergent|bleach|bucket|wipe|cleaner|sanitize'), 'spray-bucket'],
+  [wb('wrench|hammer|screwdriver|drill|pliers|nail|screw|leak|pipe|repair|plumber|tools?|hardware'), 'wrench-hammer'],
   // Food
-  [/apple|peach|pear|cherry|plum|fruit/, 'red-apple'],
-  [/banana|mango|pineapple|papaya/, 'yellow-banana'],
-  [/strawberr|blueberr|raspberr|berry/, 'strawberry'],
-  [/watermelon|melon|cantaloupe/, 'watermelon'],
-  [/grape|orange|lemon|lime|citrus|avocado/, 'grapes-citrus'],
-  [/carrot|broccoli|spinach|lettuce|celery|cabbage|vegetable|produce|salad|herb/, 'carrot-broccoli'],
-  [/tomato|corn|pepper|onion|garlic|potato|mushroom|cucumber|eggplant/, 'tomato-corn'],
-  [/meat|beef|steak|chicken|poultry|turkey|pork|lamb|sausage|bacon/, 'steak-poultry'],
-  [/seafood|salmon|fish|shrimp|crab|lobster|tuna|deli|sushi|oyster/, 'salmon-shrimp'],
-  [/grocery|aisle|market|supermarket|cart|basket|organic|farmers/, 'grocery-cart'],
-  [/milk|carton|jar|bottle|can|box|package|container|bag|loaf|dozen/, 'milk-jar'],
-  [/scale|weight|gram|kilogram|cup|tablespoon|teaspoon|liter|gallon|thermometer/, 'kitchen-scale'],
-  [/pot|pan|skillet|oven|stove|boil|simmer|saucepan|kettle|bake/, 'cooking-pot'],
-  [/knife|cutting board|utensil|spatula|whisk|peeler|colander|ladle|tongs|bowl|prep/, 'chef-knife'],
-  [/burger|fries|fast food|sandwich|hot dog|combo|drive-thru|soda/, 'burger-fries'],
-  [/pizza|slice|cheese|pasta|taco|noodle/, 'pizza-slice'],
-  [/restaurant|menu|waiter|server|appetizer|entree|dessert|reservation|check|plate|napkin/, 'restaurant-dish'],
+  [wb('apples?|peaches?|pears?|cherr\\w*|plums?|pomegranates?|fruits?'), 'red-apple'],
+  [wb('bananas?|mangoes?|mango|pineapples?|papayas?'), 'yellow-banana'],
+  [wb('strawberr\\w*|blueberr\\w*|raspberr\\w*|berr\\w*'), 'strawberry'],
+  [wb('watermelons?|melons?|cantaloupes?'), 'watermelon'],
+  [wb('grapes?|oranges?|lemons?|limes?|citrus|avocados?'), 'grapes-citrus'],
+  [wb('carrots?|broccoli|spinach|lettuce|celery|cabbage|vegetables?|produce|salad|herbs?'), 'carrot-broccoli'],
+  [wb('tomato\\w*|corn|peppers?|onions?|garlic|potato\\w*|mushrooms?|cucumbers?|eggplants?'), 'tomato-corn'],
+  [wb('meat|beef|steak|chicken|poultry|turkey|pork|lamb|sausage|bacon'), 'steak-poultry'],
+  [wb('seafood|salmon|fish|shrimp|crab|lobster|tuna|deli|sushi|oyster'), 'salmon-shrimp'],
+  [wb('grocery|aisle|market|supermarket|cart|basket|organic|farmers'), 'grocery-cart'],
+  [wb('milk|carton|jar|bottle|can|box|package|container|loaf|dozen'), 'milk-jar'],
+  [wb('scale|weight|gram|kilogram|cup|tablespoon|teaspoon|liter|gallon'), 'kitchen-scale'],
+  [wb('pot|pan|skillet|oven|stove|boil|simmer|saucepan|kettle|bake'), 'cooking-pot'],
+  [wb('knife|cutting board|utensils?|spatula|whisk|peeler|colander|ladle|tongs|bowl|prep'), 'chef-knife'],
+  [wb('burger|fries|fast food|sandwich|hot dog|combo|drive-thru|soda'), 'burger-fries'],
+  [wb('pizza|slice|cheese|pasta|taco|noodles?'), 'pizza-slice'],
+  [wb('restaurant|menu|waiter|server|appetizer|entree|dessert|reservation|check|plate|napkin'), 'restaurant-dish'],
   // Clothing
-  [/t-shirt|shirt|sweater|hoodie|jeans|pants|shorts|casual|jersey|everyday/, 'tshirt-casual'],
-  [/coat|jacket|parka|scarf|gloves|beanie|raincoat|boots|seasonal|wetsuit/, 'winter-coat'],
-  [/suit|blazer|tie|dress|skirt|formal|tuxedo|blouse/, 'suit-dress'],
-  [/pajama|sleepwear|robe|underwear|socks|slippers/, 'pajamas-robe'],
-  [/vest|uniform|apron|scrubs|coverall|workplace cloth/, 'safety-vest'],
-  [/shoe|sneaker|boot|sandal|heel|cleat|hiking boot|loafer/, 'sneakers-shoes'],
-  [/handbag|purse|belt|sunglass|hat|watch|jewelry|scarf|accessory|glove/, 'handbag-hat'],
-  [/fabric|cotton|wool|silk|denim|stripe|plaid|floral|fit|size|zipper|button|collar/, 'fabric-swatch'],
-  [/sew|needle|thread|spool|tailor|alteration|hem|pattern|stitch|scissors/, 'sewing-spool'],
-  [/laundry|washer|dryer|iron|stain|bleach|detergent|fold|hanger/, 'washing-machine'],
+  [wb('t-shirt|shirt|sweater|hoodie|jeans|pants|shorts|casual|jersey|everyday'), 'tshirt-casual'],
+  [wb('coat|jacket|parka|scarf|gloves?|beanie|raincoat|boots?|seasonal|wetsuit'), 'winter-coat'],
+  [wb('suit|blazer|tie|dress|skirt|formal|tuxedo|blouse'), 'suit-dress'],
+  [wb('pajamas?|sleepwear|robe|underwear|socks|slippers'), 'pajamas-robe'],
+  [wb('vest|uniform|apron|scrubs|coverall|workplace cloth\\w*'), 'safety-vest'],
+  [wb('shoes?|sneakers?|sandals?|heels?|cleats?|hiking boot|loafers?'), 'sneakers-shoes'],
+  [wb('handbag|purse|belt|sunglass\\w*|hat|watch|jewelry|accessory'), 'handbag-hat'],
+  [wb('fabric|cotton|wool|silk|denim|floral|fit|zipper|button|collar'), 'fabric-swatch'],
+  [wb('sew\\w*|needle|thread|spool|tailor|alteration|stitch|scissors'), 'sewing-spool'],
+  [wb('laundry|washer|dryer|iron|stain|fold|hanger'), 'washing-machine'],
   // Health
-  [/body|arm|leg|shoulder|knee|ankle|heart|lung|stomach|brain|muscle|bone|skin|organ/, 'body-silhouette'],
-  [/toothbrush|toothpaste|floss|hygiene|deodorant|soap|wash|shave|lotion/, 'toothbrush-soap'],
-  [/fever|cough|sore|headache|symptom|rash|sprain|bruise|allergy|thermometer|sick leave/, 'thermometer'],
-  [/stethoscope|doctor|clinic|checkup|nurse|blood pressure|exam|vet|veterinarian|medical/, 'stethoscope'],
-  [/pharmacy|pill|prescription|medicine|capsule|tablet|ointment|syrup|dosage|refill|vitamin/, 'medicine-pills'],
-  [/first aid|bandage|gauze|antiseptic|splint|ice pack|kit|cpr/, 'firstaid-kit'],
-  [/tooth|dental|dentist|cavity|braces|crown|gum|filling/, 'dental-tooth'],
-  [/ambulance|911|emergency|paramedic|siren|urgent|er/, 'ambulance'],
-  [/hospital|ward|x-ray|surgery|patient|wheelchair|iv|recovery/, 'hospital-bed'],
+  [wb('body|arm|leg|shoulder|knee|ankle|heart|lungs?|stomach|brain|muscle|bone|skin|organ'), 'body-silhouette'],
+  [wb('toothbrush|toothpaste|floss|hygiene|deodorant|wash|shave|lotion'), 'toothbrush-soap'],
+  [wb('fever|cough|sore|headache|symptoms?|rash|sprain|bruise|allergy|thermometer|sick leave'), 'thermometer'],
+  [wb('stethoscope|doctor|clinic|checkup|nurse|blood pressure|exam|vet|veterinarian|medical'), 'stethoscope'],
+  [wb('pharmacy|pills?|prescription|medicine|capsule|tablet|ointment|syrup|dosage|refill|vitamin'), 'medicine-pills'],
+  [wb('first aid|bandage|gauze|antiseptic|splint|ice pack|kit|cpr'), 'firstaid-kit'],
+  [wb('tooth|teeth|dental|dentist|cavity|braces|crown|gum|filling'), 'dental-tooth'],
+  [wb('ambulance|911|emergency|paramedic|siren|urgent|er'), 'ambulance'],
+  [wb('hospital|ward|x-ray|surgery|patient|wheelchair|iv|recovery'), 'hospital-bed'],
   // City, Civic, Transit, Work
-  [/downtown|skyline|plaza|headquarters|district|tower|skyscraper/, 'city-buildings'],
-  [/street|sidewalk|crosswalk|curb|lane|avenue|block|intersection|pedestrian/, 'crosswalk-street'],
-  [/traffic light|signal|red light|green light|crosswalk signal/, 'traffic-light'],
-  [/stop sign|yield|speed limit|sign|detour|one-way|no parking/, 'stop-sign'],
-  [/mall|store|shop|escalator|food court|department store|kiosk/, 'mall-storefront'],
-  [/bank|atm|vault|checking|savings|loan|deposit|teller|interest/, 'bank-atm'],
-  [/library|shelf|librarian|catalog|archive|scholarly database|artifact/, 'library-shelf'],
-  [/post office|mail|stamp|envelope|package|parcel|zip code|postcard|card|note/, 'mailbox-letter'],
-  [/court|judge|jury|law|legal|gavel|attorney|lawyer|verdict|civil rights|abolition|bias/, 'judge-gavel'],
-  [/police|safety|security|shield|guard|lifeguard|helmet|goggles|life jacket|crime|neighborhood watch/, 'shield-badge'],
-  [/disaster|earthquake|hurricane|wildfire|alert|evacuate|shelter|misinformation|plagiarism|defect/, 'warning-alert'],
-  [/bus|shuttle|fare|bus stop|route|commute/, 'city-bus'],
-  [/subway|train|metro|rail|station|platform|ticket machine|ferry/, 'subway-train'],
-  [/car|sedan|suv|taxi|rideshare|ev|electric vehicle|dashboard|trunk|hood/, 'sedan-car'],
-  [/truck|van|pickup|freight|shipment|forklift|pallet|cargo/, 'delivery-truck'],
-  [/tire|wheel|engine|battery|brake|oil|windshield|headlight|mirror|mechanic|wiper/, 'car-tire-engine'],
-  [/gas|fuel|pump|station|mileage|charging|fossil/, 'gas-pump'],
-  [/map|gps|route|highway|exit|bridge|tunnel|trailhead|trade route/, 'road-map'],
-  [/airplane|airport|flight|boarding|runway|jet|airline|luggage/, 'airplane-jet'],
-  [/briefcase|resume|cv|interview|career|job|occupation|application|offer|conference room|org chart|networking/, 'briefcase-resume'],
-  [/laptop|computer|keyboard|shortcut|spreadsheet|email|printer|desk|file format|folder|software/, 'office-laptop'],
-  [/headset|customer support|call center|microphone|receptionist/, 'office-headset'],
-  [/factory|assembly|warehouse|machinery|manufacturing|gear|raw material|operations|quality/, 'factory-robot'],
-  [/farm|tractor|barn|crop|harvest|livestock|ranch|landscap|lawnmower|soil|seed|compost/, 'farm-tractor'],
-  [/hotel|bell|concierge|front desk|room key|check-in|suite|housekeeping/, 'hotel-bell'],
-  [/chef|waitstaff|tray|kitchen staff|barista|food service|catering|bussing/, 'chef-tray'],
-  [/crane|construction|scaffold|blueprint|concrete|lumber|beam|site/, 'crane-beam'],
-  [/hard hat|helmet|ppe|earplug|protective|job safety/, 'hard-hat'],
-  [/fire extinguisher|smoke|alarm|exit sign|hazard|spill/, 'fire-extinguisher'],
-  [/trophy|promotion|bonus|goal|award|milestone|honors/, 'trophy-chart'],
+  [wb('downtown|skyline|plaza|headquarters|district|tower|skyscraper'), 'city-buildings'],
+  [wb('street|sidewalk|crosswalk|curb|lane|avenue|block|intersection|pedestrian'), 'crosswalk-street'],
+  [wb('traffic light|signal|red light|green light|crosswalk signal'), 'traffic-light'],
+  [wb('stop sign|yield|speed limit|sign|detour|one-way|no parking'), 'stop-sign'],
+  [wb('store|shop|escalator|food court|department store|kiosk'), 'mall-storefront'],
+  [wb('bank|atm|vault|checking|savings|loan|teller|interest'), 'bank-atm'],
+  [wb('library|shelf|librarian|catalog|archive|scholarly database|artifact'), 'library-shelf'],
+  [wb('post office|mail|stamp|envelope|parcel|zip code|postcard|card'), 'mailbox-letter'],
+  [wb('court|judge|jury|law|legal|gavel|attorney|lawyer|verdict|civil rights|abolition|bias'), 'judge-gavel'],
+  [wb('police|safety|security|shield|guard|lifeguard|helmet|goggles|life jacket|crime|neighborhood watch'), 'shield-badge'],
+  [wb('disaster|earthquake|hurricane|wildfire|alert|evacuate|shelter|misinformation|plagiarism|defect'), 'warning-alert'],
+  [wb('bus|shuttle|fare|bus stop|route|commute'), 'city-bus'],
+  [wb('subway|train|metro|rail|station|platform|ticket machine|ferry'), 'subway-train'],
+  [wb('car|sedan|suv|taxi|rideshare|ev|electric vehicle|dashboard|trunk|hood'), 'sedan-car'],
+  [wb('truck|van|pickup|freight|shipment|forklift|pallet|cargo'), 'delivery-truck'],
+  [wb('tire|wheel|engine|battery|brake|oil|windshield|headlight|mechanic|wiper'), 'car-tire-engine'],
+  [wb('gas|fuel|pump|mileage|charging|fossil'), 'gas-pump'],
+  [wb('map|gps|highway|exit|bridge|tunnel|trailhead|trade route'), 'road-map'],
+  [wb('airplane|airport|flight|boarding|runway|jet|airline|luggage'), 'airplane-jet'],
+  [wb('briefcase|resume|cv|interview|career|job|occupation|application|offer|conference room|org chart|networking'), 'briefcase-resume'],
+  [wb('laptop|computer|keyboard|shortcut|spreadsheet|email|printer|desk|file format|folder|software'), 'office-laptop'],
+  [wb('headset|customer support|call center|microphone|receptionist'), 'office-headset'],
+  [wb('factory|assembly|warehouse|machinery|manufacturing|gear|raw material|operations|quality'), 'factory-robot'],
+  [wb('farm|tractor|barn|crop|harvest|livestock|ranch|landscap\\w*|lawnmower|soil|compost'), 'farm-tractor'],
+  [wb('hotel|bell|concierge|front desk|room key|check-in|suite|housekeeping'), 'hotel-bell'],
+  [wb('chef|waitstaff|tray|kitchen staff|barista|food service|catering|bussing'), 'chef-tray'],
+  [wb('crane|construction|scaffold|blueprint|concrete|lumber|beam|site'), 'crane-beam'],
+  [wb('hard hat|ppe|earplug|protective|job safety'), 'hard-hat'],
+  [wb('fire extinguisher|smoke|exit sign|hazard|spill'), 'fire-extinguisher'],
+  [wb('trophy|promotion|bonus|goal|award|milestone|honors'), 'trophy-chart'],
   // Science, Nature, Animals, Sports, Culture
-  [/graduation|cap and gown|tassel|major|academic|college/, 'graduation-cap'],
-  [/equation|variable|algebra|geometry|formula|math|calculus/, 'math-board'],
-  [/graph|chart|bar graph|line chart|probability|data|analytics|statistics/, 'bar-line-chart'],
-  [/microscope|cell|biology|specimen|lens/, 'microscope'],
-  [/flask|beaker|test tube|experiment|hypothesis|molecule|atom|chemistry|science|r&d|photosynthesis/, 'science-flask'],
-  [/globe|world|continent|equator|civilization|dynasty|empire|renaissance|history|immigration|colony|cultural heritage|humanities|carbon footprint/, 'world-globe'],
-  [/vase|artifact|pottery|archaeologist|museum|gallery|primary source/, 'museum-vase'],
-  [/cloud|browser|bookmark|website|domain|search query|internet|digital|streaming|podcast|wifi/, 'cloud-browser'],
-  [/saturn|planet|solar system|galaxy|orbit|gravity|universe|comet|asteroid/, 'ringed-saturn'],
-  [/rocket|astronaut|spacecraft|launch|mission/, 'space-rocket'],
-  [/telescope|observatory|star|constellation/, 'telescope'],
-  [/eclipse|moon|twilight|shadow/, 'solar-eclipse'],
-  [/glacier|mountain|canyon|valley|peak|cliff|waterfall|volcano/, 'glacier-peak'],
-  [/cactus|desert|oasis|succulent|sand/, 'desert-cactus'],
-  [/tree|oak|pine|evergreen|trunk|bark|branch|root|rainforest|forest|canopy|woods|wildlife sanctuary/, 'oak-tree'],
-  [/leaf|leaves|autumn|maple|seed|acorn|sprout/, 'autumn-leaf'],
-  [/rose|bouquet|petal|stem|thorn|bud|blossom/, 'red-rose'],
-  [/sunflower|daisy|marigold|pollen|nectar/, 'sunflower'],
-  [/tulip|lavender|lily|orchid|flower/, 'tulip-lavender'],
-  [/whale|dolphin|shark|stingray|coral|marine|aquarium/, 'blue-whale'],
-  [/octopus|jellyfish|squid|crab|reef/, 'orange-octopus'],
-  [/turtle|lizard|chameleon|crocodile|snake|reptile/, 'sea-turtle'],
-  [/frog|tadpole|amphibian|pond/, 'green-frog'],
-  [/eagle|hawk|bird|beak|wing|feather|nest|rooster|hen|duck/, 'golden-eagle'],
-  [/owl|hummingbird|robin|nocturnal/, 'wide-owl'],
-  [/butterfly|caterpillar|honeybee|bee|hive|ant|dragonfly|insect/, 'butterfly-bee'],
-  [/spider|web|arachnid/, 'spider-web'],
-  [/puppy|dog|kitten|cat|leash|collar|hamster|guinea pig|squirrel|chipmunk|pet/, 'cute-puppy'],
-  [/sheep|cow|goat|horse|stable|flock|herd|pasture/, 'farm-sheep'],
-  [/elephant|kangaroo|koala|gorilla|chimpanzee|mammal/, 'gray-elephant'],
-  [/lion|tiger|cheetah|bear|cub|wolf|fox|deer|moose|wildlife|habitat/, 'lion-bear'],
-  [/solar panel|solar|photovoltaic|renewable|conservation|energy/, 'solar-panel'],
-  [/wind turbine|turbine|wind|windmill|recycling/, 'wind-turbine'],
-  [/park|bench|swing|slide|seesaw|jungle gym|playground|picnic|fountain|amusement/, 'park-swing'],
-  [/beach|shoreline|tide|wave|rip current|seashell|sandcastle|boardwalk|wetland|peninsula|island/, 'beach-umbrella'],
-  [/tent|campsite|sleeping bag|camping|trail|hiking|headlamp|bug spray/, 'camping-tent'],
-  [/campfire|s'mores|s’mores|bonfire|firewood/, 'campfire'],
-  [/kayak|paddle|surfboard|surfing|snorkeling|scuba|swimming|sailing|sailboat|pool|goggles/, 'kayak-surf'],
-  [/ski|snowboard|ice hockey|hockey|sled|slope/, 'skis-board'],
-  [/soccer|football|kick|cleat|goal|pitch|dribble/, 'soccer-ball'],
-  [/basketball|volleyball|baseball|softball|hoop|rebound|bounce|referee|coach|bat|ball pump/, 'basketball-hoop'],
-  [/tennis|badminton|racket|shuttlecock|serve|golf|archery|ping-pong/, 'tennis-racket'],
-  [/bicycle|cycling|bike|track|marathon|sprint|hurdle|jogging/, 'road-bicycle'],
-  [/dumbbell|kettlebell|yoga mat|jump rope|gym|martial arts|boxing|gymnastics|climbing|dive|block/, 'dumbbells-mat'],
-  [/camera|lens|tripod|shutter|aperture|sd card|memory card|photo/, 'mirrorless-camera'],
-  [/headphone|speaker|bluetooth|audio guide|playlist|earbuds/, 'headphones-speaker'],
-  [/cinema|movie|film|theater|stage|musical|trailer|genre|applause|entertainment/, 'cinema-theater'],
-  [/piano|keyboard|orchestra|choir|melody|lyrics|concert/, 'grand-piano'],
-  [/guitar|acoustic|electric guitar|ukulele/, 'acoustic-guitar'],
-  [/violin|cello|drum|rhythm|percussion|trumpet|flute/, 'violin-drums'],
-  [/fireworks|lantern|parade|lunar new year|new year|festival|sparkler/, 'fireworks-lantern'],
-  [/birthday cake|cake|candle|cupcake|frosting/, 'birthday-cake'],
-  [/balloon|streamer|gift|wrapping|surprise party|party game|ribbon/, 'balloons-gift'],
+  [wb('graduation|cap and gown|tassel|major|academic'), 'graduation-cap'],
+  [wb('equation|variable|algebra|geometry|formula|calculus'), 'math-board'],
+  [wb('graph|chart|bar graph|line chart|probability|data|analytics|statistics'), 'bar-line-chart'],
+  [wb('microscope|cell|biology|specimen'), 'microscope'],
+  [wb('flask|beaker|test tube|experiment|hypothesis|molecule|atom|chemistry|science|r&d|photosynthesis'), 'science-flask'],
+  [wb('globe|world|continent|equator|civilization|dynasty|empire|renaissance|history|immigration|colony|cultural heritage|humanities|carbon footprint'), 'world-globe'],
+  [wb('vase|pottery|archaeologist|museum|gallery|primary source'), 'museum-vase'],
+  [wb('cloud|browser|bookmark|website|domain|search query|internet|digital|streaming|podcast|wifi'), 'cloud-browser'],
+  [wb('saturn|planets?|solar system|galaxy|orbit|gravity|universe|comet|asteroid'), 'ringed-saturn'],
+  [wb('rocket|astronaut|spacecraft|launch|mission'), 'space-rocket'],
+  [wb('telescope|observatory|stars?|constellation'), 'telescope'],
+  [wb('eclipse|moon|twilight|shadow'), 'solar-eclipse'],
+  [wb('glacier|mountain|canyon|valley|peak|cliff|waterfall|volcano'), 'glacier-peak'],
+  [wb('cactus|desert|oasis|succulent|sand'), 'desert-cactus'],
+  [wb('trees?|oak|pine|evergreen|bark|branch|root|rainforest|forest|canopy|woods|wildlife sanctuary'), 'oak-tree'],
+  [wb('leaf|leaves|autumn|maple|acorn|sprout'), 'autumn-leaf'],
+  [wb('rose|bouquet|petal|stem|thorn|bud|blossom'), 'red-rose'],
+  [wb('sunflower|daisy|marigold|pollen|nectar'), 'sunflower'],
+  [wb('tulip|lavender|lily|orchid|flowers?'), 'tulip-lavender'],
+  [wb('whale|dolphin|shark|stingray|coral|marine|aquarium'), 'blue-whale'],
+  [wb('octopus|jellyfish|squid|reef'), 'orange-octopus'],
+  [wb('turtle|lizard|chameleon|crocodile|snake|reptile'), 'sea-turtle'],
+  [wb('frog|tadpole|amphibian|pond'), 'green-frog'],
+  [wb('eagle|hawk|birds?|beak|wing|feather|nest|rooster|hen|duck'), 'golden-eagle'],
+  [wb('owl|hummingbird|robin|nocturnal'), 'wide-owl'],
+  [wb('butterfly|caterpillar|honeybee|bee|hive|ant|dragonfly|insect'), 'butterfly-bee'],
+  [wb('spider|web|arachnid'), 'spider-web'],
+  [wb('puppy|dog|kitten|cat|leash|hamster|guinea pig|squirrel|chipmunk|pet'), 'cute-puppy'],
+  [wb('sheep|cow|goat|horse|stable|flock|herd|pasture'), 'farm-sheep'],
+  [wb('elephant|kangaroo|koala|gorilla|chimpanzee|mammal'), 'gray-elephant'],
+  [wb('lion|tiger|cheetah|bear|cub|wolf|fox|deer|moose|wildlife|habitat'), 'lion-bear'],
+  [wb('solar panel|solar|photovoltaic|renewable|conservation|energy'), 'solar-panel'],
+  [wb('wind turbine|turbine|wind|windmill|recycling'), 'wind-turbine'],
+  [wb('park|bench|swing|slide|seesaw|jungle gym|playground|picnic|fountain|amusement'), 'park-swing'],
+  [wb('beach|shoreline|tide|wave|rip current|seashell|sandcastle|boardwalk|wetland|peninsula|island'), 'beach-umbrella'],
+  [wb('tent|campsite|sleeping bag|camping|trail|hiking|headlamp|bug spray'), 'camping-tent'],
+  [wb('campfire|s\'mores|s’mores|bonfire|firewood'), 'campfire'],
+  [wb('kayak|paddle|surfboard|surfing|snorkeling|scuba|swimming|sailing|sailboat|pool'), 'kayak-surf'],
+  [wb('ski|snowboard\\w*|ice hockey|hockey|sled|slope'), 'skis-board'],
+  [wb('soccer|football|kick|pitch|dribble'), 'soccer-ball'],
+  [wb('basketball|volleyball|baseball|softball|hoop|rebound|bounce|referee|coach|bat|ball pump'), 'basketball-hoop'],
+  [wb('tennis|badminton|racket|shuttlecock|serve|golf|archery|ping-pong'), 'tennis-racket'],
+  [wb('bicycle|cycling|bike|track|marathon|sprint|hurdle|jogging'), 'road-bicycle'],
+  [wb('dumbbell|kettlebell|yoga mat|jump rope|gym|martial arts|boxing|gymnastics|climbing|dive'), 'dumbbells-mat'],
+  [wb('camera|lens|tripod|shutter|aperture|sd card|memory card|photos?'), 'mirrorless-camera'],
+  [wb('headphones?|speaker|bluetooth|audio guide|playlist|earbuds'), 'headphones-speaker'],
+  [wb('cinema|movie|film|theater|stage|musical|trailer|genre|applause|entertainment'), 'cinema-theater'],
+  [wb('piano|orchestra|choir|melody|lyrics|concert'), 'grand-piano'],
+  [wb('guitar|acoustic|electric guitar|ukulele'), 'acoustic-guitar'],
+  [wb('violin|cello|drum|rhythm|percussion|trumpet|flute'), 'violin-drums'],
+  [wb('fireworks|parade|lunar new year|new year|festival|sparkler'), 'fireworks-lantern'],
+  [wb('birthday cake|cake|candle|cupcake|frosting'), 'birthday-cake'],
+  [wb('balloons?|streamer|gift|wrapping|surprise party|party game|ribbon'), 'balloons-gift'],
 ];
 
 /**
@@ -276,33 +285,33 @@ const MOTIF_TO_CANDIDATES: Record<VisualMotif, ConcreteObjectKey[]> = {
 };
 
 const ACTION_KEYWORD_RULES: ReadonlyArray<[RegExp, ConcreteActionKey]> = [
-  [/greet|shake hands|wave|introduce|welcome|hug/, 'act-greet'],
-  [/call|phone|dial|leave a message|hang up|text/, 'act-phone'],
-  [/ask|talk|say|chat|discuss|apolog|thank|compliment|negotiate|advocate|recommend|interview|congratulate|cheer/, 'act-talk'],
-  [/write|fill out|sign|draft|cite|paraphrase|chronicle|plot|formulate|record|resume|apply|submit|take notes|edit/, 'act-write'],
-  [/read|study|research|verify|cross-check|analyze|audit|enroll|review|search|filter|browse/, 'act-read'],
-  [/buy|shop|pay|budget|save|deposit|withdraw|bargain|order|tip|book|reserve|rent|exchange/, 'act-shop'],
-  [/cook|boil|bake|chop|stir|fry|grill|slice|roast|simmer|preheat|measure|prepare/, 'act-cook'],
-  [/eat|dine|taste|sip|drink|serve|host|feast/, 'act-eat'],
-  [/clean|sweep|mop|vacuum|wipe|rinse|dust|tidy|sort|pack out|declutter/, 'act-clean'],
-  [/fix|repair|tighten|hammer|install|replace|assemble|operate|build|inspect|inflate|tune/, 'act-repair'],
-  [/wear|put on|try on|zip|button|lace up|strap on|dress|hem|sew|alter/, 'act-dress'],
-  [/wash|laundry|fold|iron|dry|brush|floss|shower/, 'act-wash'],
-  [/treat|checkup|prescribe|bandage|vaccinate|adopt|groom|feed|rest|recover|hydrate|sunscreen/, 'act-care'],
-  [/drive|park|brake|merge|yield|pull over|refuel|load/, 'act-drive'],
-  [/board|transfer|catch the bus|commute|ride/, 'act-transit'],
-  [/navigate|turn|cross|follow|wander|hike|hit the trail|pitch a tent|put out|explore/, 'act-navigate'],
-  [/work|clock in|delegate|escalate|report|back up|export|share|compress|unzip|pair|solve|multiply|round/, 'act-work'],
-  [/collaborate|team|cover a shift|take turns|rehearse|mentor|network|volunteer|vote/, 'act-team'],
-  [/plant|water|prune|mow|harvest|sprout|shed|pollinate|trim|arrange|wilt|bloom|restore/, 'act-plant'],
-  [/experiment|observe|microscope|conclusion|excavate|erode|preserve/, 'act-lab'],
-  [/launch|orbit|telescope|space/, 'act-space'],
-  [/camouflage|hatch|glide|bask|soar|hover|spin|chirp|sting|graze|hibernate|forage|poach|migrate|adapt/, 'act-wildlife'],
-  [/conserve|cut emissions|switch to renewables|recycle|compost/, 'act-eco'],
-  [/run|jog|sprint|dribble|serve|score|pass|tie|dive|warm up|stretch|work out|pace|beat|rerack|push on the swing/, 'act-run-sport'],
-  [/swim|snorkel|surf|catch a wave|wade|carve|ski|glide on ice|kayak|sail/, 'act-water-snow'],
-  [/frame|zoom|exposure|photo|play an instrument|sing|hum|binge|spoil|ovation/, 'act-photo-music'],
-  [/celebrate|decorate|make a wish|blow out|unwrap|raise a toast|throw a party|toss graduation|walk across the stage|turn the tassel/, 'act-celebrate'],
+  [wb('greet|shake hands|wave|introduce|welcome|hug'), 'act-greet'],
+  [wb('call|phone|dial|leave a message|hang up|text'), 'act-phone'],
+  [wb('ask|talk|say|chat|discuss|apolog\\w*|thank|compliment|negotiate|advocate|recommend|interview|congratulate|cheer'), 'act-talk'],
+  [wb('write|fill out|sign|draft|cite|paraphrase|chronicle|plot|formulate|record|resume|apply|submit|take notes|edit'), 'act-write'],
+  [wb('read|study|research|verify|cross-check|analyze|audit|enroll|review|search|filter|browse'), 'act-read'],
+  [wb('buy|shop|pay|budget|save|deposit|withdraw|bargain|order|tip|book|reserve|rent|exchange'), 'act-shop'],
+  [wb('cook|boil|bake|chop|stir|fry|grill|slice|roast|simmer|preheat|measure|prepare|peel'), 'act-cook'],
+  [wb('eat|dine|taste|sip|drink|serve|host|feast'), 'act-eat'],
+  [wb('clean|sweep|mop|vacuum|wipe|rinse|dust|tidy|sort|pack out|declutter'), 'act-clean'],
+  [wb('fix|repair|tighten|hammer|install|replace|assemble|operate|build|inspect|inflate|tune'), 'act-repair'],
+  [wb('wear|put on|try on|zip|button|lace up|strap on|dress|hem|sew|alter'), 'act-dress'],
+  [wb('wash|laundry|fold|iron|dry|brush|floss|shower'), 'act-wash'],
+  [wb('treat|checkup|prescribe|bandage|vaccinate|adopt|groom|feed|rest|recover|hydrate|sunscreen'), 'act-care'],
+  [wb('drive|park|brake|merge|yield|pull over|refuel|load'), 'act-drive'],
+  [wb('board|transfer|catch the bus|commute|ride'), 'act-transit'],
+  [wb('navigate|turn|cross|follow|wander|hike|hit the trail|pitch a tent|put out|explore'), 'act-navigate'],
+  [wb('work|clock in|delegate|escalate|report|back up|export|share|compress|unzip|pair|solve|multiply|round'), 'act-work'],
+  [wb('collaborate|team|cover a shift|take turns|rehearse|mentor|network|volunteer|vote'), 'act-team'],
+  [wb('plant|water|prune|mow|harvest|sprout|shed|pollinate|trim|arrange|wilt|bloom|restore'), 'act-plant'],
+  [wb('experiment|observe|microscope|conclusion|excavate|erode|preserve'), 'act-lab'],
+  [wb('launch|orbit|telescope|space'), 'act-space'],
+  [wb('camouflage|hatch|glide|bask|soar|hover|spin|chirp|sting|graze|hibernate|forage|poach|migrate|adapt'), 'act-wildlife'],
+  [wb('conserve|cut emissions|switch to renewables|recycle|compost'), 'act-eco'],
+  [wb('run|jog|sprint|dribble|serve|score|pass|tie|dive|warm up|stretch|work out|pace|beat|rerack|push on the swing'), 'act-run-sport'],
+  [wb('swim|snorkel|surf|catch a wave|wade|carve|ski|glide on ice|kayak|sail'), 'act-water-snow'],
+  [wb('frame|zoom|exposure|photo|play an instrument|sing|hum|binge|spoil|ovation'), 'act-photo-music'],
+  [wb('celebrate|decorate|make a wish|blow out|unwrap|raise a toast|throw a party|toss graduation|walk across the stage|turn the tassel'), 'act-celebrate'],
 ];
 
 const MOTIF_TO_ACTIONS: Record<VisualMotif, ConcreteActionKey[]> = {
@@ -420,19 +429,28 @@ const ALL_ACTION_POOL: ConcreteActionKey[] = [
 ];
 
 export function resolveConcreteObjectsForTopic(objects: TopicVocabDraft[]): ConcreteObjectKey[] {
+  const slice = objects.slice(0, 8);
+  const assigned: Array<ConcreteObjectKey | null> = slice.map(() => null);
   const used = new Set<ConcreteObjectKey>();
-  return objects.slice(0, 8).map((item) => {
-    const haystack = `${item.word} ${item.collocation}`.toLowerCase();
 
-    // 1. Try exact keyword rules first
+  // Phase A: Claim ALL exact word-boundary matches first so earlier fallback slots
+  // can NEVER steal a later slot's exact literal illustration (e.g., telescope / rocket / eclipse).
+  slice.forEach((item, idx) => {
+    const wordText = item.word.toLowerCase();
     for (const [pattern, candidate] of OBJECT_KEYWORD_RULES) {
-      if (pattern.test(haystack) && !used.has(candidate)) {
+      if (pattern.test(wordText) && !used.has(candidate)) {
         used.add(candidate);
-        return candidate;
+        assigned[idx] = candidate;
+        return;
       }
     }
+  });
 
-    // 2. Fall back to motif-family distinct concrete subjects
+  // Phase B: Fill remaining slots strictly within the topic's domain motif family first,
+  // then collocation with word boundaries, then global unique fallback.
+  return slice.map((item, idx) => {
+    if (assigned[idx]) return assigned[idx]!;
+
     const family = MOTIF_TO_CANDIDATES[item.motif] ?? ALL_OBJECT_POOL;
     for (const candidate of family) {
       if (!used.has(candidate)) {
@@ -441,7 +459,14 @@ export function resolveConcreteObjectsForTopic(objects: TopicVocabDraft[]): Conc
       }
     }
 
-    // 3. Final unique guarantee across global pool
+    const collocationText = item.collocation.toLowerCase();
+    for (const [pattern, candidate] of OBJECT_KEYWORD_RULES) {
+      if (pattern.test(collocationText) && !used.has(candidate)) {
+        used.add(candidate);
+        return candidate;
+      }
+    }
+
     for (const candidate of ALL_OBJECT_POOL) {
       if (!used.has(candidate)) {
         used.add(candidate);
@@ -453,16 +478,25 @@ export function resolveConcreteObjectsForTopic(objects: TopicVocabDraft[]): Conc
 }
 
 export function resolveConcreteActionsForTopic(actions: TopicVocabDraft[]): ConcreteActionKey[] {
+  const slice = actions.slice(0, 4);
+  const assigned: Array<ConcreteActionKey | null> = slice.map(() => null);
   const used = new Set<ConcreteActionKey>();
-  return actions.slice(0, 4).map((item) => {
-    const haystack = `${item.word} ${item.collocation}`.toLowerCase();
 
+  // Phase A: Claim exact verb matches first across all 4 action slots
+  slice.forEach((item, idx) => {
+    const wordText = item.word.toLowerCase();
     for (const [pattern, candidate] of ACTION_KEYWORD_RULES) {
-      if (pattern.test(haystack) && !used.has(candidate)) {
+      if (pattern.test(wordText) && !used.has(candidate)) {
         used.add(candidate);
-        return candidate;
+        assigned[idx] = candidate;
+        return;
       }
     }
+  });
+
+  // Phase B: Fill remaining action slots from domain motif family
+  return slice.map((item, idx) => {
+    if (assigned[idx]) return assigned[idx]!;
 
     const family = MOTIF_TO_ACTIONS[item.motif] ?? ALL_ACTION_POOL;
     for (const candidate of family) {

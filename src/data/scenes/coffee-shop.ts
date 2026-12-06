@@ -357,8 +357,8 @@ export const coffeeShopScene: SceneData = {
       y: 65,
       w: 150,
       h: 95,
-      badgeX: 920,
-      badgeY: 112,
+      badgeX: 866,
+      badgeY: 86,
       vocab: {
         id: 'cafe-action-order',
         slug: 'place-an-order',
@@ -385,8 +385,8 @@ export const coffeeShopScene: SceneData = {
       y: 70,
       w: 185,
       h: 100,
-      badgeX: 202,
-      badgeY: 118,
+      badgeX: 132,
+      badgeY: 92,
       vocab: {
         id: 'cafe-action-customize',
         slug: 'customize-a-drink',

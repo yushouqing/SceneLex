@@ -90,10 +90,10 @@ export function EditorialMotifGlyph({ motif, accent }: MotifProps) {
             return (
               <line
                 key={deg}
-                x1={56 + Math.cos(rad) * 25}
-                y1={46 + Math.sin(rad) * 25}
-                x2={56 + Math.cos(rad) * 32}
-                y2={46 + Math.sin(rad) * 32}
+                x1={Number((56 + Math.cos(rad) * 25).toFixed(2))}
+                y1={Number((46 + Math.sin(rad) * 25).toFixed(2))}
+                x2={Number((56 + Math.cos(rad) * 32).toFixed(2))}
+                y2={Number((46 + Math.sin(rad) * 32).toFixed(2))}
                 stroke="#D97706"
                 strokeWidth="3"
                 strokeLinecap="round"

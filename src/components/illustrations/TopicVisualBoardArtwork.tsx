@@ -2,6 +2,7 @@ import { ACTION_TILE_SLOTS, type TopicVisualMetadata } from '@/data/topics/build
 import { isDarkEnvironment, SceneEnvironmentBackdrop, type SceneEnvironmentId } from './SceneEnvironments';
 import { ConcreteObjectIllustration } from './concrete/ConcreteObjectArt';
 import { ActionVignetteIllustration } from './concrete/ActionVignettesArt';
+import { ClayDioramaStage, getClayObjectFilterUrl } from './ClayStudioDefs';
 
 export interface TopicArtworkProps {
   visual: TopicVisualMetadata;
@@ -113,17 +114,15 @@ function AmbientLivingDetails({ env }: { env: SceneEnvironmentId }) {
 }
 
 /**
- * Full-bleed Panoramic Illustrated Scene rendered for all 156 unit-level topics
+ * Unified SceneLex 3.0 — 3D Polymer Clay Miniature Diorama rendered for ALL 156 unit-level topics
  * (`viewBox="0 0 1200 760"`).
  *
- * SceneLex 2.0 Architecture:
- * 1. Full-bleed domain panoramic environment with subtle atmospheric lighting & ambient motion.
- * 2. 6 spatial perspective layouts (interior-room, street-perspective, market-shelf,
- *    sky-land-water, orbital-focus, stage-showcase) with 2.5D multi-layer parallax.
- * 3. 8 large, vivid, full-color concrete objects (0 duplicates inside any scene) supporting
- *    Brain-Science Silhouette Recall (`data-scene-object`).
- * 4. 4 bottom Expressive Action Storyboard Vignettes (A–D).
- * 5. Zero English/Chinese text spoilers so Blind Recall remains 100% pure!
+ * Features:
+ * 1. Shared warm archival `#FAF8F4` studio stage & extruded 3D clay diorama plinth (`ClayDioramaStage`).
+ * 2. 34 domain environments with subtle ambient motion & 2.5D multi-layer parallax.
+ * 3. 8 vivid concrete objects sculpted with the SVG 3D Polymer Clay specular + contact-shadow shader
+ *    and full Silhouette Recall support (`data-scene-object`).
+ * 4. 4 tactile extruded 3D polymer clay Action Tiles (A–D) with zero text spoilers.
  */
 export function TopicVisualBoardArtwork({
   visual,
@@ -133,27 +132,19 @@ export function TopicVisualBoardArtwork({
   const { accentColor, code, environment, slots, objectSubjects, actionSubjects } = visual;
   const darkEnv = isDarkEnvironment(environment);
   const codeKey = code.replace(/\./g, '-');
+  const stageUid = `topic-${codeKey}`;
+  const clayObjFilter = getClayObjectFilterUrl(stageUid);
 
-  const bgShiftX = parallax.x * -5;
-  const bgShiftY = parallax.y * -3;
-  const midShiftX = parallax.x * 4;
-  const midShiftY = parallax.y * 2.5;
-  const frontShiftX = parallax.x * 9;
-  const frontShiftY = parallax.y * 5;
-
-  const gradId = `scene-light-${codeKey}`;
+  const bgShiftX = Number((parallax.x * -5).toFixed(2));
+  const bgShiftY = Number((parallax.y * -3).toFixed(2));
+  const midShiftX = Number((parallax.x * 4).toFixed(2));
+  const midShiftY = Number((parallax.y * 2.5).toFixed(2));
+  const frontShiftX = Number((parallax.x * 9).toFixed(2));
+  const frontShiftY = Number((parallax.y * 5).toFixed(2));
 
   return (
-    <g aria-hidden="true">
-      <defs>
-        <radialGradient id={gradId} cx="50%" cy="18%" r="72%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity={darkEnv ? 0.08 : 0.32} />
-          <stop offset="70%" stopColor="#FFFFFF" stopOpacity="0" />
-          <stop offset="100%" stopColor="#0F172A" stopOpacity={darkEnv ? 0.25 : 0.09} />
-        </radialGradient>
-      </defs>
-
-      {/* Layer 0: Full-bleed panoramic environment with subtle far-depth parallax */}
+    <ClayDioramaStage uid={stageUid} accentColor={accentColor} darkEnv={darkEnv}>
+      {/* Layer 0: Full-bleed domain environment with subtle far-depth parallax */}
       <g
         style={{
           transform: `translate3d(${bgShiftX}px, ${bgShiftY}px, 0)`,
@@ -164,40 +155,38 @@ export function TopicVisualBoardArtwork({
         <AmbientLivingDetails env={environment} />
       </g>
 
-      {/* Atmospheric top-light & warm depth wash */}
-      <rect x="0" y="0" width="1200" height="584" fill={`url(#${gradId})`} className="pointer-events-none" />
+      {/* Soft recessed warm clay shelf strip separating scene from bottom Action Tiles */}
+      <rect
+        x="14"
+        y="578"
+        width="1172"
+        height="160"
+        fill={darkEnv ? '#0F172A' : '#F3ECE0'}
+        fillOpacity={darkEnv ? 0.55 : 0.72}
+      />
+      <line
+        x1="28"
+        y1="578"
+        x2="1172"
+        y2="578"
+        stroke={darkEnv ? '#FFFFFF' : '#D6CBB8'}
+        strokeOpacity={darkEnv ? 0.14 : 0.75}
+        strokeWidth="2"
+      />
 
-      {/* Subtle corner plate stamp (non-spoiler code only) */}
-      <g transform="translate(16, 12)">
-        <rect
-          x="0"
-          y="0"
-          width="66"
-          height="28"
-          rx="9"
-          fill={accentColor}
-          fillOpacity="0.92"
-          stroke={darkEnv ? '#FFFFFF' : '#1E293B'}
-          strokeWidth="1.8"
-        />
-        <text x="33" y="19" textAnchor="middle" fontSize="13" fontWeight="800" fill="#FFFFFF">
-          {code}
-        </text>
-      </g>
-
-      {/* Layers 1 & 2: 8 Concrete Full-Color Objects with depth-scaled perspective & 2.5D parallax */}
+      {/* Layers 1 & 2: 8 Sculpted 3D Clay Miniature Objects with grounded ambient occlusion */}
       {slots.map((slot, idx) => {
         const subject = objectSubjects[idx] ?? 'book-stack';
         const hotspotId = `t${codeKey}-o${idx + 1}`;
         const isRevealed = revealedIds ? revealedIds.has(hotspotId) : false;
-        const cx = slot.x + slot.w / 2;
-        const cy = slot.y + slot.h / 2;
-        const groundY = slot.y + slot.h - 20;
+        const cx = Number((slot.x + slot.w / 2).toFixed(2));
+        const cy = Number((slot.y + slot.h / 2).toFixed(2));
+        const groundY = Number((slot.y + slot.h - 18).toFixed(2));
         const scale = slot.depthScale;
         const drawW = 200 * scale;
         const drawH = 160 * scale;
-        const artX = cx - drawW / 2;
-        const artY = cy - drawH / 2 - 4;
+        const artX = Number((cx - drawW / 2).toFixed(2));
+        const artY = Number((cy - drawH / 2 - 4).toFixed(2));
         const sx = slot.layer === 'front' ? frontShiftX : midShiftX;
         const sy = slot.layer === 'front' ? frontShiftY : midShiftY;
 
@@ -209,29 +198,41 @@ export function TopicVisualBoardArtwork({
               transition: 'transform 160ms ease-out',
             }}
           >
+            {/* Subtle luminous clay halo on dark cosmic/night environments */}
             {darkEnv && (
               <ellipse
                 cx={cx}
                 cy={cy}
-                rx={94 * scale}
-                ry={74 * scale}
-                fill="#FFFFFF"
-                fillOpacity="0.11"
+                rx={Number((92 * scale).toFixed(2))}
+                ry={Number((72 * scale).toFixed(2))}
+                fill="#FFF8EB"
+                fillOpacity="0.13"
               />
             )}
-            {/* Soft grounded ambient-occlusion cast shadow */}
+
+            {/* Sculpted soft clay miniature pedestal & double-layer warm contact shadow */}
+            <ellipse
+              cx={cx}
+              cy={Number((groundY + 3).toFixed(2))}
+              rx={Number((78 * scale).toFixed(2))}
+              ry={Number((15 * scale).toFixed(2))}
+              fill={darkEnv ? '#020617' : '#3B281B'}
+              fillOpacity={darkEnv ? 0.45 : 0.15}
+            />
             <ellipse
               cx={cx}
               cy={groundY}
-              rx={76 * scale}
-              ry={14 * scale}
-              fill={darkEnv ? '#020617' : '#0F172A'}
-              fillOpacity={darkEnv ? 0.45 : 0.13}
+              rx={Number((56 * scale).toFixed(2))}
+              ry={Number((9 * scale).toFixed(2))}
+              fill={darkEnv ? '#1E293B' : '#FFFDF8'}
+              fillOpacity={darkEnv ? 0.35 : 0.48}
             />
-            {/* Concrete full-color illustration tagged for Silhouette Recall */}
+
+            {/* Concrete full-color illustration with 3D Polymer Clay specular shader */}
             <g
               data-scene-object="true"
               data-revealed={isRevealed ? 'true' : 'false'}
+              filter={clayObjFilter}
               transform={`translate(${artX}, ${artY}) scale(${scale})`}
             >
               <ConcreteObjectIllustration subject={subject} accent={accentColor} />
@@ -240,52 +241,73 @@ export function TopicVisualBoardArtwork({
         );
       })}
 
-      {/* Layer 3: 4 Bottom Expressive Action Storyboard Vignettes (A–D) */}
+      {/* Layer 3: 4 Tactile 3D Extruded Polymer Clay Action Tiles (A–D) */}
       {ACTION_TILE_SLOTS.map((slot, idx) => {
         const action = actionSubjects[idx] ?? 'act-check';
         const hotspotId = `t${codeKey}-a${idx + 1}`;
         const isRevealed = revealedIds ? revealedIds.has(hotspotId) : false;
         return (
           <g key={idx}>
+            {/* Soft warm drop shadow on diorama stage */}
             <rect
-              x={slot.x + 3}
-              y={slot.y + 4}
+              x={slot.x + 2}
+              y={slot.y + 9}
               width={slot.w}
-              height={slot.h}
-              rx="18"
-              fill="#0F172A"
-              fillOpacity={darkEnv ? 0.35 : 0.09}
+              height={slot.h - 2}
+              rx="22"
+              fill="#2B1F16"
+              fillOpacity={darkEnv ? 0.42 : 0.13}
             />
+            {/* Thick extruded 3D clay tile bottom lip */}
+            <rect
+              x={slot.x}
+              y={slot.y + 5}
+              width={slot.w}
+              height={slot.h - 2}
+              rx="22"
+              fill={accentColor}
+              fillOpacity={darkEnv ? 0.65 : 0.34}
+            />
+            {/* Matte warm ivory polymer clay tile surface */}
             <rect
               x={slot.x}
               y={slot.y}
               width={slot.w}
-              height={slot.h}
-              rx="18"
-              fill={darkEnv ? '#F8FAFC' : '#FFFFFF'}
-              fillOpacity={darkEnv ? 0.96 : 0.94}
-              stroke="#1E293B"
-              strokeWidth="2.4"
+              height={slot.h - 4}
+              rx="22"
+              fill={darkEnv ? '#F8FAFC' : '#FFFDF9'}
+              stroke={darkEnv ? '#E2E8F0' : '#E5DCCB'}
+              strokeWidth="2"
             />
+            {/* Recessed inner pastel clay medallion */}
             <rect
-              x={slot.x + 12}
-              y={slot.y + 12}
-              width={slot.w - 24}
-              height={slot.h - 24}
-              rx="12"
-              fill="#FEF9C3"
-              fillOpacity="0.6"
+              x={slot.x + 10}
+              y={slot.y + 9}
+              width={slot.w - 20}
+              height={slot.h - 22}
+              rx="15"
+              fill={accentColor}
+              fillOpacity="0.09"
+            />
+            {/* Top specular rim bevel */}
+            <path
+              d={`M ${slot.x + 22} ${slot.y + 3} H ${slot.x + slot.w - 22}`}
+              stroke="#FFFFFF"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeOpacity="0.85"
             />
             <g
               data-scene-object="true"
               data-revealed={isRevealed ? 'true' : 'false'}
-              transform={`translate(${slot.x + 24}, ${slot.y + 16})`}
+              filter={clayObjFilter}
+              transform={`translate(${slot.x + 24}, ${slot.y + 14})`}
             >
               <ActionVignetteIllustration action={action} accent={accentColor} />
             </g>
           </g>
         );
       })}
-    </g>
+    </ClayDioramaStage>
   );
 }

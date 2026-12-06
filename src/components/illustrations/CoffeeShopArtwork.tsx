@@ -7,42 +7,40 @@ export function CoffeeShopArtwork() {
       <rect x="35" y="385" width="1130" height="24" rx="6" fill="#9A6B42" stroke="#1E293B" strokeWidth="2.5" />
       <rect x="45" y="409" width="1110" height="118" fill="#B88454" stroke="#1E293B" strokeWidth="2.5" />
 
-      {/* 2. Chalkboard Menu Board */}
+      {/* 2. Chalkboard Menu Board (decorative chalk bars & coffee bean motif — zero Blind Recall spoilers) */}
       <g>
-        <rect x="345" y="45" width="440" height="165" rx="8" fill="#1E293B" stroke="#78350F" strokeWidth="6" />
-        <text x="565" y="84" textAnchor="middle" fill="#FDE68A" fontSize="22" fontWeight="700" fontFamily="serif">
-          DAILY COFFEE &amp; BREAKFAST
-        </text>
-        <line x1="380" y1="98" x2="750" y2="98" stroke="#475569" strokeWidth="1.5" />
-        <text x="385" y="132" fill="#F8FAFC" fontSize="15" fontFamily="monospace">
-          DRIP COFFEE ...... $3.50
-        </text>
-        <text x="385" y="160" fill="#F8FAFC" fontSize="15" fontFamily="monospace">
-          ICED LATTE ....... $5.25
-        </text>
-        <text x="385" y="188" fill="#2DD4BF" fontSize="15" fontFamily="monospace">
-          OAT MILK / DECAF   +$0.75
-        </text>
+        <rect x="345" y="45" width="440" height="165" rx="14" fill="#23303E" stroke="#8A5A33" strokeWidth="7" />
+        <line x1="400" y1="84" x2="730" y2="84" stroke="#FDE68A" strokeWidth="6" strokeLinecap="round" />
+        <line x1="380" y1="102" x2="750" y2="102" stroke="#475569" strokeWidth="2" />
+        <circle cx="395" cy="130" r="6" fill="#F59E0B" />
+        <line x1="415" y1="130" x2="660" y2="130" stroke="#F8FAFC" strokeWidth="5" strokeLinecap="round" strokeOpacity="0.85" />
+        <line x1="690" y1="130" x2="742" y2="130" stroke="#FDE68A" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="395" cy="158" r="6" fill="#38BDF8" />
+        <line x1="415" y1="158" x2="640" y2="158" stroke="#F8FAFC" strokeWidth="5" strokeLinecap="round" strokeOpacity="0.85" />
+        <line x1="690" y1="158" x2="742" y2="158" stroke="#FDE68A" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="395" cy="186" r="6" fill="#2DD4BF" />
+        <line x1="415" y1="186" x2="620" y2="186" stroke="#2DD4BF" strokeWidth="5" strokeLinecap="round" />
+        <line x1="690" y1="186" x2="742" y2="186" stroke="#FDE68A" strokeWidth="5" strokeLinecap="round" />
       </g>
 
-      {/* B. Customize a Drink Callout */}
+      {/* B. Customize a Drink Visual Card (milk carton + ice cubes + sugar dial) */}
       <g>
-        <rect x="110" y="70" width="185" height="100" rx="12" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" strokeDasharray="5 3" />
-        <text x="202" y="112" textAnchor="middle" fill="#92400E" fontSize="13" fontWeight="700">
-          Oat Milk · Half Sweet
-        </text>
-        <text x="202" y="138" textAnchor="middle" fill="#B45309" fontSize="12">
-          Less Ice · Decaf
-        </text>
+        <rect x="110" y="70" width="185" height="100" rx="16" fill="#FEF3C7" stroke="#D97706" strokeWidth="2.5" />
+        <rect x="134" y="96" width="32" height="52" rx="6" fill="#FFFFFF" stroke="#0F766E" strokeWidth="2.2" />
+        <polygon points="134,96 150,82 166,96" fill="#CCFBF1" stroke="#0F766E" strokeWidth="2" />
+        <rect x="184" y="106" width="24" height="24" rx="5" fill="#BAE6FD" stroke="#0284C7" strokeWidth="2" />
+        <rect x="200" y="120" width="24" height="24" rx="5" fill="#E0F2FE" stroke="#0284C7" strokeWidth="2" />
+        <circle cx="256" cy="120" r="18" fill="#FDE68A" stroke="#D97706" strokeWidth="2.2" />
+        <path d="M248 120 H264 M256 112 V128" stroke="#B45309" strokeWidth="3" strokeLinecap="round" />
       </g>
 
-      {/* A. Place an Order Sign */}
+      {/* A. Place an Order Visual Counter Bell & Tray */}
       <g>
-        <rect x="845" y="65" width="150" height="95" rx="12" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" strokeDasharray="5 3" />
-        <rect x="875" y="96" width="90" height="34" rx="6" fill="#0D9488" />
-        <text x="920" y="118" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">
-          ORDER HERE
-        </text>
+        <rect x="845" y="65" width="150" height="95" rx="16" fill="#FEF3C7" stroke="#D97706" strokeWidth="2.5" />
+        <path d="M884 128 A36 32 0 0 1 956 128 Z" fill="#0F766E" />
+        <rect x="876" y="128" width="88" height="10" rx="5" fill="#78350F" />
+        <circle cx="920" cy="92" r="6" fill="#F59E0B" />
+        <path d="M902 82 L908 88 M938 82 L932 88 M920 74 V82" stroke="#D97706" strokeWidth="3" strokeLinecap="round" />
       </g>
 
       {/* 1. Espresso Machine */}
@@ -151,15 +149,14 @@ export function CoffeeShopArtwork() {
         <circle cx="860" cy="622" r="11" fill="#F8FAFC" stroke="#78350F" strokeWidth="2" />
       </g>
 
-      {/* D. Pickup Bar Zone */}
+      {/* D. Pickup Bar Zone (steaming takeaway cup + check badge — zero text spoilers) */}
       <g>
-        <rect x="970" y="566" width="144" height="106" rx="12" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" strokeDasharray="5 3" />
-        <text x="1042" y="612" textAnchor="middle" fill="#92400E" fontSize="14" fontWeight="700">
-          PICKUP BAR
-        </text>
-        <text x="1042" y="636" textAnchor="middle" fill="#B45309" fontSize="12">
-          Order #42 Ready!
-        </text>
+        <rect x="970" y="566" width="144" height="106" rx="16" fill="#FEF3C7" stroke="#D97706" strokeWidth="2.5" />
+        <polygon points="1018,602 1066,602 1060,652 1024,652" fill="#FFFFFF" stroke="#78350F" strokeWidth="2.4" />
+        <rect x="1014" y="592" width="56" height="10" rx="4" fill="#78350F" />
+        <rect x="1021" y="618" width="42" height="18" rx="3" fill="#D97706" />
+        <circle cx="1076" cy="596" r="14" fill="#16A34A" />
+        <path d="M1070 596 L1074 600 L1082 591" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </g>
   );

@@ -258,7 +258,7 @@ export function HomeClient() {
               </div>
               <div>
                 <div className="font-mono-code text-lg font-bold text-[var(--color-accent)]">
-                  {liveVocabCount.toLocaleString()}
+                  {liveVocabCount.toLocaleString('en-US')}
                 </div>
                 <div className="text-[var(--text-muted)]">
                   {isTW ? '雙軌實景詞條' : '双轨实景词条'}

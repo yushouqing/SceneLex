@@ -126,10 +126,10 @@ export function renderEverydayHomeObject(subject: ConcreteObjectKey, accent: str
             return (
               <line
                 key={d}
-                x1={76 + Math.cos(rad) * 36}
-                y1={64 + Math.sin(rad) * 36}
-                x2={76 + Math.cos(rad) * 46}
-                y2={64 + Math.sin(rad) * 46}
+                x1={Number((76 + Math.cos(rad) * 36).toFixed(2))}
+                y1={Number((64 + Math.sin(rad) * 36).toFixed(2))}
+                x2={Number((76 + Math.cos(rad) * 46).toFixed(2))}
+                y2={Number((64 + Math.sin(rad) * 46).toFixed(2))}
                 stroke="#EA580C"
                 strokeWidth="3.6"
                 strokeLinecap="round"
@@ -234,10 +234,10 @@ export function renderEverydayHomeObject(subject: ConcreteObjectKey, accent: str
             return (
               <line
                 key={d}
-                x1={100 + Math.cos(r) * 35}
-                y1={80 + Math.sin(r) * 35}
-                x2={100 + Math.cos(r) * 41}
-                y2={80 + Math.sin(r) * 41}
+                x1={Number((100 + Math.cos(r) * 35).toFixed(2))}
+                y1={Number((80 + Math.sin(r) * 35).toFixed(2))}
+                x2={Number((100 + Math.cos(r) * 41).toFixed(2))}
+                y2={Number((80 + Math.sin(r) * 41).toFixed(2))}
                 stroke="#1E293B"
                 strokeWidth={d % 90 === 0 ? 3 : 1.8}
                 strokeLinecap="round"
