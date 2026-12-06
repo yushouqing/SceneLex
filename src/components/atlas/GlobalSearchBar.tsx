@@ -1,0 +1,153 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { Search, Volume2, ArrowRight, X } from 'lucide-react';
+import { searchCatalog } from '@/lib/search';
+import { speakText } from '@/lib/speech';
+import { useAppState } from '@/context/AppStateProvider';
+import type { VocabTag } from '@/types/scenelex';
+
+export function GlobalSearchBar() {
+  const { locale } = useAppState();
+  const [query, setQuery] = useState('');
+  const [tagFilter, setTagFilter] = useState<VocabTag | undefined>(undefined);
+
+  const results = useMemo(() => {
+    if (!query.trim() && !tagFilter) return null;
+    return searchCatalog(query, { tag: tagFilter });
+  }, [query, tagFilter]);
+
+  return (
+    <div className="w-full">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={
+              locale === 'zh-TW'
+                ? '雙語即時搜尋：輸入英文或中文（如 blender、水波蛋、deductible、醫療保險）...'
+                : '双语实时搜索：输入英文或中文（如 blender、水波蛋、deductible、医疗保险）...'
+            }
+            className="min-h-[48px] w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] pl-10 pr-10 text-sm text-[var(--text-primary)] shadow-sm placeholder:text-[var(--text-muted)] focus:border-[var(--color-primary)] focus:outline-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          {(['core3000', 'awl'] as VocabTag[]).map((tag) => {
+            const active = tagFilter === tag;
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setTagFilter(active ? undefined : tag)}
+                className={[
+                  'min-h-[44px] rounded-xl border px-3.5 text-xs font-semibold transition cursor-pointer',
+                  active
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--color-primary)]',
+                ].join(' ')}
+              >
+                {tag === 'core3000' ? '🔑 Core 3000' : '🎓 AWL 学术词'}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {results && (
+        <div className="mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-lg">
+          <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+            <span>
+              {locale === 'zh-TW'
+                ? `找到 ${results.vocab.length} 個互動詞條 · ${results.topics.length} 個主題`
+                : `找到 ${results.vocab.length} 个互动词条 · ${results.topics.length} 个主题`}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setTagFilter(undefined);
+              }}
+              className="font-medium text-[var(--color-primary)] hover:underline cursor-pointer"
+            >
+              {locale === 'zh-TW' ? '清除篩選' : '清除筛选'}
+            </button>
+          </div>
+
+          {results.vocab.length > 0 ? (
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {results.vocab.slice(0, 9).map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3"
+                >
+                  <div className="min-w-0">
+                    <Link
+                      href={`/words/${item.slug}`}
+                      className="block truncate text-sm font-bold text-[var(--text-primary)] hover:text-[var(--color-primary)]"
+                    >
+                      {item.word}
+                    </Link>
+                    <p className="truncate text-xs text-[var(--text-muted)]">
+                      {locale === 'zh-TW' ? item.zhTW : item.zhCN} ·{' '}
+                      <Link href={`/scenes/${item.sceneSlug}`} className="text-[var(--color-primary)] hover:underline">
+                        {item.sceneTitleEn}
+                      </Link>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speakText(item.word)}
+                    aria-label={`Speak ${item.word}`}
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-card)] text-[var(--color-primary)] shadow-sm cursor-pointer"
+                  >
+                    <Volume2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : results.topics.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {results.topics.slice(0, 12).map((t) =>
+                t.liveSceneSlug ? (
+                  <Link
+                    key={t.code}
+                    href={`/scenes/${t.liveSceneSlug}`}
+                    className="inline-flex items-center gap-1 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-white"
+                  >
+                    {t.code} {t.en} <ArrowRight className="h-3 w-3" />
+                  </Link>
+                ) : (
+                  <span
+                    key={t.code}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3 py-1.5 text-xs text-[var(--text-muted)]"
+                  >
+                    {t.code} {t.en} ({locale === 'zh-TW' ? t.zhTW : t.zhCN})
+                  </span>
+                )
+              )}
+            </div>
+          ) : (
+            <p className="mt-3 text-xs text-[var(--text-muted)]">
+              {locale === 'zh-TW' ? '沒有找到匹配項，試試搜尋 kitchen、egg 或 co-pay。' : '没有找到匹配项，试试搜索 kitchen、egg 或 co-pay。'}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
