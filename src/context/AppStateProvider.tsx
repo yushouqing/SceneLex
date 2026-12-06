@@ -20,6 +20,7 @@ import {
   updateDailyStreak,
 } from '@/lib/fsrs-store';
 import { getTodayDateString } from '@/lib/daily-challenge';
+import { getVocabById } from '@/data/scenes';
 import type { DailyRecord, Locale, UserState } from '@/types/scenelex';
 
 interface AppStateContextValue {
@@ -104,7 +105,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setState(next);
   }, []);
 
-  const dueReviewIds = useMemo(() => getDueReviewIds(state), [state]);
+  const dueReviewIds = useMemo(
+    () => getDueReviewIds(state).filter((id) => Boolean(getVocabById(id))),
+    [state]
+  );
   const masteredSet = useMemo(() => new Set(state.masteredWordIds), [state.masteredWordIds]);
 
   const value = useMemo<AppStateContextValue>(

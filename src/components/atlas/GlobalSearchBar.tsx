@@ -25,6 +25,7 @@ export function GlobalSearchBar() {
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="search"
+            aria-label={locale === 'zh-TW' ? '雙語搜尋單字與主題' : '双语搜索单词与主题'}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
@@ -57,11 +58,15 @@ export function GlobalSearchBar() {
                 className={[
                   'min-h-[44px] rounded-xl border px-3.5 text-xs font-semibold transition cursor-pointer',
                   active
-                    ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-[var(--on-primary)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--color-primary)]',
                 ].join(' ')}
               >
-                {tag === 'core3000' ? '🔑 Core 3000' : '🎓 AWL 学术词'}
+                {tag === 'core3000'
+                  ? '🔑 Core 3000'
+                  : locale === 'zh-TW'
+                    ? '🎓 AWL 學術詞'
+                    : '🎓 AWL 学术词'}
               </button>
             );
           })}
@@ -69,7 +74,7 @@ export function GlobalSearchBar() {
       </div>
 
       {results && (
-        <div className="mt-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-lg">
+        <div className="mt-3 space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-lg">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
             <span>
               {locale === 'zh-TW'
@@ -88,62 +93,83 @@ export function GlobalSearchBar() {
             </button>
           </div>
 
-          {results.vocab.length > 0 ? (
-            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {results.vocab.slice(0, 9).map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3"
-                >
-                  <div className="min-w-0">
-                    <Link
-                      href={`/words/${item.slug}`}
-                      className="block truncate text-sm font-bold text-[var(--text-primary)] hover:text-[var(--color-primary)]"
-                    >
-                      {item.word}
-                    </Link>
-                    <p className="truncate text-xs text-[var(--text-muted)]">
-                      {locale === 'zh-TW' ? item.zhTW : item.zhCN} ·{' '}
-                      <Link href={`/scenes/${item.sceneSlug}`} className="text-[var(--color-primary)] hover:underline">
-                        {item.sceneTitleEn}
+          {results.vocab.length > 0 && (
+            <div>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                {locale === 'zh-TW' ? '互動詞條' : '互动词条'}
+                {results.vocab.length > 12
+                  ? locale === 'zh-TW'
+                    ? `（顯示前 12 / 共 ${results.vocab.length} 筆）`
+                    : `（显示前 12 / 共 ${results.vocab.length} 条）`
+                  : ''}
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {results.vocab.slice(0, 12).map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-3"
+                  >
+                    <div className="min-w-0">
+                      <Link
+                        href={`/words/${item.slug}`}
+                        className="block truncate text-sm font-bold text-[var(--text-primary)] hover:text-[var(--color-primary)]"
+                      >
+                        {item.word}
                       </Link>
-                    </p>
+                      <p className="truncate text-xs text-[var(--text-muted)]">
+                        {locale === 'zh-TW' ? item.zhTW : item.zhCN} ·{' '}
+                        <Link href={`/scenes/${item.sceneSlug}`} className="text-[var(--color-primary)] hover:underline">
+                          {item.sceneTitleEn}
+                        </Link>
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => speakText(item.word)}
+                      aria-label={`Speak ${item.word}`}
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-card)] text-[var(--color-primary)] shadow-sm cursor-pointer"
+                    >
+                      <Volume2 className="h-4 w-4" />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => speakText(item.word)}
-                    aria-label={`Speak ${item.word}`}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-card)] text-[var(--color-primary)] shadow-sm cursor-pointer"
-                  >
-                    <Volume2 className="h-4 w-4" />
-                  </button>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          ) : results.topics.length > 0 ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {results.topics.slice(0, 12).map((t) =>
-                t.liveSceneSlug ? (
-                  <Link
-                    key={t.code}
-                    href={`/scenes/${t.liveSceneSlug}`}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-white"
-                  >
-                    {t.code} {t.en} <ArrowRight className="h-3 w-3" />
-                  </Link>
-                ) : (
-                  <span
-                    key={t.code}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3 py-1.5 text-xs text-[var(--text-muted)]"
-                  >
-                    {t.code} {t.en} ({locale === 'zh-TW' ? t.zhTW : t.zhCN})
-                  </span>
-                )
-              )}
+          )}
+
+          {results.topics.length > 0 && (
+            <div>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                {locale === 'zh-TW' ? '匹配主題' : '匹配主题'}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {results.topics.slice(0, 12).map((t) =>
+                  t.liveSceneSlug ? (
+                    <Link
+                      key={t.code}
+                      href={`/scenes/${t.liveSceneSlug}`}
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--on-primary)]"
+                    >
+                      {t.code} {t.en} ({locale === 'zh-TW' ? t.zhTW : t.zhCN}) <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  ) : (
+                    <span
+                      key={t.code}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-3 py-1.5 text-xs text-[var(--text-muted)]"
+                    >
+                      {t.code} {t.en} ({locale === 'zh-TW' ? t.zhTW : t.zhCN})
+                    </span>
+                  )
+                )}
+              </div>
             </div>
-          ) : (
-            <p className="mt-3 text-xs text-[var(--text-muted)]">
-              {locale === 'zh-TW' ? '沒有找到匹配項，試試搜尋 kitchen、egg 或 co-pay。' : '没有找到匹配项，试试搜索 kitchen、egg 或 co-pay。'}
+          )}
+
+          {results.vocab.length === 0 && results.topics.length === 0 && (
+            <p className="text-xs text-[var(--text-muted)]">
+              {locale === 'zh-TW'
+                ? '沒有找到匹配項，試試搜尋 kitchen、egg 或 co-pay。'
+                : '没有找到匹配项，试试搜索 kitchen、egg 或 co-pay。'}
             </p>
           )}
         </div>

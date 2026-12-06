@@ -1,5 +1,5 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs';
-import type { Locale, StoredCard, UserState, VocabItem } from '@/types/scenelex';
+import type { DailyRecord, Locale, StoredCard, UserState, VocabItem } from '@/types/scenelex';
 
 export const STORAGE_KEY = 'scenelex_state_v1';
 
@@ -18,37 +18,84 @@ export function createInitialState(): UserState {
   };
 }
 
+function isValidStoredCard(val: unknown): val is StoredCard {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return false;
+  const c = val as Record<string, unknown>;
+  if (typeof c.vocabId !== 'string' || !c.vocabId) return false;
+  if (typeof c.due !== 'string' || !Number.isFinite(Date.parse(c.due))) return false;
+  if (typeof c.stability !== 'number' || !Number.isFinite(c.stability)) return false;
+  if (typeof c.difficulty !== 'number' || !Number.isFinite(c.difficulty)) return false;
+  if (typeof c.elapsed_days !== 'number' || !Number.isFinite(c.elapsed_days)) return false;
+  if (typeof c.scheduled_days !== 'number' || !Number.isFinite(c.scheduled_days)) return false;
+  if (typeof c.reps !== 'number' || !Number.isFinite(c.reps)) return false;
+  if (typeof c.lapses !== 'number' || !Number.isFinite(c.lapses)) return false;
+  if (typeof c.state !== 'number' || ![0, 1, 2, 3].includes(c.state)) return false;
+  if (c.last_review !== undefined && (typeof c.last_review !== 'string' || !Number.isFinite(Date.parse(c.last_review)))) {
+    return false;
+  }
+  return true;
+}
+
+function isValidDailyRecord(val: unknown): val is DailyRecord {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return false;
+  const r = val as Record<string, unknown>;
+  return (
+    typeof r.date === 'string' &&
+    typeof r.sceneSlug === 'string' &&
+    Array.isArray(r.results) &&
+    r.results.every((b) => typeof b === 'boolean') &&
+    typeof r.score === 'number' &&
+    typeof r.total === 'number'
+  );
+}
+
 function sanitizeUserState(raw: unknown): UserState {
   const base = createInitialState();
-  if (!raw || typeof raw !== 'object') return base;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
   const obj = raw as Record<string, unknown>;
+
+  const safeCards: Record<string, StoredCard> = {};
+  if (obj.cards && typeof obj.cards === 'object' && !Array.isArray(obj.cards)) {
+    for (const [k, v] of Object.entries(obj.cards as Record<string, unknown>)) {
+      if (isValidStoredCard(v)) {
+        safeCards[k] = {
+          ...v,
+          learning_steps: typeof v.learning_steps === 'number' && Number.isFinite(v.learning_steps) ? v.learning_steps : 0,
+        };
+      }
+    }
+  }
+
+  const safeDaily: Record<string, DailyRecord> = {};
+  if (obj.dailyRecords && typeof obj.dailyRecords === 'object' && !Array.isArray(obj.dailyRecords)) {
+    for (const [k, v] of Object.entries(obj.dailyRecords as Record<string, unknown>)) {
+      if (isValidDailyRecord(v)) {
+        safeDaily[k] = v;
+      }
+    }
+  }
 
   return {
     version: 1,
     locale: obj.locale === 'zh-TW' ? 'zh-TW' : 'zh-CN',
     theme: obj.theme === 'dark' ? 'dark' : 'light',
-    streakDays: typeof obj.streakDays === 'number' && Number.isFinite(obj.streakDays) && obj.streakDays >= 0
-      ? Math.floor(obj.streakDays)
-      : 0,
+    streakDays:
+      typeof obj.streakDays === 'number' && Number.isFinite(obj.streakDays) && obj.streakDays >= 0
+        ? Math.floor(obj.streakDays)
+        : 0,
     lastActiveDate: typeof obj.lastActiveDate === 'string' ? obj.lastActiveDate : null,
     masteredWordIds: Array.isArray(obj.masteredWordIds)
-      ? obj.masteredWordIds.filter((id): id is string => typeof id === 'string')
+      ? Array.from(new Set(obj.masteredWordIds.filter((id): id is string => typeof id === 'string')))
       : [],
-    cards:
-      obj.cards && typeof obj.cards === 'object' && !Array.isArray(obj.cards)
-        ? (obj.cards as Record<string, StoredCard>)
-        : {},
-    dailyRecords:
-      obj.dailyRecords && typeof obj.dailyRecords === 'object' && !Array.isArray(obj.dailyRecords)
-        ? (obj.dailyRecords as UserState['dailyRecords'])
-        : {},
+    cards: safeCards,
+    dailyRecords: safeDaily,
   };
 }
 
 export function loadUserState(storage?: Pick<Storage, 'getItem'>): UserState {
   try {
     const store = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
-    if (!store) return createInitialState();
+    if (!store || typeof store.getItem !== 'function') return createInitialState();
     const raw = store.getItem(STORAGE_KEY);
     if (!raw) return createInitialState();
     const parsed = JSON.parse(raw);
@@ -61,7 +108,7 @@ export function loadUserState(storage?: Pick<Storage, 'getItem'>): UserState {
 export function saveUserState(state: UserState, storage?: Pick<Storage, 'setItem'>): void {
   try {
     const store = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
-    if (!store) return;
+    if (!store || typeof store.setItem !== 'function') return;
     store.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     // Ignore storage quota or private-mode failures gracefully
@@ -100,7 +147,7 @@ function deserializeCard(stored: StoredCard): Card {
 }
 
 export function enqueueForReview(state: UserState, vocabId: string, now: Date = new Date()): UserState {
-  if (state.cards[vocabId]) {
+  if (state.cards[vocabId] && isValidStoredCard(state.cards[vocabId])) {
     return state;
   }
   const empty = createEmptyCard(now);
@@ -121,9 +168,19 @@ export function markWordMastered(
 ): UserState {
   const masteredSet = new Set(state.masteredWordIds);
   masteredSet.add(vocabId);
-  const withCard = enqueueForReview(state, vocabId, now);
+
+  // If the word is already in the FSRS queue and due, advance it as Good instead of creating a new due-now card
+  const existing = state.cards[vocabId];
+  if (existing && isValidStoredCard(existing) && new Date(existing.due).getTime() <= now.getTime()) {
+    const advanced = recordReviewRating(state, vocabId, 3, now);
+    return {
+      ...advanced,
+      masteredWordIds: Array.from(masteredSet),
+    };
+  }
+
   return {
-    ...withCard,
+    ...state,
     masteredWordIds: Array.from(masteredSet),
   };
 }
@@ -147,7 +204,8 @@ export function recordReviewRating(
   rating: 1 | 2 | 3 | 4,
   now: Date = new Date()
 ): UserState {
-  const currentCard = state.cards[vocabId] ? deserializeCard(state.cards[vocabId]) : createEmptyCard(now);
+  const stored = state.cards[vocabId];
+  const currentCard = stored && isValidStoredCard(stored) ? deserializeCard(stored) : createEmptyCard(now);
   const scheduled = scheduler.repeat(currentCard, now);
   const nextCard = scheduled[toGrade(rating)].card;
 
@@ -170,6 +228,7 @@ export function getDueReviewIds(state: UserState, now: Date = new Date()): strin
   const nowMs = now.getTime();
   return Object.values(state.cards)
     .filter((card) => {
+      if (!isValidStoredCard(card)) return false;
       const dueMs = new Date(card.due).getTime();
       return Number.isFinite(dueMs) && dueMs <= nowMs;
     })
@@ -213,11 +272,19 @@ export function importStateJson(
     if (
       !parsed ||
       typeof parsed !== 'object' ||
+      Array.isArray(parsed) ||
       parsed.version !== 1 ||
       !Array.isArray(parsed.masteredWordIds) ||
-      typeof parsed.cards !== 'object'
+      !parsed.cards ||
+      typeof parsed.cards !== 'object' ||
+      Array.isArray(parsed.cards)
     ) {
       return { ok: false, error: 'Invalid SceneLex backup schema' };
+    }
+    for (const v of Object.values(parsed.cards as Record<string, unknown>)) {
+      if (!isValidStoredCard(v)) {
+        return { ok: false, error: 'Backup contains malformed FSRS card entry' };
+      }
     }
     return { ok: true, state: sanitizeUserState(parsed) };
   } catch {

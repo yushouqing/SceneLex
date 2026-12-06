@@ -152,21 +152,27 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
   // Global keyboard shortcuts on the scene studio
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
         return;
       }
       if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
-        setMode((prev) => {
-          if (prev === 'blind') return 'explore';
+        if (mode === 'blind') {
+          clearPendingTimer();
+          setMode('explore');
+        } else {
           startBlindRound();
-          return 'blind';
-        });
+          setMode('blind');
+        }
       } else if (e.key === 'h' || e.key === 'H') {
         e.preventDefault();
         setShowChinese((v) => !v);
       } else if (e.key === ' ' && mode === 'explore' && selectedHotspot) {
+        if (target && (target.tagName === 'BUTTON' || target.tagName === 'A')) {
+          return;
+        }
         e.preventDefault();
         speakText(selectedHotspot.vocab.word);
       } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && mode === 'explore') {
@@ -183,7 +189,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mode, selectedHotspot, selectedId, scene.hotspots, startBlindRound]);
+  }, [mode, selectedHotspot, selectedId, scene.hotspots, startBlindRound, clearPendingTimer]);
 
   const masteredInScene = scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length;
   const tabs: Array<{ id: StudioMode; label: string; icon: typeof Compass }> = [
@@ -257,13 +263,14 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
                 type="button"
                 aria-selected={active}
                 onClick={() => {
+                  clearPendingTimer();
                   if (tab.id === 'blind') startBlindRound();
                   setMode(tab.id);
                 }}
                 className={[
-                  'inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition cursor-pointer',
+                  'inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition cursor-pointer',
                   active
-                    ? 'bg-[var(--color-primary)] text-white shadow-sm'
+                    ? 'bg-[var(--color-primary)] text-[var(--on-primary)] shadow-sm'
                     : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]',
                 ].join(' ')}
               >
@@ -290,7 +297,9 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
                 : '显示中文 (H)'}
           </button>
           <span className="hidden font-mono-code text-[11px] text-[var(--text-muted)] xl:inline">
-            快捷键: Space 播音 · ←/→ 切词 · H 藏中 · B 盲测
+            {locale === 'zh-TW'
+              ? '快捷鍵: Space 播音 · ←/→ 切詞 · H 藏中 · B 盲測'
+              : '快捷键: Space 播音 · ←/→ 切词 · H 藏中 · B 盲测'}
           </span>
         </div>
       </div>

@@ -16,24 +16,27 @@ export interface SearchResult {
 
 export function searchCatalog(query: string, filters: SearchFilters = {}): SearchResult {
   const q = query.trim().toLowerCase();
+  const hasVocabOnlyFilter = Boolean(filters.tag || filters.kind);
 
   const matchesText = (...fields: Array<string | undefined>): boolean => {
     if (!q) return true;
     return fields.some((f) => (f ? f.toLowerCase().includes(q) : false));
   };
 
-  const scenes = SCENES.filter((scene) => {
-    if (filters.unitId && scene.unitId !== filters.unitId) return false;
-    return matchesText(
-      scene.title.en,
-      scene.title.zhCN,
-      scene.title.zhTW,
-      scene.subtitle.en,
-      scene.subtitle.zhCN,
-      scene.subtitle.zhTW,
-      scene.topicCode
-    );
-  });
+  const scenes = hasVocabOnlyFilter && !q
+    ? []
+    : SCENES.filter((scene) => {
+        if (filters.unitId && scene.unitId !== filters.unitId) return false;
+        return matchesText(
+          scene.title.en,
+          scene.title.zhCN,
+          scene.title.zhTW,
+          scene.subtitle.en,
+          scene.subtitle.zhCN,
+          scene.subtitle.zhTW,
+          scene.topicCode
+        );
+      });
 
   const vocab = getAllVocab().filter((item) => {
     if (filters.unitId && item.unitId !== filters.unitId) return false;
@@ -51,11 +54,13 @@ export function searchCatalog(query: string, filters: SearchFilters = {}): Searc
   });
 
   const topics: Array<TopicMeta & { unit: UnitMeta }> = [];
-  for (const unit of UNITS) {
-    if (filters.unitId && unit.id !== filters.unitId) continue;
-    for (const topic of unit.topics) {
-      if (matchesText(topic.code, topic.en, topic.zhCN, topic.zhTW, unit.en, unit.zhCN, unit.zhTW)) {
-        topics.push({ ...topic, unit });
+  if (!(hasVocabOnlyFilter && !q)) {
+    for (const unit of UNITS) {
+      if (filters.unitId && unit.id !== filters.unitId) continue;
+      for (const topic of unit.topics) {
+        if (matchesText(topic.code, topic.en, topic.zhCN, topic.zhTW, unit.en, unit.zhCN, unit.zhTW)) {
+          topics.push({ ...topic, unit });
+        }
       }
     }
   }

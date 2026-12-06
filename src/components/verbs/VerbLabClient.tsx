@@ -60,9 +60,9 @@ export function VerbLabClient() {
             type="button"
             onClick={() => setTab(t.id)}
             className={[
-              'min-h-[40px] rounded-xl px-4 text-xs font-semibold transition cursor-pointer',
+              'min-h-[44px] rounded-xl px-4 text-xs font-semibold transition cursor-pointer',
               tab === t.id
-                ? 'bg-[var(--color-primary)] text-white'
+                ? 'bg-[var(--color-primary)] text-[var(--on-primary)]'
                 : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)]',
             ].join(' ')}
           >
@@ -88,7 +88,7 @@ export function VerbLabClient() {
                       : 'border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--color-primary)]',
                   ].join(' ')}
                 >
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-primary)] font-mono-code text-xs font-bold text-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-primary)] font-mono-code text-xs font-bold text-[var(--on-primary)]">
                     {p.pattern}
                   </span>
                   <p className="mt-2 text-sm font-bold text-[var(--text-primary)]">
@@ -138,10 +138,10 @@ export function VerbLabClient() {
             <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-muted)] text-xs uppercase text-[var(--text-muted)]">
               <tr>
                 <th className="px-4 py-3">Base 原形</th>
-                <th className="px-4 py-3">Past 过去式</th>
-                <th className="px-4 py-3">Past Participle 过去分词</th>
+                <th className="px-4 py-3">{locale === 'zh-TW' ? 'Past 過去式' : 'Past 过去式'}</th>
+                <th className="px-4 py-3">{locale === 'zh-TW' ? 'Past Participle 過去分詞' : 'Past Participle 过去分词'}</th>
                 <th className="px-4 py-3">中文</th>
-                <th className="px-4 py-3">发声</th>
+                <th className="px-4 py-3">{locale === 'zh-TW' ? '發聲' : '发声'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-subtle)]">
@@ -191,7 +191,9 @@ export function VerbLabClient() {
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold text-[var(--text-muted)]">Past 过去式</label>
+              <label className="text-xs font-semibold text-[var(--text-muted)]">
+                {locale === 'zh-TW' ? 'Past 過去式' : 'Past 过去式'}
+              </label>
               <input
                 type="text"
                 value={pastInput}
@@ -201,7 +203,9 @@ export function VerbLabClient() {
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[var(--text-muted)]">Past Participle 过去分词</label>
+              <label className="text-xs font-semibold text-[var(--text-muted)]">
+                {locale === 'zh-TW' ? 'Past Participle 過去分詞' : 'Past Participle 过去分词'}
+              </label>
               <input
                 type="text"
                 value={partInput}
@@ -236,7 +240,7 @@ export function VerbLabClient() {
             <button
               type="button"
               onClick={checkDrill}
-              className="min-h-[44px] flex-1 rounded-xl bg-[var(--color-primary)] text-sm font-semibold text-white cursor-pointer"
+              className="min-h-[44px] flex-1 rounded-xl bg-[var(--color-primary)] text-sm font-semibold text-[var(--on-primary)] cursor-pointer"
             >
               {locale === 'zh-TW' ? '檢查答案' : '检查答案'}
             </button>

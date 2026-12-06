@@ -45,13 +45,13 @@ export function LivingSceneCanvas({
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-3 text-[var(--text-muted)]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-primary)] text-[10px] font-bold text-white">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-primary)] text-[10px] font-bold text-[var(--on-primary)]">
               1
             </span>
             {locale === 'zh-TW' ? '名詞 / 物件' : '名词 / 物品'}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[var(--color-accent)] text-[10px] font-bold text-white">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[var(--color-accent)] text-[10px] font-bold text-[var(--on-accent)]">
               A
             </span>
             {locale === 'zh-TW' ? '動詞 / 動作短語' : '动词 / 动作短语'}
@@ -169,6 +169,8 @@ export function LivingSceneCanvas({
             const badgeLeftInBox = ((h.badgeX - h.x) / h.w) * 100;
             const badgeTopInBox = ((h.badgeY - h.y) / h.h) * 100;
 
+            const nearTop = h.badgeY < 160;
+
             return (
               <button
                 key={h.id}
@@ -186,7 +188,7 @@ export function LivingSceneCanvas({
                   width: `${widthPct}%`,
                   height: `${heightPct}%`,
                 }}
-                className="group absolute min-h-[24px] min-w-[24px] cursor-pointer rounded-lg focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+                className="group absolute min-h-[44px] min-w-[44px] cursor-pointer rounded-lg focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
               >
                 {/* Badge pin */}
                 <span
@@ -195,21 +197,21 @@ export function LivingSceneCanvas({
                     top: `${Math.min(90, Math.max(10, badgeTopInBox))}%`,
                   }}
                   className={[
-                    'absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center text-xs font-bold text-white shadow-md transition-transform duration-150 group-hover:scale-110',
+                    'absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center text-xs font-bold shadow-md transition-transform duration-150 group-hover:scale-110',
                     h.kind === 'action' ? 'rounded-md' : 'rounded-full',
                     fb === 'correct'
-                      ? 'bg-[#16A34A] ring-4 ring-green-300/70 scale-110'
+                      ? 'bg-[#16A34A] text-white ring-4 ring-green-300/70 scale-110'
                       : fb === 'wrong'
-                        ? 'bg-[#DC2626] ring-4 ring-red-300/70'
+                        ? 'bg-[#DC2626] text-white ring-4 ring-red-300/70'
                         : isSelected
                           ? h.kind === 'action'
-                            ? 'bg-[#B45309] ring-4 ring-amber-300/80 scale-110'
-                            : 'bg-[#0F766E] ring-4 ring-teal-300/80 scale-110'
+                            ? 'bg-[var(--color-accent-hover)] text-[var(--on-accent)] ring-4 ring-amber-300/80 scale-110'
+                            : 'bg-[var(--color-primary-hover)] text-[var(--on-primary)] ring-4 ring-teal-300/80 scale-110'
                           : isMastered
-                            ? 'bg-[#16A34A] ring-2 ring-white'
+                            ? 'bg-[#15803D] text-white ring-2 ring-white'
                             : h.kind === 'action'
-                              ? 'bg-[#D97706] ring-2 ring-white'
-                              : 'bg-[#0D9488] ring-2 ring-white',
+                              ? 'bg-[var(--color-accent)] text-[var(--on-accent)] ring-2 ring-white'
+                              : 'bg-[var(--color-primary)] text-[var(--on-primary)] ring-2 ring-white',
                   ].join(' ')}
                 >
                   {isMastered && !isSelected && !blindMode ? (
@@ -219,14 +221,19 @@ export function LivingSceneCanvas({
                   )}
                 </span>
 
-                {/* Floating label in Explore mode when hovered or selected */}
+                {/* Floating label in Explore mode — flips below badge when near top edge */}
                 {!blindMode && (isSelected || hoveredId === h.id) && (
                   <span
                     style={{
                       left: `${Math.min(82, Math.max(18, badgeLeftInBox))}%`,
-                      top: `${Math.max(4, badgeTopInBox - 34)}%`,
+                      top: nearTop
+                        ? `${Math.min(98, badgeTopInBox + 42)}%`
+                        : `${Math.max(4, badgeTopInBox - 34)}%`,
                     }}
-                    className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-left shadow-lg"
+                    className={[
+                      'pointer-events-none absolute z-20 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-left shadow-lg',
+                      nearTop ? 'translate-y-2' : '-translate-y-full',
+                    ].join(' ')}
                   >
                     <span className="block text-xs font-semibold text-[var(--text-primary)]">
                       {h.vocab.word}

@@ -63,7 +63,9 @@ export function ReviewDeckClient() {
 
         <div className="flex gap-3 text-center">
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5">
-            <div className="font-mono-code text-xl font-bold text-[var(--color-accent)]">{dueReviewIds.length}</div>
+            <div data-testid="due-count-value" className="font-mono-code text-xl font-bold text-[var(--color-accent)]">
+              {dueReviewIds.length}
+            </div>
             <div className="text-[11px] text-[var(--text-muted)]">{locale === 'zh-TW' ? '待複習' : '待复习'}</div>
           </div>
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5">
@@ -97,7 +99,7 @@ export function ReviewDeckClient() {
                 <button
                   type="button"
                   onClick={() => setRevealed(true)}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[var(--color-primary)] px-8 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-2xl bg-[var(--color-primary)] px-8 text-sm font-semibold text-[var(--on-primary)] transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
                 >
                   {locale === 'zh-TW' ? '顯示中文釋義與例句' : '显示中文释义与例句'}
                 </button>
@@ -121,7 +123,7 @@ export function ReviewDeckClient() {
                   {[
                     { r: 1 as const, label: locale === 'zh-TW' ? '忘記 Again' : '忘记 Again', cls: 'bg-red-600 text-white' },
                     { r: 2 as const, label: locale === 'zh-TW' ? '困難 Hard' : '困难 Hard', cls: 'bg-amber-600 text-white' },
-                    { r: 3 as const, label: locale === 'zh-TW' ? '記得 Good' : '记得 Good', cls: 'bg-[var(--color-primary)] text-white' },
+                    { r: 3 as const, label: locale === 'zh-TW' ? '記得 Good' : '记得 Good', cls: 'bg-[var(--color-primary)] text-[var(--on-primary)]' },
                     { r: 4 as const, label: locale === 'zh-TW' ? '秒殺 Easy' : '秒杀 Easy', cls: 'bg-green-600 text-white' },
                   ].map((btn) => (
                     <button
@@ -155,7 +157,7 @@ export function ReviewDeckClient() {
               <button
                 type="button"
                 onClick={handleQuickSeed}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 text-xs font-semibold text-[var(--on-primary)] cursor-pointer"
               >
                 <Sparkles className="h-4 w-4" />
                 {locale === 'zh-TW' ? '一鍵載入 6 個精選高頻詞試玩' : '一键载入 6 个精选高频词体验 FSRS'}

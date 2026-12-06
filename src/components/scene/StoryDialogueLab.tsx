@@ -13,16 +13,19 @@ interface StoryDialogueLabProps {
 export function StoryDialogueLab({ scene, locale }: StoryDialogueLabProps) {
   const [showTranslation, setShowTranslation] = useState(true);
   const [selectedChoices, setSelectedChoices] = useState<Record<string, number>>({});
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   const handleCopyPrompt = async () => {
+    if (!navigator.clipboard?.writeText) {
+      setCopyState('failed');
+      return;
+    }
     try {
-      await navigator.clipboard?.writeText(scene.roleplayPrompt);
-      setCopiedPrompt(true);
-      setTimeout(() => setCopiedPrompt(false), 2000);
+      await navigator.clipboard.writeText(scene.roleplayPrompt);
+      setCopyState('copied');
+      setTimeout(() => setCopyState('idle'), 2000);
     } catch {
-      setCopiedPrompt(true);
-      setTimeout(() => setCopiedPrompt(false), 2000);
+      setCopyState('failed');
     }
   };
 
@@ -41,7 +44,7 @@ export function StoryDialogueLab({ scene, locale }: StoryDialogueLabProps) {
             <button
               type="button"
               onClick={() => speakText(scene.story.paragraphs.map((p) => p.en).join(' '), { rate: 0.92 })}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3 text-xs font-semibold text-white cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[var(--color-primary)] px-3 text-xs font-semibold text-[var(--on-primary)] cursor-pointer"
             >
               <Volume2 className="h-3.5 w-3.5" />
               {locale === 'zh-TW' ? '全文朗讀' : '全文朗读'}
@@ -147,7 +150,7 @@ export function StoryDialogueLab({ scene, locale }: StoryDialogueLabProps) {
                         className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-primary)] cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" />
-                        听原声
+                        {locale === 'zh-TW' ? '聽原聲' : '听原声'}
                       </button>
                     </div>
                     <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">{turn.text}</p>
@@ -226,16 +229,20 @@ export function StoryDialogueLab({ scene, locale }: StoryDialogueLabProps) {
           <button
             type="button"
             onClick={handleCopyPrompt}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-4 text-xs font-semibold text-[var(--on-primary)] transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
           >
-            {copiedPrompt ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedPrompt
+            {copyState === 'copied' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            {copyState === 'copied'
               ? locale === 'zh-TW'
                 ? '已複製指令'
                 : '已复制指令'
-              : locale === 'zh-TW'
-                ? '複製陪練 Prompt'
-                : '复制陪练 Prompt'}
+              : copyState === 'failed'
+                ? locale === 'zh-TW'
+                  ? '瀏覽器不支援自動複製'
+                  : '浏览器不支持自动复制'
+                : locale === 'zh-TW'
+                  ? '複製陪練 Prompt'
+                  : '复制陪练 Prompt'}
           </button>
         </div>
       </section>

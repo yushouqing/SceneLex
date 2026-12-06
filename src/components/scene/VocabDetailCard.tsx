@@ -34,8 +34,10 @@ export function VocabDetailCard({
         <div className="flex items-center gap-2.5">
           <span
             className={[
-              'inline-flex h-8 w-8 shrink-0 items-center justify-center text-sm font-bold text-white',
-              hotspot.kind === 'action' ? 'rounded-lg bg-[var(--color-accent)]' : 'rounded-full bg-[var(--color-primary)]',
+              'inline-flex h-8 w-8 shrink-0 items-center justify-center text-sm font-bold',
+              hotspot.kind === 'action'
+                ? 'rounded-lg bg-[var(--color-accent)] text-[var(--on-accent)]'
+                : 'rounded-full bg-[var(--color-primary)] text-[var(--on-primary)]',
             ].join(' ')}
           >
             {hotspot.badge}
@@ -68,7 +70,7 @@ export function VocabDetailCard({
         {vocab.tags.includes('awl') && (
           <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
             <GraduationCap className="h-3 w-3" />
-            AWL 学术词
+            {locale === 'zh-TW' ? 'AWL 學術詞' : 'AWL 学术词'}
           </span>
         )}
         {vocab.tags
@@ -99,7 +101,7 @@ export function VocabDetailCard({
         <button
           type="button"
           onClick={() => speakText(vocab.word, { accent: 'en-US', rate: 1 })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3.5 text-xs font-semibold text-white transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3.5 text-xs font-semibold text-[var(--on-primary)] transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
         >
           <Volume2 className="h-4 w-4" />
           美音 US
@@ -140,7 +142,7 @@ export function VocabDetailCard({
               className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-primary)] hover:underline cursor-pointer"
             >
               <Volume2 className="h-3.5 w-3.5" />
-              朗读例句
+              {locale === 'zh-TW' ? '朗讀例句' : '朗读例句'}
             </button>
           </div>
           <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)]">{vocab.example.en}</p>

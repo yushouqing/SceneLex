@@ -50,7 +50,7 @@ export function BlindRecallPanel({
         <button
           type="button"
           onClick={onRestart}
-          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-[var(--on-primary)] transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
         >
           <RotateCcw className="h-4 w-4" />
           {locale === 'zh-TW' ? '再來一輪' : '再来一轮'}
@@ -98,7 +98,7 @@ export function BlindRecallPanel({
           <button
             type="button"
             onClick={() => speakText(target.vocab.word, { accent: 'en-US', rate: 1 })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-4 text-xs font-semibold text-white transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-4 text-xs font-semibold text-[var(--on-primary)] transition hover:bg-[var(--color-primary-hover)] cursor-pointer"
           >
             <Volume2 className="h-4 w-4" />
             {locale === 'zh-TW' ? '聽發音' : '听发音'}

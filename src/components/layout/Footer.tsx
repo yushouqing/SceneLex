@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <div>
           <p className="font-display text-sm font-bold text-[var(--text-primary)]">
-            SceneLex 词境 — {locale === 'zh-TW' ? '100% 免費公益全景圖解英語站' : '100% 免费公益全景图解英语站'}
+            SceneLex {locale === 'zh-TW' ? '詞境 — 100% 免費公益全景圖解英語站' : '词境 — 100% 免费公益全景图解英语站'}
           </p>
           <p className="mt-1">
             {locale === 'zh-TW'

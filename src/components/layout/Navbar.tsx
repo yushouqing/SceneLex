@@ -21,7 +21,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] font-display text-lg font-bold text-white shadow-sm transition group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] font-display text-lg font-bold text-[var(--on-primary)] shadow-sm transition group-hover:scale-105">
             S
           </span>
           <div>
@@ -46,7 +46,7 @@ export function Navbar() {
                 className={[
                   'inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition',
                   active
-                    ? 'bg-[var(--color-primary)] text-white shadow-sm'
+                    ? 'bg-[var(--color-primary)] text-[var(--on-primary)] shadow-sm'
                     : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]',
                 ].join(' ')}
               >
@@ -56,7 +56,9 @@ export function Navbar() {
                   <span
                     className={[
                       'ml-0.5 rounded-full px-1.5 py-0.5 font-mono-code text-[10px] font-bold',
-                      active ? 'bg-white/25 text-white' : 'bg-[var(--color-accent)] text-white',
+                      active
+                        ? 'bg-[var(--on-primary)]/20 text-[var(--on-primary)]'
+                        : 'bg-[var(--color-accent)] text-[var(--on-accent)]',
                     ].join(' ')}
                   >
                     {item.badge}

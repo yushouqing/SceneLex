@@ -3,6 +3,18 @@ export interface SpeakOptions {
   rate?: number;
 }
 
+function normalizeLang(lang: string): string {
+  return lang.replace(/_/g, '-').toLowerCase();
+}
+
+export function isSpeechSupported(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof SpeechSynthesisUtterance !== 'undefined'
+  );
+}
+
 export function stopSpeech(): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
   try {
@@ -13,12 +25,13 @@ export function stopSpeech(): void {
 }
 
 export function speakText(text: string, options: SpeakOptions = {}): { supported: boolean } {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+  if (!isSpeechSupported()) {
     return { supported: false };
   }
 
   try {
     const accent = options.accent ?? 'en-US';
+    const targetNorm = normalizeLang(accent);
     const rate = options.rate ?? 1;
     window.speechSynthesis.cancel();
 
@@ -28,8 +41,8 @@ export function speakText(text: string, options: SpeakOptions = {}): { supported
 
     const voices = window.speechSynthesis.getVoices?.() ?? [];
     if (voices.length > 0) {
-      const exact = voices.find((v) => v.lang.toLowerCase() === accent.toLowerCase());
-      const prefix = voices.find((v) => v.lang.toLowerCase().startsWith(accent.slice(0, 2).toLowerCase()));
+      const exact = voices.find((v) => normalizeLang(v.lang) === targetNorm);
+      const prefix = voices.find((v) => normalizeLang(v.lang).startsWith(targetNorm.slice(0, 2)));
       if (exact) utterance.voice = exact;
       else if (prefix) utterance.voice = prefix;
     }
