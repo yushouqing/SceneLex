@@ -74,8 +74,20 @@ describe('Catalog, Complete 12-Unit × 168-Topic Audit, and Bilingual Search', (
         expect(actions.length, `${scene.topicCode} topic actions`).toBe(4);
         const visual = TOPIC_VISUALS[scene.id];
         expect(visual, `${scene.topicCode} missing TOPIC_VISUALS entry`).toBeDefined();
+        expect(visual.environment, `${scene.topicCode} missing panoramic environment`).toBeTruthy();
         expect(visual.objectMotifs).toHaveLength(8);
         expect(visual.actionMotifs).toHaveLength(4);
+        // Zero-duplicate concrete visual diversity audit within every single topic!
+        expect(visual.objectSubjects).toHaveLength(8);
+        expect(
+          new Set(visual.objectSubjects).size,
+          `${scene.topicCode} duplicate concrete object drawings: ${visual.objectSubjects.join(', ')}`
+        ).toBe(8);
+        expect(visual.actionSubjects).toHaveLength(4);
+        expect(
+          new Set(visual.actionSubjects).size,
+          `${scene.topicCode} duplicate concrete action vignettes: ${visual.actionSubjects.join(', ')}`
+        ).toBe(4);
       }
 
       // More vocabulary

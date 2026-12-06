@@ -1,110 +1,125 @@
 import { ACTION_TILE_SLOTS, OBJECT_TILE_SLOTS, type TopicVisualMetadata } from '@/data/topics/builder';
-import { EditorialMotifGlyph } from './EditorialMotifs';
+import { isDarkEnvironment, SceneEnvironmentBackdrop } from './SceneEnvironments';
+import { ConcreteObjectIllustration } from './concrete/ConcreteObjectArt';
+import { ActionVignetteIllustration } from './concrete/ActionVignettesArt';
 
 /**
- * Editorial Ligne-Claire Illustrated Picture Dictionary Board rendered for all
- * 156 unit-level topic scenes (`viewBox="0 0 1200 760"`).
- * Zero text spoilers on the cards so Blind Recall (Mode 2) remains authentic!
+ * Full-bleed Panoramic Illustrated Scene rendered for all 156 unit-level topics
+ * (`viewBox="0 0 1200 760"`).
+ *
+ * Upgraded to match the visual immersion & spatial memory power of the 12
+ * Flagship Scenes:
+ * 1. Full-bleed domain-specific panoramic environment (sky, horizon, room, stage).
+ * 2. 8 large, vivid, full-color concrete objects staged naturally inside the world
+ *    with soft elliptical ground shadows (zero rigid boxed grid!).
+ * 3. 4 bottom Action Storyboard Mini-Scenes featuring expressive human/motion vignettes.
+ * 4. Zero English/Chinese text spoilers so Blind Recall (Mode 2) stays 100% pure!
  */
 export function TopicVisualBoardArtwork({ visual }: { visual: TopicVisualMetadata }) {
-  const { accentColor, code, objectMotifs, actionMotifs } = visual;
+  const { accentColor, code, environment, objectSubjects, actionSubjects } = visual;
+  const darkEnv = isDarkEnvironment(environment);
 
   return (
     <g aria-hidden="true">
-      {/* Warm archival paper backdrop */}
-      <rect x="0" y="0" width="1200" height="760" fill="#F8F7F2" />
+      {/* 1. Full-bleed domain-tailored panoramic environment backdrop */}
+      <SceneEnvironmentBackdrop env={environment} accent={accentColor} />
 
-      {/* Architectural top plate bar */}
-      <rect x="0" y="0" width="1200" height="102" fill="#FFFFFF" />
-      <rect x="0" y="0" width="1200" height="10" fill={accentColor} />
-      <line x1="0" y1="102" x2="1200" y2="102" stroke="#1E293B" strokeWidth="2.4" />
-
-      {/* Subtle architectural dot grid in main gallery */}
-      <g fill="#CBD5E1" fillOpacity="0.45">
-        {[150, 260, 370, 480, 560].map((y) =>
-          [40, 322, 600, 878, 1160].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.5" />)
-        )}
+      {/* Subtle corner plate stamp (non-spoiler code only) */}
+      <g transform="translate(18, 12)">
+        <rect
+          x="0"
+          y="0"
+          width="66"
+          height="28"
+          rx="9"
+          fill={accentColor}
+          fillOpacity="0.92"
+          stroke={darkEnv ? '#FFFFFF' : '#1E293B'}
+          strokeWidth="1.8"
+        />
+        <text x="33" y="19" textAnchor="middle" fontSize="13" fontWeight="800" fill="#FFFFFF">
+          {code}
+        </text>
       </g>
 
-      {/* Topic Plate Badge (non-spoiler code & dual-track legend dots) */}
-      <rect x="56" y="30" width="96" height="44" rx="12" fill={accentColor} stroke="#1E293B" strokeWidth="2.4" />
-      <text x="104" y="59" textAnchor="middle" fontSize="20" fontWeight="800" fill="#FFFFFF">
-        {code}
-      </text>
-
-      {/* Decorative editorial rule lines */}
-      <rect x="174" y="42" width="260" height="10" rx="5" fill="#E2E8F0" />
-      <rect x="174" y="60" width="168" height="8" rx="4" fill="#CBD5E1" />
-
-      {/* Right legend pills (Circle = Objects 1-8, Square = Actions A-D) */}
-      <g transform="translate(860, 34)">
-        <rect x="0" y="0" width="134" height="36" rx="18" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1.6" />
-        <circle cx="22" cy="18" r="10" fill={accentColor} />
-        <text x="22" y="22" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">1</text>
-        <text x="42" y="23" fontSize="13" fontWeight="700" fill="#334155">1–8 Objects</text>
-
-        <rect x="148" y="0" width="136" height="36" rx="18" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="1.6" />
-        <rect x="160" y="8" width="20" height="20" rx="5" fill="#D97706" />
-        <text x="170" y="22" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">A</text>
-        <text x="188" y="23" fontSize="13" fontWeight="700" fill="#78350F">A–D Actions</text>
-      </g>
-
-      {/* 8 Object/Concept Illustrated Vignette Cards (4 x 2 Grid) */}
+      {/* 2. 8 Concrete Full-Color Illustrated Objects staged directly in the world */}
       {OBJECT_TILE_SLOTS.map((slot, idx) => {
-        const motif = objectMotifs[idx] ?? 'study-books';
-        const tint = idx % 2 === 0 ? '#FFFFFF' : '#FCFDFB';
+        const subject = objectSubjects[idx] ?? 'book-stack';
+        const cx = slot.x + slot.w / 2;
+        const groundY = slot.y + slot.h - 24;
+        const artX = slot.x + 22;
+        const artY = slot.y + 18;
+
         return (
           <g key={idx}>
-            {/* Soft drop shadow */}
-            <rect x={slot.x + 4} y={slot.y + 5} width={slot.w} height={slot.h} rx="18" fill="#1E293B" fillOpacity="0.08" />
-            {/* Main card frame */}
-            <rect x={slot.x} y={slot.y} width={slot.w} height={slot.h} rx="18" fill={tint} stroke="#1E293B" strokeWidth="2.4" />
-            {/* Inner subtle paper mat */}
+            {/* Soft natural luminous backdrop halo on dark scenes so art pops effortlessly */}
+            {darkEnv && (
+              <ellipse
+                cx={cx}
+                cy={slot.y + slot.h / 2 + 4}
+                rx="106"
+                ry="86"
+                fill="#FFFFFF"
+                fillOpacity="0.12"
+              />
+            )}
+            {/* Soft grounded elliptical cast shadow under each object */}
+            <ellipse
+              cx={cx}
+              cy={groundY}
+              rx="86"
+              ry="16"
+              fill={darkEnv ? '#020617' : '#0F172A'}
+              fillOpacity={darkEnv ? 0.45 : 0.12}
+            />
+            {/* Generous concrete full-color Ligne-Claire illustration (scaled 1.12x -> ~224x180) */}
+            <g transform={`translate(${artX}, ${artY}) scale(1.12)`}>
+              <ConcreteObjectIllustration subject={subject} accent={accentColor} />
+            </g>
+          </g>
+        );
+      })}
+
+      {/* 3. 4 Bottom Expressive Action Storyboard Vignettes (A–D) */}
+      {ACTION_TILE_SLOTS.map((slot, idx) => {
+        const action = actionSubjects[idx] ?? 'act-check';
+        return (
+          <g key={idx}>
+            {/* Subtle comic-strip storyboard frame with clean warm mat */}
+            <rect
+              x={slot.x + 3}
+              y={slot.y + 4}
+              width={slot.w}
+              height={slot.h}
+              rx="18"
+              fill="#0F172A"
+              fillOpacity={darkEnv ? 0.35 : 0.09}
+            />
+            <rect
+              x={slot.x}
+              y={slot.y}
+              width={slot.w}
+              height={slot.h}
+              rx="18"
+              fill={darkEnv ? '#F8FAFC' : '#FFFFFF'}
+              fillOpacity={darkEnv ? 0.96 : 0.94}
+              stroke="#1E293B"
+              strokeWidth="2.4"
+            />
+            {/* Warm sunlit mini-stage background inside action storyboard */}
             <rect
               x={slot.x + 12}
               y={slot.y + 12}
               width={slot.w - 24}
               height={slot.h - 24}
               rx="12"
-              fill={accentColor}
-              fillOpacity="0.07"
+              fill="#FEF9C3"
+              fillOpacity="0.6"
             />
-            {/* Centered Editorial Ligne-Claire Illustration Glyph */}
-            <g transform={`translate(${slot.x + 58}, ${slot.y + 48})`}>
-              <EditorialMotifGlyph motif={motif} accent={accentColor} />
+            {/* Expressive human/motion mini-scene */}
+            <g transform={`translate(${slot.x + 24}, ${slot.y + 16})`}>
+              <ActionVignetteIllustration action={action} accent={accentColor} />
             </g>
-          </g>
-        );
-      })}
-
-      {/* Bottom Action Studio Dock */}
-      <rect x="0" y="582" width="1200" height="178" fill="#ECEAE0" />
-      <line x1="0" y1="582" x2="1200" y2="582" stroke="#1E293B" strokeWidth="2.5" />
-
-      {/* 4 Action Vignette Cards (A-D) */}
-      {ACTION_TILE_SLOTS.map((slot, idx) => {
-        const motif = actionMotifs[idx] ?? 'action-talk';
-        return (
-          <g key={idx}>
-            <rect x={slot.x + 3} y={slot.y + 4} width={slot.w} height={slot.h} rx="16" fill="#1E293B" fillOpacity="0.08" />
-            <rect x={slot.x} y={slot.y} width={slot.w} height={slot.h} rx="16" fill="#FFFFFF" stroke="#1E293B" strokeWidth="2.4" />
-            {/* Scaled action icon inside right vignette box */}
-            <rect
-              x={slot.x + 132}
-              y={slot.y + 16}
-              width="108"
-              height="86"
-              rx="12"
-              fill="#FEF3C7"
-              stroke="#D97706"
-              strokeWidth="1.8"
-            />
-            <g transform={`translate(${slot.x + 138}, ${slot.y + 22}) scale(0.68)`}>
-              <EditorialMotifGlyph motif={motif} accent={accentColor} />
-            </g>
-            {/* Clean decorative action-track progress lines (zero text spoiler) */}
-            <rect x={slot.x + 22} y={slot.y + 84} width="92" height="8" rx="4" fill="#E2E8F0" />
-            <rect x={slot.x + 22} y={slot.y + 98} width="64" height="6" rx="3" fill="#CBD5E1" />
           </g>
         );
       })}

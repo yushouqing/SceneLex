@@ -194,62 +194,77 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
                 <Link
                   href={`/scenes/${topic.liveSceneSlug ?? scene.slug}`}
                   className={[
-                    'group flex h-full flex-col justify-between gap-2.5 rounded-2xl p-4 transition hover:-translate-y-0.5 hover:shadow-md',
+                    'group flex h-full flex-col overflow-hidden rounded-2xl transition hover:-translate-y-0.5 hover:shadow-md',
                     flagship
                       ? 'border-2 border-[var(--color-primary)] bg-[var(--color-primary-soft)]'
-                      : 'border border-[var(--border-subtle)] bg-[var(--bg-muted)]/45 hover:border-[var(--color-primary)] hover:bg-[var(--bg-card)]',
+                      : 'border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--color-primary)]',
                   ].join(' ')}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5 font-mono-code text-[11px] font-bold">
+                  {/* Mini panoramic scene preview for every single topic */}
+                  {topicScene && (
+                    <div className="relative aspect-[1200/760] w-full overflow-hidden bg-[var(--bg-muted)]">
+                      <svg
+                        viewBox="0 0 1200 760"
+                        className="h-full w-full transition duration-300 group-hover:scale-[1.03]"
+                        aria-hidden="true"
+                      >
+                        <SceneArtwork sceneId={topicScene.id} />
+                      </svg>
+                      <div className="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1 font-mono-code text-[10px] font-bold">
                         <span
-                          className="rounded-md px-1.5 py-0.5 text-white"
+                          className="rounded-md px-1.5 py-0.5 text-white shadow"
                           style={{ backgroundColor: unit.color }}
                         >
                           {topic.code}
                         </span>
                         {flagship && (
-                          <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                          <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-900 shadow">
                             <Star className="h-2.5 w-2.5" />
                             {isTW ? '王牌全景' : '王牌全景'}
                           </span>
                         )}
                         {topic.isStory && (
-                          <span className="inline-flex items-center gap-0.5 rounded-md bg-[var(--bg-card)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--color-accent)]">
+                          <span className="inline-flex items-center gap-0.5 rounded-md bg-slate-900/80 px-1.5 py-0.5 text-[10px] font-bold text-amber-200 backdrop-blur-sm">
                             <BookOpen className="h-2.5 w-2.5" />
                             {isTW ? '壓軸故事' : '压轴故事'}
                           </span>
                         )}
                       </div>
-                      <div className="mt-1.5 text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--color-primary)]">
-                        {topic.en}
-                      </div>
-                      <div className="text-xs text-[var(--text-muted)]">
-                        {isTW ? topic.zhTW : topic.zhCN}
-                      </div>
                     </div>
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--color-primary)]" />
-                  </div>
+                  )}
 
-                  {/* Per-topic mastery pill */}
-                  <div className="flex items-center justify-between border-t border-[var(--border-subtle)]/70 pt-2 text-[11px]">
-                    <span className="text-[var(--text-muted)]">
-                      {isTW ? '圖解點讀 · 盲測 · 語法 · 對話' : '图解点读 · 盲测 · 语法 · 对话'}
-                    </span>
-                    <span
-                      className={[
-                        'inline-flex items-center gap-1 font-mono-code font-bold',
-                        isComplete
-                          ? 'text-green-600 dark:text-green-400'
-                          : topicMastered > 0
-                            ? 'text-[var(--color-primary)]'
-                            : 'text-[var(--text-muted)]',
-                      ].join(' ')}
-                    >
-                      {isComplete && <Check className="h-3 w-3" />}
-                      {topicMastered}/{topicTotal}
-                    </span>
+                  <div className="flex flex-1 flex-col justify-between gap-2.5 p-3.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--color-primary)]">
+                          {topic.en}
+                        </div>
+                        <div className="truncate text-xs text-[var(--text-muted)]">
+                          {isTW ? topic.zhTW : topic.zhCN}
+                        </div>
+                      </div>
+                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--color-primary)]" />
+                    </div>
+
+                    {/* Per-topic mastery pill */}
+                    <div className="flex items-center justify-between border-t border-[var(--border-subtle)]/70 pt-2 text-[11px]">
+                      <span className="text-[var(--text-muted)]">
+                        {isTW ? '實景點讀 · 盲測 · 語法 · 對話' : '实景点读 · 盲测 · 语法 · 对话'}
+                      </span>
+                      <span
+                        className={[
+                          'inline-flex items-center gap-1 font-mono-code font-bold',
+                          isComplete
+                            ? 'text-green-600 dark:text-green-400'
+                            : topicMastered > 0
+                              ? 'text-[var(--color-primary)]'
+                              : 'text-[var(--text-muted)]',
+                        ].join(' ')}
+                      >
+                        {isComplete && <Check className="h-3 w-3" />}
+                        {topicMastered}/{topicTotal}
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </li>

@@ -1,11 +1,26 @@
 import type { Hotspot, SceneData } from '@/types/scenelex';
+import {
+  resolveTopicEnvironment,
+  type SceneEnvironmentId,
+} from '@/components/illustrations/SceneEnvironments';
+import {
+  resolveConcreteActionsForTopic,
+  resolveConcreteObjectsForTopic,
+} from '@/components/illustrations/concrete/resolver';
+import type {
+  ConcreteActionKey,
+  ConcreteObjectKey,
+} from '@/components/illustrations/concrete/types';
 import type { TopicCurriculum, VisualMotif } from './types';
 
 /**
- * Coordinates for the 1200x760 Editorial Illustrated Topic Board:
- * - Top header banner: y = 0..108
- * - 8 Object/Concept illustration tiles (4 columns x 2 rows): y = 128..564
- * - 4 Action vignette tiles (bottom dock): y = 602..724
+ * Full-bleed panoramic staging coordinates for all 156 unit topic scenes
+ * (`viewBox="0 0 1200 760"`):
+ * - Living panoramic world: y = 0..584
+ *   - Row 1 (midground, 4 spacious scenic props): y = 52..294
+ *   - Row 2 (foreground, 4 spacious scenic props): y = 316..558
+ * - Bottom Action Storyboard Stage Band: y = 584..760
+ *   - 4 expressive action vignette scenes (A–D): y = 602..736
  */
 export const OBJECT_TILE_SLOTS: ReadonlyArray<{
   x: number;
@@ -15,16 +30,16 @@ export const OBJECT_TILE_SLOTS: ReadonlyArray<{
   badgeX: number;
   badgeY: number;
 }> = [
-  // Row 1
-  { x: 56, y: 128, w: 256, h: 204, badgeX: 88, badgeY: 160 },
-  { x: 334, y: 128, w: 256, h: 204, badgeX: 366, badgeY: 160 },
-  { x: 612, y: 128, w: 256, h: 204, badgeX: 644, badgeY: 160 },
-  { x: 890, y: 128, w: 256, h: 204, badgeX: 922, badgeY: 160 },
-  // Row 2
-  { x: 56, y: 356, w: 256, h: 204, badgeX: 88, badgeY: 388 },
-  { x: 334, y: 356, w: 256, h: 204, badgeX: 366, badgeY: 388 },
-  { x: 612, y: 356, w: 256, h: 204, badgeX: 644, badgeY: 388 },
-  { x: 890, y: 356, w: 256, h: 204, badgeX: 922, badgeY: 388 },
+  // Row 1 (upper scenic midground — subtle organic elevation)
+  { x: 42, y: 54, w: 266, h: 236, badgeX: 74, badgeY: 86 },
+  { x: 326, y: 66, w: 266, h: 236, badgeX: 358, badgeY: 98 },
+  { x: 610, y: 54, w: 266, h: 236, badgeX: 642, badgeY: 86 },
+  { x: 894, y: 66, w: 266, h: 236, badgeX: 926, badgeY: 98 },
+  // Row 2 (foreground — natural depth stagger)
+  { x: 42, y: 318, w: 266, h: 236, badgeX: 74, badgeY: 350 },
+  { x: 326, y: 330, w: 266, h: 236, badgeX: 358, badgeY: 362 },
+  { x: 610, y: 318, w: 266, h: 236, badgeX: 642, badgeY: 350 },
+  { x: 894, y: 330, w: 266, h: 236, badgeX: 926, badgeY: 362 },
 ];
 
 export const ACTION_TILE_SLOTS: ReadonlyArray<{
@@ -35,18 +50,21 @@ export const ACTION_TILE_SLOTS: ReadonlyArray<{
   badgeX: number;
   badgeY: number;
 }> = [
-  { x: 56, y: 604, w: 256, h: 118, badgeX: 92, badgeY: 663 },
-  { x: 334, y: 604, w: 256, h: 118, badgeX: 370, badgeY: 663 },
-  { x: 612, y: 604, w: 256, h: 118, badgeX: 648, badgeY: 663 },
-  { x: 890, y: 604, w: 256, h: 118, badgeX: 926, badgeY: 663 },
+  { x: 42, y: 602, w: 266, h: 136, badgeX: 74, badgeY: 634 },
+  { x: 326, y: 602, w: 266, h: 136, badgeX: 358, badgeY: 634 },
+  { x: 610, y: 602, w: 266, h: 136, badgeX: 642, badgeY: 634 },
+  { x: 894, y: 602, w: 266, h: 136, badgeX: 926, badgeY: 634 },
 ];
 
 export interface TopicVisualMetadata {
   code: string;
   accentColor: string;
   titleEn: string;
+  environment: SceneEnvironmentId;
   objectMotifs: VisualMotif[];
   actionMotifs: VisualMotif[];
+  objectSubjects: ConcreteObjectKey[];
+  actionSubjects: ConcreteActionKey[];
 }
 
 export function slugifyTerm(raw: string): string {
@@ -59,7 +77,7 @@ export function slugifyTerm(raw: string): string {
 
 /**
  * Converts a TopicCurriculum into a full SceneData object with globally unique
- * vocab IDs and slugs (using `usedSlugs` tracker to prevent any route collision).
+ * vocab IDs and slugs, plus rich panoramic environment & concrete visual subjects.
  */
 export function buildTopicScene(
   curriculum: TopicCurriculum,
@@ -89,7 +107,10 @@ export function buildTopicScene(
   const objectMotifs: VisualMotif[] = [];
   const actionMotifs: VisualMotif[] = [];
 
-  curriculum.objects.slice(0, 8).forEach((item, idx) => {
+  const slicedObjects = curriculum.objects.slice(0, 8);
+  const slicedActions = curriculum.actions.slice(0, 4);
+
+  slicedObjects.forEach((item, idx) => {
     const slot = OBJECT_TILE_SLOTS[idx];
     const id = `t${codeKey}-o${idx + 1}`;
     const slug = allocateSlug(item.word);
@@ -122,7 +143,7 @@ export function buildTopicScene(
   });
 
   const actionBadges = ['A', 'B', 'C', 'D'];
-  curriculum.actions.slice(0, 4).forEach((item, idx) => {
+  slicedActions.forEach((item, idx) => {
     const slot = ACTION_TILE_SLOTS[idx];
     const id = `t${codeKey}-a${idx + 1}`;
     const slug = allocateSlug(item.word);
@@ -175,8 +196,11 @@ export function buildTopicScene(
     code: curriculum.code,
     accentColor,
     titleEn: curriculum.title.en,
+    environment: resolveTopicEnvironment(curriculum.code),
     objectMotifs,
     actionMotifs,
+    objectSubjects: resolveConcreteObjectsForTopic(slicedObjects),
+    actionSubjects: resolveConcreteActionsForTopic(slicedActions),
   };
 
   return { scene, visual };
