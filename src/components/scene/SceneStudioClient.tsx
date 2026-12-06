@@ -18,13 +18,14 @@ import {
   Square,
   Layers,
   Keyboard,
-  Box,
   Printer,
   Monitor,
   Rocket,
+  MoreHorizontal,
+  Zap,
+  MessageSquare,
 } from 'lucide-react';
 import { LivingSceneCanvas } from './LivingSceneCanvas';
-import { Isometric3DDiorama } from './Isometric3DDiorama';
 import { VocabDetailCard } from './VocabDetailCard';
 import { BlindRecallPanel, type BlindRecallVariant } from './BlindRecallPanel';
 import { SentenceGrammarLab } from './SentenceGrammarLab';
@@ -32,6 +33,7 @@ import { StoryDialogueLab } from './StoryDialogueLab';
 import { DictationShadowingLab } from './DictationShadowingLab';
 import { PrintableStudySheet } from './PrintableStudySheet';
 import { ClassroomProjectorOverlay } from './ClassroomProjectorOverlay';
+import { FocusSessionOverlay } from './FocusSessionOverlay';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
 import {
@@ -42,9 +44,11 @@ import {
 } from '@/lib/sound-fx';
 import { SCENES } from '@/data/scenes';
 import { getUnitById } from '@/data/units';
+import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
 import type { Hotspot, SceneData } from '@/types/scenelex';
 
-type StudioMode = 'explore' | 'blind' | 'sentence' | 'story' | 'dictation';
+type StudioTab = 'explore' | 'practice' | 'story';
+type PracticeSubMode = 'blind' | 'dictation' | 'sentence';
 
 export function SceneStudioClient({ scene }: { scene: SceneData }) {
   const {
@@ -59,25 +63,20 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
   } = useAppState();
   const isTW = locale === 'zh-TW';
 
-  const [mode, setMode] = useState<StudioMode>('explore');
+  const [tab, setTab] = useState<StudioTab>('explore');
+  const [practiceSub, setPracticeSub] = useState<PracticeSubMode>('blind');
   const [selectedId, setSelectedId] = useState<string>(scene.hotspots[0]?.id ?? '');
   const [showChinese, setShowChinese] = useState<boolean>(true);
-  const [view3D, setView3D] = useState<boolean>(false);
+  const [showFocusSession, setShowFocusSession] = useState<boolean>(false);
   const [showPrintSheet, setShowPrintSheet] = useState<boolean>(false);
   const [showProjector, setShowProjector] = useState<boolean>(false);
+  const [toolboxOpen, setToolboxOpen] = useState<boolean>(false);
+  const toolboxRef = useRef<HTMLDivElement | null>(null);
 
-  // 5-Minute Guided Flow completion tracker
-  const [completedSteps, setCompletedSteps] = useState<Set<StudioMode>>(() => new Set());
-  const markStepDone = useCallback((step: StudioMode) => {
-    setCompletedSteps((prev) => {
-      if (prev.has(step)) return prev;
-      const next = new Set(prev);
-      next.add(step);
-      return next;
-    });
-  }, []);
+  const isBlindActive = tab === 'practice' && practiceSub === 'blind';
+  const hasClayArtwork = Boolean(getClayArtworkUrl(scene.id));
 
-  // Blind Recall game state (supports Classic / Audio-Only / Silhouette!)
+  // Blind Recall game state (Classic / Audio-Only / Silhouette)
   const [blindVariant, setBlindVariant] = useState<BlindRecallVariant>('standard');
   const [blindQueue, setBlindQueue] = useState<Hotspot[]>(() => [...scene.hotspots]);
   const [blindIdx, setBlindIdx] = useState(0);
@@ -126,15 +125,27 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     };
   }, [clearPendingTimer]);
 
+  // Close toolbox popover on outside click
+  useEffect(() => {
+    if (!toolboxOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (toolboxRef.current && !toolboxRef.current.contains(e.target as Node)) {
+        setToolboxOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [toolboxOpen]);
+
   const toggleAutoTour = useCallback(() => {
+    setToolboxOpen(false);
     if (isAutoTour) {
       stopAutoTour();
       return;
     }
     if (scene.hotspots.length === 0) return;
     clearPendingTimer();
-    setView3D(false);
-    setMode('explore');
+    setTab('explore');
     const currentIdx = scene.hotspots.findIndex((h) => h.id === selectedId);
     const startIdx = currentIdx >= 0 ? currentIdx : 0;
     autoTourIndexRef.current = startIdx;
@@ -148,7 +159,6 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       const next = autoTourIndexRef.current + 1;
       if (next >= scene.hotspots.length) {
         stopAutoTour();
-        markStepDone('explore');
         playCelebrationFanfare();
         return;
       }
@@ -159,7 +169,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
         speakText(item.vocab.word);
       }
     }, 2400);
-  }, [isAutoTour, stopAutoTour, clearPendingTimer, scene.hotspots, selectedId, markStepDone]);
+  }, [isAutoTour, stopAutoTour, clearPendingTimer, scene.hotspots, selectedId]);
 
   const startBlindRound = useCallback(
     (nextVariant?: BlindRecallVariant) => {
@@ -184,7 +194,6 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     (nextIndex: number) => {
       if (nextIndex >= blindQueue.length) {
         setBlindFinished(true);
-        markStepDone('blind');
         playCelebrationFanfare();
       } else {
         setBlindIdx(nextIndex);
@@ -195,12 +204,12 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       setFeedbackMap({});
       advancingRef.current = false;
     },
-    [blindQueue, blindVariant, markStepDone]
+    [blindQueue, blindVariant]
   );
 
   const handleSelectHotspot = useCallback(
     (hotspot: Hotspot) => {
-      if (mode === 'blind') {
+      if (isBlindActive) {
         if (blindFinished || !currentBlindTarget || advancingRef.current) return;
 
         if (hotspot.id === currentBlindTarget.id) {
@@ -246,7 +255,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       speakText(hotspot.vocab.word);
     },
     [
-      mode,
+      isBlindActive,
       blindFinished,
       currentBlindTarget,
       blindCombo,
@@ -281,9 +290,14 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     timerRef.current = setTimeout(() => advanceBlindQuestion(nextIdx), 600);
   }, [currentBlindTarget, recordMistake, isTW, blindIdx, advanceBlindQuestion]);
 
-  // Global keyboard shortcuts on the scene studio
+  // Global keyboard shortcuts (disabled when fullscreen overlays are open)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (showFocusSession || showPrintSheet || showProjector) return;
+      if (e.key === 'Escape' && toolboxOpen) {
+        setToolboxOpen(false);
+        return;
+      }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -298,24 +312,24 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
         stopAutoTour();
-        setView3D(false);
-        if (mode === 'blind') {
+        if (isBlindActive) {
           clearPendingTimer();
-          setMode('explore');
+          setTab('explore');
         } else {
           startBlindRound();
-          setMode('blind');
+          setPracticeSub('blind');
+          setTab('practice');
         }
       } else if (e.key === 'h' || e.key === 'H') {
         e.preventDefault();
         setShowChinese((v) => !v);
-      } else if (e.key === ' ' && mode === 'explore' && selectedHotspot) {
+      } else if (e.key === ' ' && tab === 'explore' && selectedHotspot) {
         if (target && (target.tagName === 'BUTTON' || target.tagName === 'A')) {
           return;
         }
         e.preventDefault();
         speakText(selectedHotspot.vocab.word);
-      } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && mode === 'explore') {
+      } else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && tab === 'explore') {
         e.preventDefault();
         const idx = scene.hotspots.findIndex((h) => h.id === selectedId);
         const delta = e.key === 'ArrowRight' ? 1 : -1;
@@ -329,7 +343,20 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mode, selectedHotspot, selectedId, scene.hotspots, startBlindRound, clearPendingTimer, stopAutoTour]);
+  }, [
+    showFocusSession,
+    showPrintSheet,
+    showProjector,
+    toolboxOpen,
+    isBlindActive,
+    tab,
+    selectedHotspot,
+    selectedId,
+    scene.hotspots,
+    startBlindRound,
+    clearPendingTimer,
+    stopAutoTour,
+  ]);
 
   const currentSceneIndex = SCENES.findIndex((s) => s.slug === scene.slug);
   const prevScene = currentSceneIndex > 0 ? SCENES[currentSceneIndex - 1] : null;
@@ -338,40 +365,53 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       ? SCENES[currentSceneIndex + 1]
       : null;
   const parentUnit = getUnitById(scene.unitId);
-
   const masteredInScene = scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length;
 
-  const tabs: Array<{ id: StudioMode; label: string; shortLabel: string; icon: typeof Compass }> = [
-    { id: 'explore', label: isTW ? '1. 探索點讀' : '1. 探索点读', shortLabel: isTW ? '① 漫遊' : '① 漫游', icon: Compass },
-    { id: 'blind', label: isTW ? '2. 盲測找物' : '2. 盲测找物', shortLabel: isTW ? '② 盲測' : '② 盲测', icon: EyeOff },
-    { id: 'sentence', label: isTW ? '3. 拼句微語法' : '3. 拼句微语法', shortLabel: isTW ? '③ 語法' : '③ 语法', icon: PenTool },
-    { id: 'story', label: isTW ? '4. 故事與對話' : '4. 故事与对话', shortLabel: isTW ? '④ 對話' : '④ 对话', icon: BookOpen },
-    { id: 'dictation', label: isTW ? '5. 聽寫與跟讀' : '5. 听写与跟读', shortLabel: isTW ? '⑤ 聽寫' : '⑤ 听写', icon: Keyboard },
-  ];
-
-  const switchMode = (nextMode: StudioMode) => {
+  const switchMainTab = (nextTab: StudioTab) => {
     clearPendingTimer();
     stopAutoTour();
-    if (nextMode === 'blind') {
-      setView3D(false);
+    if (nextTab === 'practice' && practiceSub === 'blind') {
       startBlindRound();
     }
-    if (nextMode === 'sentence') markStepDone('sentence');
-    if (nextMode === 'story') markStepDone('story');
-    setMode(nextMode);
+    setTab(nextTab);
   };
+
+  const switchPracticeSub = (nextSub: PracticeSubMode) => {
+    clearPendingTimer();
+    stopAutoTour();
+    setPracticeSub(nextSub);
+    if (nextSub === 'blind') {
+      startBlindRound();
+    }
+  };
+
+  const mainTabs: Array<{ id: StudioTab; label: string; icon: typeof Compass }> = [
+    { id: 'explore', label: isTW ? '1. 看圖學' : '1. 看图学', icon: Compass },
+    { id: 'practice', label: isTW ? '2. 闖關練' : '2. 闯关练', icon: Zap },
+    { id: 'story', label: isTW ? '3. 情景說' : '3. 情景说', icon: MessageSquare },
+  ];
+
+  const practiceTabs: Array<{ id: PracticeSubMode; label: string; icon: typeof EyeOff }> = [
+    { id: 'blind', label: isTW ? '盲測找物' : '盲测找物', icon: EyeOff },
+    { id: 'dictation', label: isTW ? '聽寫與跟讀' : '听写与跟读', icon: Keyboard },
+    { id: 'sentence', label: isTW ? '拼句微語法' : '拼句微语法', icon: PenTool },
+  ];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Unit Accent Top Bar & Breadcrumb */}
-      <div className="mb-5 h-1.5 w-full rounded-full" style={{ backgroundColor: scene.accentColor }} />
+      {/* Subtle Editorial Top Accent Line */}
+      <div
+        className="mb-5 h-1 w-full rounded-full opacity-90"
+        style={{ backgroundColor: scene.accentColor }}
+      />
 
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[var(--text-muted)]">
+      {/* Calm Minimalist Header: Breadcrumb + Title | Primary CTA + Toolbox */}
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[var(--text-muted)]">
             <Link href="/" className="inline-flex items-center gap-1 hover:text-[var(--color-primary)]">
               <ArrowLeft className="h-3.5 w-3.5" />
-              {isTW ? '12 領域全景地圖' : '12 领域全景地图'}
+              {isTW ? '12 領域地圖' : '12 领域地图'}
             </Link>
             {parentUnit && (
               <>
@@ -385,223 +425,247 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
                 </Link>
               </>
             )}
+            {hasClayArtwork && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-accent-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-accent)]">
+                <Sparkles className="h-3 w-3" />
+                {isTW ? '3D 粘土微縮實景' : '3D 粘土微缩实景'}
+              </span>
+            )}
           </div>
-          <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
+
+          <div className="mt-1.5 flex flex-wrap items-baseline gap-2.5">
             <span
               className="rounded-md px-2 py-0.5 font-mono-code text-xs font-bold text-white"
               style={{ backgroundColor: scene.accentColor }}
             >
               {scene.topicCode}
             </span>
-            <h1 className="font-display text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
               {scene.title.en}
             </h1>
             <span className="text-lg font-semibold text-[var(--color-primary)]">
               {isTW ? scene.title.zhTW : scene.title.zhCN}
             </span>
           </div>
-          <p className="mt-1 max-w-3xl text-sm text-[var(--text-muted)]">
-            {isTW ? scene.subtitle.zhTW : scene.subtitle.zhCN}
-          </p>
         </div>
 
-        {/* Right Header Actions: Print A4, Projector Mode, Sound Toggle & Mastery */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Minimalist Right Controls: 1 Primary CTA + Mastery Pill + Toolbox Drawer */}
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
-            onClick={() => setShowPrintSheet(true)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-primary)] shadow-sm transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+            onClick={() => {
+              stopAutoTour();
+              setShowFocusSession(true);
+            }}
+            className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-b-[#0A4F4A] bg-[var(--color-primary)] px-4 text-xs font-bold text-white shadow-sm hover:brightness-105 cursor-pointer sm:px-5 sm:text-sm"
           >
-            <Printer className="h-3.5 w-3.5" />
-            {isTW ? 'A4 教輔列印' : 'A4 教辅打印'}
+            <Rocket className="h-4 w-4" />
+            {isTW ? '開始 3 分鐘速通' : '开始 3 分钟速通'}
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowProjector(true)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-primary)] shadow-sm transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+          <div
+            title={isTW ? '本場景掌握進度' : '本场景掌握进度'}
+            className="hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-center shadow-sm sm:block"
           >
-            <Monitor className="h-3.5 w-3.5" />
-            {isTW ? '課堂白板' : '课堂白板'}
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)] shadow-sm transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
-          >
-            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          </button>
-
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-right shadow-sm">
-            <div className="text-[10px] font-medium text-[var(--text-muted)]">
-              {isTW ? '本場景掌握' : '本场景掌握'}
-            </div>
-            <div className="font-mono-code text-base font-bold text-[var(--color-primary)]">
-              {masteredInScene} / {scene.hotspots.length}
+            <div className="font-mono-code text-sm font-bold text-[var(--color-primary)]">
+              {masteredInScene}/{scene.hotspots.length}
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Guided 5-Minute Micro-Lesson Progress Ribbon */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-xs shadow-sm">
-        <div className="flex items-center gap-2 font-bold text-[var(--color-primary)]">
-          <Rocket className="h-4 w-4 shrink-0" />
-          <span>{isTW ? '5 分鐘微課通關路徑：' : '5 分钟微课通关路径：'}</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {tabs.map((t, idx) => {
-            const done = completedSteps.has(t.id);
-            const active = mode === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => switchMode(t.id)}
-                className={[
-                  'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer',
-                  done
-                    ? 'bg-green-100 text-green-800 dark:bg-green-950/60 dark:text-green-300'
-                    : active
-                      ? 'bg-[var(--color-primary)] text-[var(--on-primary)]'
-                      : 'bg-[var(--bg-muted)] text-[var(--text-muted)] hover:text-[var(--text-primary)]',
-                ].join(' ')}
+          {/* Overflow Teaching-Aid Toolbox Popover */}
+          <div ref={toolboxRef} className="relative">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={toolboxOpen}
+              aria-label={isTW ? '教輔工具箱' : '教辅工具箱'}
+              onClick={() => setToolboxOpen((v) => !v)}
+              className={[
+                'inline-flex h-11 items-center gap-1.5 rounded-2xl border px-3 text-xs font-semibold shadow-sm transition cursor-pointer',
+                toolboxOpen
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--color-primary)]',
+              ].join(' ')}
+            >
+              <MoreHorizontal className="h-4 w-4" />
+              <span className="hidden sm:inline">{isTW ? '工具箱' : '工具箱'}</span>
+            </button>
+
+            {toolboxOpen && (
+              <div
+                role="menu"
+                aria-label={isTW ? '教輔與顯示工具' : '教辅与显示工具'}
+                className="absolute right-0 top-13 z-40 w-56 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 shadow-xl"
               >
-                {done && <Check className="h-3 w-3" />}
-                <span>{t.shortLabel}</span>
-                {idx < tabs.length - 1 && <span className="ml-0.5 opacity-40">→</span>}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={toggleAutoTour}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] cursor-pointer"
+                >
+                  {isAutoTour ? (
+                    <Square className="h-4 w-4 text-[var(--color-accent)]" />
+                  ) : (
+                    <Play className="h-4 w-4 text-[var(--color-primary)]" />
+                  )}
+                  <span>
+                    {isAutoTour
+                      ? isTW
+                        ? '停止漫遊跟讀'
+                        : '停止漫游跟读'
+                      : isTW
+                        ? '全圖跟讀漫遊'
+                        : '全图跟读漫游'}
+                  </span>
+                </button>
 
-      {/* 5-Mode Tab Bar + Quick Switches */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setShowChinese((v) => !v);
+                    setToolboxOpen(false);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] cursor-pointer"
+                >
+                  {showChinese ? (
+                    <EyeOff className="h-4 w-4 text-[var(--text-muted)]" />
+                  ) : (
+                    <Eye className="h-4 w-4 text-[var(--color-primary)]" />
+                  )}
+                  <span>
+                    {showChinese
+                      ? isTW
+                        ? '隱藏中文釋義 (H)'
+                        : '隐藏中文释义 (H)'
+                      : isTW
+                        ? '顯示中文釋義 (H)'
+                        : '显示中文释义 (H)'}
+                  </span>
+                </button>
+
+                <div className="my-1.5 border-t border-[var(--border-subtle)]" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setToolboxOpen(false);
+                    setShowPrintSheet(true);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] cursor-pointer"
+                >
+                  <Printer className="h-4 w-4 text-[var(--color-primary)]" />
+                  <span>{isTW ? 'A4 教輔列印工坊' : 'A4 教辅打印工坊'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setToolboxOpen(false);
+                    setShowProjector(true);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] cursor-pointer"
+                >
+                  <Monitor className="h-4 w-4 text-[var(--color-primary)]" />
+                  <span>{isTW ? '課堂全螢幕白板' : '课堂全屏白板'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    toggleSound();
+                    setToolboxOpen(false);
+                  }}
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5">
+                    {soundEnabled ? (
+                      <Volume2 className="h-4 w-4 text-[var(--color-primary)]" />
+                    ) : (
+                      <VolumeX className="h-4 w-4 text-[var(--text-muted)]" />
+                    )}
+                    {isTW ? '互動音效' : '互动音效'}
+                  </span>
+                  <span className="font-mono-code text-[10px] text-[var(--text-muted)]">
+                    {soundEnabled ? 'ON' : 'OFF'}
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Clean 3-Mode Pill Switcher (Minimalist Subtraction!) */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Learning modes"
-          className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 shadow-sm"
+          className="inline-flex rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1 shadow-sm"
         >
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const active = mode === tab.id;
+          {mainTabs.map((item) => {
+            const Icon = item.icon;
+            const active = tab === item.id;
             return (
               <button
-                key={tab.id}
+                key={item.id}
                 role="tab"
                 type="button"
                 aria-selected={active}
-                onClick={() => switchMode(tab.id)}
+                onClick={() => switchMainTab(item.id)}
                 className={[
-                  'inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition cursor-pointer',
+                  'inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 text-xs font-bold transition cursor-pointer sm:text-sm',
                   active
                     ? 'bg-[var(--color-primary)] text-[var(--on-primary)] shadow-sm'
                     : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]',
                 ].join(' ')}
               >
                 <Icon className="h-4 w-4" />
-                {tab.label}
+                {item.label}
               </button>
             );
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          {/* Toggle Interactive 3D Isometric Diorama */}
-          {mode !== 'blind' && (
-            <button
-              type="button"
-              aria-pressed={view3D}
-              onClick={() => {
-                stopAutoTour();
-                setView3D((v) => !v);
-              }}
-              className={[
-                'inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 font-bold transition cursor-pointer',
-                view3D
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'border border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300',
-              ].join(' ')}
-            >
-              <Box className="h-4 w-4" />
-              {view3D ? (isTW ? '返回 2.5D 實景' : '返回 2.5D 实景') : isTW ? '3D 立體實景' : '3D 立体实景'}
-            </button>
-          )}
-
+        {/* Active Auto-Tour Status Chip (Only appears when Auto-Tour is running) */}
+        {isAutoTour && (
           <button
             type="button"
-            aria-pressed={isAutoTour}
-            onClick={toggleAutoTour}
-            className={[
-              'inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 font-semibold transition cursor-pointer',
-              isAutoTour
-                ? 'bg-[var(--color-accent)] text-[var(--on-accent)] shadow-sm'
-                : 'border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--color-primary)]',
-            ].join(' ')}
+            aria-pressed="true"
+            onClick={stopAutoTour}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[var(--color-accent)] px-4 text-xs font-bold text-white shadow-sm cursor-pointer"
           >
-            {isAutoTour ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-            {isAutoTour
-              ? isTW
-                ? '停止漫遊跟讀'
-                : '停止漫游跟读'
-              : isTW
-                ? '全圖跟讀漫遊'
-                : '全图跟读漫游'}
+            <Square className="h-3 w-3" />
+            {isTW ? '正在全圖漫遊跟讀 · 點此停止' : '正在全图漫游跟读 · 点此停止'}
           </button>
-
-          <button
-            type="button"
-            onClick={() => setShowChinese((v) => !v)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 font-medium text-[var(--text-primary)] transition hover:border-[var(--color-primary)] cursor-pointer"
-          >
-            {showChinese ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-            {showChinese
-              ? isTW
-                ? '隱藏中文 (H)'
-                : '隐藏中文 (H)'
-              : isTW
-                ? '顯示中文 (H)'
-                : '显示中文 (H)'}
-          </button>
-        </div>
+        )}
       </div>
 
-      {/* Main Split Workspace */}
+      {/* Main Split Gallery Workspace */}
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left: 2.5D Interactive Living Canvas OR 3D Isometric Diorama */}
+        {/* Left: Frameless 3D Clay / Living Canvas */}
         <div className="lg:col-span-7 xl:col-span-8">
-          {view3D && mode !== 'blind' ? (
-            <Isometric3DDiorama
-              scene={scene}
-              selectedId={selectedId}
-              masteredIds={masteredSet}
-              showChinese={showChinese}
-              locale={locale}
-              onSelectHotspot={handleSelectHotspot}
-            />
-          ) : (
-            <LivingSceneCanvas
-              scene={scene}
-              selectedId={mode === 'blind' ? null : selectedId}
-              masteredIds={masteredSet}
-              blindMode={mode === 'blind'}
-              silhouetteMode={mode === 'blind' && blindVariant === 'silhouette'}
-              revealedIds={revealedSilhouettes}
-              showChinese={showChinese}
-              locale={locale}
-              feedbackMap={mode === 'blind' ? feedbackMap : undefined}
-              onSelectHotspot={handleSelectHotspot}
-            />
-          )}
+          <LivingSceneCanvas
+            scene={scene}
+            selectedId={isBlindActive ? null : selectedId}
+            masteredIds={masteredSet}
+            blindMode={isBlindActive}
+            silhouetteMode={isBlindActive && blindVariant === 'silhouette'}
+            revealedIds={revealedSilhouettes}
+            showChinese={showChinese}
+            locale={locale}
+            feedbackMap={isBlindActive ? feedbackMap : undefined}
+            onSelectHotspot={handleSelectHotspot}
+          />
 
-          {/* Bottom Differentiated Exercise Band: More Vocabulary */}
-          <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-sm">
+          {/* Bottom Differentiated Band: More Vocabulary */}
+          <div className="mt-5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
               <Sparkles className="h-4 w-4" />
-              {isTW ? '拓展詞彙帶 More Vocabulary ✦' : '页底拓展词汇带 More Vocabulary ✦'}
+              {isTW ? '拓展詞彙帶 More Vocabulary' : '拓展词汇带 More Vocabulary'}
             </div>
             <div
               className={[
@@ -610,16 +674,16 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
               ].join(' ')}
             >
               {scene.moreVocabulary.map((item) => (
-                <div key={item.term} className="rounded-xl bg-[var(--bg-muted)] p-3">
+                <div key={item.term} className="rounded-2xl bg-[var(--bg-muted)] p-3.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-[var(--text-primary)]">{item.term}</span>
                     <button
                       type="button"
                       onClick={() => speakText(item.term)}
                       aria-label={`Speak ${item.term}`}
-                      className="text-[var(--color-primary)] cursor-pointer"
+                      className="text-[var(--color-primary)] hover:scale-110 transition cursor-pointer"
                     >
-                      <Volume2 className="h-3.5 w-3.5" />
+                      <Volume2 className="h-4 w-4" />
                     </button>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
@@ -631,9 +695,9 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
           </div>
         </div>
 
-        {/* Right: Mode-Specific Panel */}
+        {/* Right: Clean Mode-Specific Panel */}
         <div className="space-y-4 lg:col-span-5 xl:col-span-4">
-          {mode === 'explore' && selectedHotspot && (
+          {tab === 'explore' && selectedHotspot && (
             <>
               <VocabDetailCard
                 hotspot={selectedHotspot}
@@ -652,10 +716,27 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
               />
 
               {/* Compact Dual-Track Word List */}
-              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-sm">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                  {isTW ? '本頁詞表' : '本页词表'} ({scene.hotspots.length})
-                </h3>
+              <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    {isTW ? '本頁詞表' : '本页词表'} ({scene.hotspots.length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={toggleAutoTour}
+                    aria-pressed={isAutoTour}
+                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+                  >
+                    {isAutoTour ? <Square className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                    {isAutoTour
+                      ? isTW
+                        ? '停止漫遊'
+                        : '停止漫游'
+                      : isTW
+                        ? '全圖跟讀漫遊'
+                        : '全图跟读漫游'}
+                  </button>
+                </div>
                 <div className="mt-3 max-h-[320px] space-y-1 overflow-y-auto pr-1">
                   {scene.hotspots.map((h) => {
                     const active = h.id === selectedId;
@@ -699,39 +780,75 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
             </>
           )}
 
-          {mode === 'blind' && (
-            <BlindRecallPanel
-              target={currentBlindTarget}
-              currentIndex={blindIdx}
-              total={blindQueue.length}
-              score={blindScore}
-              combo={blindCombo}
-              variant={blindVariant}
-              lastFeedback={blindFeedback}
-              finished={blindFinished}
-              locale={locale}
-              onChangeVariant={(v) => {
-                setBlindVariant(v);
-                startBlindRound(v);
-              }}
-              onRestart={() => startBlindRound()}
-              onSkip={handleSkipBlind}
-            />
+          {tab === 'practice' && (
+            <>
+              {/* Clean 3-Way Practice Mode Switcher */}
+              <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 shadow-sm">
+                {practiceTabs.map((pt) => {
+                  const Icon = pt.icon;
+                  const active = practiceSub === pt.id;
+                  return (
+                    <button
+                      key={pt.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => switchPracticeSub(pt.id)}
+                      className={[
+                        'inline-flex min-h-[38px] items-center justify-center gap-1 rounded-xl px-2 text-xs font-bold transition cursor-pointer',
+                        active
+                          ? 'bg-[var(--color-primary)] text-white shadow-sm'
+                          : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]',
+                      ].join(' ')}
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">{pt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {practiceSub === 'blind' && (
+                <BlindRecallPanel
+                  target={currentBlindTarget}
+                  currentIndex={blindIdx}
+                  total={blindQueue.length}
+                  score={blindScore}
+                  combo={blindCombo}
+                  variant={blindVariant}
+                  lastFeedback={blindFeedback}
+                  finished={blindFinished}
+                  locale={locale}
+                  onChangeVariant={(v) => {
+                    setBlindVariant(v);
+                    startBlindRound(v);
+                  }}
+                  onRestart={() => startBlindRound()}
+                  onSkip={handleSkipBlind}
+                />
+              )}
+
+              {practiceSub === 'dictation' && (
+                <DictationShadowingLab
+                  scene={scene}
+                  locale={locale}
+                  onSelectHotspot={(h) => setSelectedId(h.id)}
+                  onMarkMastered={(id) => markMastered(id, scene.slug)}
+                  onRecordMistake={recordMistake}
+                />
+              )}
+
+              {practiceSub === 'sentence' && <SentenceGrammarLab scene={scene} locale={locale} />}
+            </>
           )}
 
-          {mode === 'sentence' && <SentenceGrammarLab scene={scene} locale={locale} />}
-
-          {mode === 'story' && <StoryDialogueLab scene={scene} locale={locale} />}
-
-          {mode === 'dictation' && (
-            <DictationShadowingLab
-              scene={scene}
-              locale={locale}
-              onSelectHotspot={(h) => setSelectedId(h.id)}
-              onMarkMastered={(id) => markMastered(id, scene.slug)}
-              onRecordMistake={recordMistake}
-              onComplete={() => markStepDone('dictation')}
-            />
+          {tab === 'story' && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--color-primary)]">
+                <BookOpen className="h-4 w-4" />
+                {isTW ? '真實情境故事與互動角色扮演' : '真实情景故事与互动角色扮演'}
+              </div>
+              <StoryDialogueLab scene={scene} locale={locale} />
+            </div>
           )}
         </div>
       </div>
@@ -777,6 +894,20 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
           </Link>
         )}
       </nav>
+
+      {/* Duolingo-Style 3-Minute Zero-Distraction Focus Session */}
+      {showFocusSession && (
+        <FocusSessionOverlay
+          scene={scene}
+          nextScene={nextScene}
+          locale={locale}
+          masteredIds={masteredSet}
+          streakDays={state.streakDays}
+          onMarkMastered={(vocabId) => markMastered(vocabId, scene.slug)}
+          onRecordMistake={recordMistake}
+          onClose={() => setShowFocusSession(false)}
+        />
+      )}
 
       {/* Printable A4 Study Sheet Studio Modal */}
       {showPrintSheet && (

@@ -3,7 +3,11 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { AppStateProvider } from '@/context/AppStateProvider';
 import { SceneStudioClient } from '@/components/scene/SceneStudioClient';
 import { ReviewDeckClient } from '@/components/review/ReviewDeckClient';
+import { HomeClient } from '@/components/atlas/HomeClient';
 import { getSceneBySlug } from '@/data/scenes';
+import { NEURAL_AUDIO_US } from '@/data/audio-manifest';
+import { CHINGLISH_VS_NATIVE } from '@/data/chinglish';
+import { CLAY_ARTWORK_BY_SCENE_ID, CLAY_HOTSPOT_OVERRIDES } from '@/components/illustrations/ClayArtworkMap';
 import { SPATIAL_LAYOUTS, resolveSpatialLayout } from '@/data/topics/builder';
 import { getPhonicsBreakdown } from '@/lib/phonics';
 import {
@@ -13,7 +17,26 @@ import {
   setSoundEffectsEnabled,
 } from '@/lib/sound-fx';
 
-describe('SceneLex 2.0 Multidisciplinary Upgrades', () => {
+describe('SceneLex 3.0 Visual, Audio & Pedagogical Upgrades', () => {
+  it('ships studio-grade pre-synthesized Neural Human Voice clips for flagship words and Chinglish phrases', () => {
+    const keys = Object.keys(NEURAL_AUDIO_US);
+    expect(keys.length).toBeGreaterThanOrEqual(190);
+    expect(NEURAL_AUDIO_US['blender']).toMatch(/^\/audio\/us\/.*\.mp3$/);
+    expect(NEURAL_AUDIO_US['boarding pass']).toMatch(/^\/audio\/us\/.*\.mp3$/);
+    expect(NEURAL_AUDIO_US['turn on the light']).toMatch(/^\/audio\/us\/.*\.mp3$/);
+  });
+
+  it('registers 3D polymer clay dioramas and applies calibrated hotspot coordinates cleanly', () => {
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-03-kitchen']).toBe('/scenes/kitchen-vocabulary.webp');
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-02-people']).toBe('/scenes/daily-routines-feelings.webp');
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-08-transportation']).toBe('/scenes/airport-travel-hub.webp');
+
+    const kitchen = getSceneBySlug('kitchen-vocabulary')!;
+    const blender = kitchen.hotspots.find((h) => h.id === 'kitchen-blender')!;
+    expect(blender.x).toBe(CLAY_HOTSPOT_OVERRIDES['unit-03-kitchen']['kitchen-blender'].x);
+    expect(blender.y).toBe(CLAY_HOTSPOT_OVERRIDES['unit-03-kitchen']['kitchen-blender'].y);
+  });
+
   it('breaks down multi-syllable words with stress and mnemonic tips', () => {
     const photo = getPhonicsBreakdown('photosynthesis', '/ˌfoʊtoʊˈsɪnθəsɪs/');
     expect(photo.syllableCount).toBeGreaterThanOrEqual(3);
@@ -50,7 +73,7 @@ describe('SceneLex 2.0 Multidisciplinary Upgrades', () => {
     expect(() => playCorrectChime(3)).not.toThrow();
   });
 
-  it('supports 3D Isometric Diorama, Audio-Only & Silhouette Recall, Dictation Lab, A4 Print & Projector Mode', () => {
+  it('supports 3-Minute Focus Session (4-word batches), Toolbox Drawer (A4 Print & Projector), and Blind Recall variants', () => {
     const scene = getSceneBySlug('the-universe-astronomy')!;
     render(
       <AppStateProvider>
@@ -58,34 +81,57 @@ describe('SceneLex 2.0 Multidisciplinary Upgrades', () => {
       </AppStateProvider>
     );
 
-    // 1. Toggle 3D Isometric Diorama
-    fireEvent.click(screen.getByRole('button', { name: /3D 立体实景/i }));
-    expect(screen.getByTestId('isometric-3d-diorama')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /返回 2\.5D 实景/i }));
-    expect(screen.queryByTestId('isometric-3d-diorama')).toBeNull();
+    // 1. Launch 3-Minute Focus Session and step through 4-word batch -> quiz
+    fireEvent.click(screen.getByRole('button', { name: /开始 3 分钟速通/i }));
+    expect(screen.getByTestId('focus-session-overlay')).toBeInTheDocument();
+    expect(screen.getByText(/本组第 1 \/ 4 词/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /下一个词/i }));
+    fireEvent.click(screen.getByRole('button', { name: /下一个词/i }));
+    fireEvent.click(screen.getByRole('button', { name: /下一个词/i }));
+    fireEvent.click(screen.getByRole('button', { name: /开始本组 4 词听音检验/i }));
+    expect(screen.getByTestId('focus-quiz-panel')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByTestId('focus-session-overlay')).toBeNull();
 
-    // 2. Switch to Mode 5: Dictation & Shadowing Lab
-    fireEvent.click(screen.getByRole('tab', { name: /听写与跟读/i }));
-    expect(screen.getByTestId('dictation-shadowing-lab')).toBeInTheDocument();
-
-    // 3. Switch to Blind Recall -> Audio-Only & Silhouette variants
-    fireEvent.click(screen.getByRole('tab', { name: /盲测/i }));
+    // 2. Switch to Practice -> Dictation & Blind Recall variants
+    fireEvent.click(screen.getByRole('tab', { name: /闯关练/i }));
     fireEvent.click(screen.getByRole('button', { name: /听音直连/i }));
     expect(screen.getByText(/跳过中文翻译/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /剪影记忆/i }));
     expect(screen.getByText(/点击对应剪影点亮全彩真身/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /听写与跟读/i }));
+    expect(screen.getByTestId('dictation-shadowing-lab')).toBeInTheDocument();
 
-    // 4. Open Printable A4 Study Sheet Studio
-    fireEvent.click(screen.getByRole('button', { name: /A4 教辅打印/i }));
+    // 3. Open Printable A4 Study Sheet Studio from minimalist Toolbox popover
+    fireEvent.click(screen.getByRole('button', { name: /教辅工具箱/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /A4 教辅打印工坊/i }));
     expect(screen.getByRole('dialog', { name: /A4 教辅打印工坊/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Close print preview/i }));
     expect(screen.queryByRole('dialog', { name: /A4 教辅打印工坊/i })).toBeNull();
 
-    // 5. Open Fullscreen Classroom Projector Mode
-    fireEvent.click(screen.getByRole('button', { name: /课堂白板/i }));
+    // 4. Open Fullscreen Classroom Projector Mode from Toolbox popover
+    fireEvent.click(screen.getByRole('button', { name: /教辅工具箱/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /课堂全屏白板/i }));
     expect(screen.getByTestId('classroom-projector-overlay')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByTestId('classroom-projector-overlay')).toBeNull();
+  });
+
+  it('renders Homepage with 3-second interactive 3D clay hero and Chinglish vs Native wall', () => {
+    render(
+      <AppStateProvider>
+        <HomeClient />
+      </AppStateProvider>
+    );
+    expect(screen.getByTestId('hero-live-canvas')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /试玩 1 题听音点图/i }));
+    expect(screen.getByText(/听音试玩：点击上方图片中对应的厨房物件/i)).toBeInTheDocument();
+
+    const wall = screen.getByTestId('chinglish-vs-native-wall');
+    expect(wall).toBeInTheDocument();
+    expect(CHINGLISH_VS_NATIVE).toHaveLength(8);
+    expect(screen.getByText('turn on the light')).toBeInTheDocument();
+    expect(screen.getByText('do yoga')).toBeInTheDocument();
   });
 
   it('renders ReviewDeckClient with 12-Domain Memory Decay Heatmap and Mistake Notebook', () => {

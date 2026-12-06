@@ -12,10 +12,23 @@ import { academicWritingScene } from './academic-writing-research';
 import { recreationHobbiesScene } from './recreation-sports-hobbies';
 import { buildAllTopicScenes } from '@/data/topics';
 import type { TopicVisualMetadata } from '@/data/topics/builder';
+import { CLAY_HOTSPOT_OVERRIDES } from '@/components/illustrations/ClayArtworkMap';
 import type { SceneData, VocabItem } from '@/types/scenelex';
 
+function applyCalibratedClayHotspots(scene: SceneData): SceneData {
+  const overrides = CLAY_HOTSPOT_OVERRIDES[scene.id];
+  if (!overrides) return scene;
+  return {
+    ...scene,
+    hotspots: scene.hotspots.map((h) => {
+      const box = overrides[h.id];
+      return box ? { ...h, ...box } : h;
+    }),
+  };
+}
+
 /**
- * 12 bespoke full-room panoramic flagship scenes (one anchor per life domain).
+ * 12 bespoke panoramic flagship scenes (one anchor per life domain).
  */
 export const FLAGSHIP_SCENES: SceneData[] = [
   classroomEverydayScene,
@@ -30,7 +43,7 @@ export const FLAGSHIP_SCENES: SceneData[] = [
   workplaceItScene,
   academicWritingScene,
   recreationHobbiesScene,
-];
+].map(applyCalibratedClayHotspots);
 
 export const FLAGSHIP_SCENE_IDS = new Set<string>(FLAGSHIP_SCENES.map((s) => s.id));
 export const FLAGSHIP_SCENE_SLUGS = new Set<string>(FLAGSHIP_SCENES.map((s) => s.slug));

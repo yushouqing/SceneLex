@@ -11,6 +11,7 @@ import { WorkplaceITArtwork } from './WorkplaceITArtwork';
 import { AcademicWritingArtwork } from './AcademicWritingArtwork';
 import { RecreationHobbiesArtwork } from './RecreationHobbiesArtwork';
 import { TopicVisualBoardArtwork } from './TopicVisualBoardArtwork';
+import { getClayArtworkUrl } from './ClayArtworkMap';
 import { TOPIC_VISUALS } from '@/data/scenes';
 
 export interface SceneArtworkProps {
@@ -20,6 +21,23 @@ export interface SceneArtworkProps {
 }
 
 export function SceneArtwork({ sceneId, parallax, revealedIds }: SceneArtworkProps) {
+  const clayUrl = getClayArtworkUrl(sceneId);
+  if (clayUrl) {
+    return (
+      <g aria-hidden="true">
+        <rect x="0" y="0" width="1200" height="760" fill="#FAF8F4" />
+        <image
+          href={clayUrl}
+          x="0"
+          y="0"
+          width="1200"
+          height="760"
+          preserveAspectRatio="xMidYMid slice"
+        />
+      </g>
+    );
+  }
+
   const topicVisual = TOPIC_VISUALS[sceneId];
   if (topicVisual) {
     return (

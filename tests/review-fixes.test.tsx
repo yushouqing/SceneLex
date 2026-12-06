@@ -85,7 +85,7 @@ describe('Final Review Regression Tests (Critical & Important)', () => {
     fireEvent.keyDown(window, { key: 'b', ctrlKey: true });
     expect(screen.queryByTestId('blind-recall-panel')).toBeNull();
 
-    const tabBtn = screen.getByRole('tab', { name: /探索|Explore/i });
+    const tabBtn = screen.getByRole('tab', { name: /看图学|探索|Explore/i });
     tabBtn.focus();
     const evt = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
     tabBtn.dispatchEvent(evt);

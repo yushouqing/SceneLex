@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, type MouseEvent, type ReactNode } from 'react';
-import { ZoomIn, ZoomOut, RotateCcw, Check, Sparkles, Focus } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, Check, Focus } from 'lucide-react';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
+import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
 
 export interface LivingSceneCanvasProps {
@@ -14,14 +15,18 @@ export interface LivingSceneCanvasProps {
   silhouetteMode?: boolean;
   /** Hotspot IDs revealed during Silhouette Recall */
   revealedIds?: Set<string>;
+  /** Optional subset of hotspot IDs to display (used by 4-word Focus Session batches!) */
+  visibleHotspotIds?: Set<string>;
   showChinese: boolean;
   /** Optional hide English text (used in Classroom Projector mode) */
   hideEnglish?: boolean;
   locale: Locale;
   feedbackMap?: Record<string, 'correct' | 'wrong'>;
   onSelectHotspot: (hotspot: Hotspot) => void;
-  /** Optional extra toolbar controls (e.g. 3D Diorama / Projector Mode) */
+  /** Optional compact floating controls */
   toolbarActions?: ReactNode;
+  /** Hide floating zoom controls (e.g. compact homepage interactive hero) */
+  compact?: boolean;
 }
 
 const VIEWBOX_W = 1200;
@@ -34,19 +39,25 @@ export function LivingSceneCanvas({
   blindMode,
   silhouetteMode = false,
   revealedIds,
+  visibleHotspotIds,
   showChinese,
   hideEnglish = false,
   locale,
   feedbackMap = {},
   onSelectHotspot,
   toolbarActions,
+  compact = false,
 }: LivingSceneCanvasProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [zoom, setZoom] = useState<number>(1);
-  const [parallaxEnabled, setParallaxEnabled] = useState<boolean>(true);
   const [spotlightEnabled, setSpotlightEnabled] = useState<boolean>(false);
   const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [pulseState, setPulseState] = useState<{ id: string; key: number } | null>(null);
+
+  const isClayPhoto = Boolean(getClayArtworkUrl(scene.id));
+  const renderedHotspots = visibleHotspotIds
+    ? scene.hotspots.filter((h) => visibleHotspotIds.has(h.id))
+    : scene.hotspots;
 
   const cycleZoom = (delta: number) => {
     setZoom((prev) => {
@@ -56,7 +67,7 @@ export function LivingSceneCanvas({
   };
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!parallaxEnabled) return;
+    if (isClayPhoto) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -76,110 +87,20 @@ export function LivingSceneCanvas({
     onSelectHotspot(h);
   };
 
-  const activeSpotlight = spotlightEnabled && !blindMode ? scene.hotspots.find((h) => h.id === selectedId) : null;
+  const activeSpotlight =
+    (spotlightEnabled || Boolean(visibleHotspotIds)) && !blindMode
+      ? renderedHotspots.find((h) => h.id === selectedId)
+      : null;
   const maskId = `spotlight-mask-${scene.id}`;
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* Canvas Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-3 text-[var(--text-muted)]">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-primary)] text-[10px] font-bold text-[var(--on-primary)]">
-              1
-            </span>
-            {locale === 'zh-TW' ? '名詞 / 物件' : '名词 / 物品'}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[var(--color-accent)] text-[10px] font-bold text-[var(--on-accent)]">
-              A
-            </span>
-            {locale === 'zh-TW' ? '動詞 / 動作短語' : '动词 / 动作短语'}
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {toolbarActions}
-
-          {/* 2.5D Parallax Toggle */}
-          <button
-            type="button"
-            aria-pressed={parallaxEnabled}
-            onClick={() => {
-              setParallaxEnabled((v) => !v);
-              setParallax({ x: 0, y: 0 });
-            }}
-            title={locale === 'zh-TW' ? '切換 2.5D 立體書視差景深' : '切换 2.5D 立体书视差景深'}
-            className={[
-              'inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition cursor-pointer',
-              parallaxEnabled
-                ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)]',
-            ].join(' ')}
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>2.5D</span>
-          </button>
-
-          {/* Spotlight Focus Toggle */}
-          {!blindMode && (
-            <button
-              type="button"
-              aria-pressed={spotlightEnabled}
-              onClick={() => setSpotlightEnabled((v) => !v)}
-              title={locale === 'zh-TW' ? '聚光燈聚焦模式' : '聚光灯聚焦模式'}
-              className={[
-                'inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition cursor-pointer',
-                spotlightEnabled
-                  ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-muted)]',
-              ].join(' ')}
-            >
-              <Focus className="h-3.5 w-3.5" />
-              <span>{locale === 'zh-TW' ? '聚光' : '聚光'}</span>
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => cycleZoom(-0.35)}
-            disabled={zoom <= 1}
-            aria-label="Zoom out"
-            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 text-[var(--text-primary)] transition hover:border-[var(--color-primary)] disabled:opacity-40 cursor-pointer"
-          >
-            <ZoomOut className="h-4 w-4" />
-          </button>
-          <span className="font-mono-code min-w-[40px] text-center text-[var(--text-muted)]">
-            {Math.round(zoom * 100)}%
-          </span>
-          <button
-            type="button"
-            onClick={() => cycleZoom(0.35)}
-            disabled={zoom >= 1.75}
-            aria-label="Zoom in"
-            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 text-[var(--text-primary)] transition hover:border-[var(--color-primary)] disabled:opacity-40 cursor-pointer"
-          >
-            <ZoomIn className="h-4 w-4" />
-          </button>
-          {zoom > 1 && (
-            <button
-              type="button"
-              onClick={() => setZoom(1)}
-              aria-label="Reset zoom"
-              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 text-[var(--text-primary)] transition hover:border-[var(--color-primary)] cursor-pointer"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Interactive Living Canvas */}
+    <div className="relative flex flex-col">
+      {/* Gallery-Clean Frameless Interactive Living Canvas */}
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className={[
-          'relative overflow-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-sm',
+          'relative overflow-auto rounded-3xl border border-[var(--border-subtle)] bg-[#FAF8F4] shadow-md dark:bg-[var(--bg-card)]',
           silhouetteMode ? 'scene-silhouette-active' : '',
         ].join(' ')}
       >
@@ -192,13 +113,13 @@ export function LivingSceneCanvas({
         >
           <svg
             viewBox={`0 0 ${VIEWBOX_W} ${VIEWBOX_H}`}
-            className="h-full w-full select-none block"
+            className="block h-full w-full select-none"
             role="img"
             aria-label={`${scene.title.en} interactive illustration`}
           >
             <SceneArtwork
               sceneId={scene.id}
-              parallax={parallaxEnabled ? parallax : { x: 0, y: 0 }}
+              parallax={parallax}
               revealedIds={revealedIds}
             />
 
@@ -209,11 +130,11 @@ export function LivingSceneCanvas({
                   <mask id={maskId}>
                     <rect x="0" y="0" width={VIEWBOX_W} height={VIEWBOX_H} fill="#FFFFFF" />
                     <rect
-                      x={activeSpotlight.x - 6}
-                      y={activeSpotlight.y - 6}
-                      width={activeSpotlight.w + 12}
-                      height={activeSpotlight.h + 12}
-                      rx="18"
+                      x={activeSpotlight.x - 8}
+                      y={activeSpotlight.y - 8}
+                      width={activeSpotlight.w + 16}
+                      height={activeSpotlight.h + 16}
+                      rx="22"
                       fill="#000000"
                     />
                   </mask>
@@ -230,8 +151,8 @@ export function LivingSceneCanvas({
               </g>
             )}
 
-            {/* Highlight overlays for hovered / selected / feedback regions */}
-            {scene.hotspots.map((h) => {
+            {/* Soft luminous glow highlight for hovered / selected / feedback regions */}
+            {renderedHotspots.map((h) => {
               const isSelected = selectedId === h.id;
               const isHovered = hoveredId === h.id;
               const fb = feedbackMap[h.id];
@@ -241,17 +162,19 @@ export function LivingSceneCanvas({
                   : fb === 'wrong'
                     ? '#DC2626'
                     : h.kind === 'action'
-                      ? '#D97706'
-                      : '#0D9488';
+                      ? '#EA580C'
+                      : '#0F766E';
               const fillOpacity =
                 fb === 'correct'
                   ? 0.28
                   : fb === 'wrong'
                     ? 0.28
                     : isSelected
-                      ? 0.2
-                      : isHovered
+                      ? isClayPhoto
                         ? 0.14
+                        : 0.2
+                      : isHovered
+                        ? 0.12
                         : 0;
 
               return (
@@ -261,7 +184,7 @@ export function LivingSceneCanvas({
                   y={h.y}
                   width={h.w}
                   height={h.h}
-                  rx="14"
+                  rx="18"
                   fill={strokeColor}
                   fillOpacity={fillOpacity}
                   stroke={isSelected || isHovered || fb ? strokeColor : 'transparent'}
@@ -273,7 +196,7 @@ export function LivingSceneCanvas({
           </svg>
 
           {/* Accessible Interactive Hitboxes + Dual-Track Badges + Sonar Synesthesia */}
-          {scene.hotspots.map((h) => {
+          {renderedHotspots.map((h) => {
             const isSelected = selectedId === h.id;
             const isMastered = masteredIds.has(h.vocab.id);
             const fb = feedbackMap[h.id];
@@ -309,7 +232,7 @@ export function LivingSceneCanvas({
                   height: `${heightPct}%`,
                 }}
                 className={[
-                  'group absolute min-h-[44px] min-w-[44px] cursor-pointer rounded-xl focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]',
+                  'group absolute min-h-[44px] min-w-[44px] cursor-pointer rounded-2xl focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]',
                   fb === 'wrong' ? 'animate-shake' : '',
                 ].join(' ')}
               >
@@ -323,34 +246,34 @@ export function LivingSceneCanvas({
                     }}
                     className={[
                       'pointer-events-none absolute -ml-4 -mt-4 h-8 w-8 rounded-full border-2 animate-sonar',
-                      h.kind === 'action' ? 'border-amber-500' : 'border-teal-500',
+                      h.kind === 'action' ? 'border-orange-500' : 'border-teal-500',
                     ].join(' ')}
                   />
                 )}
 
-                {/* Badge pin */}
+                {/* Tactile Badge Pin */}
                 <span
                   style={{
                     left: `${Math.min(92, Math.max(8, badgeLeftInBox))}%`,
                     top: `${Math.min(90, Math.max(10, badgeTopInBox))}%`,
                   }}
                   className={[
-                    'absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center text-xs font-bold shadow-md transition-transform duration-150 group-hover:scale-110',
+                    'absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center text-xs font-extrabold shadow-lg transition-transform duration-150 group-hover:scale-115',
                     isPulsing ? 'animate-pop' : '',
-                    h.kind === 'action' ? 'rounded-md' : 'rounded-full',
+                    h.kind === 'action' ? 'rounded-lg' : 'rounded-full',
                     fb === 'correct'
-                      ? 'bg-[#16A34A] text-white ring-4 ring-green-300/70 scale-110'
+                      ? 'bg-[#16A34A] text-white ring-4 ring-green-300/75 scale-115'
                       : fb === 'wrong'
-                        ? 'bg-[#DC2626] text-white ring-4 ring-red-300/70'
+                        ? 'bg-[#DC2626] text-white ring-4 ring-red-300/75'
                         : isSelected
                           ? h.kind === 'action'
-                            ? 'bg-[var(--color-accent-hover)] text-[var(--on-accent)] ring-4 ring-amber-300/80 scale-110'
-                            : 'bg-[var(--color-primary-hover)] text-[var(--on-primary)] ring-4 ring-teal-300/80 scale-110'
+                            ? 'bg-[var(--color-accent)] text-[var(--on-accent)] ring-4 ring-orange-200 scale-115'
+                            : 'bg-[var(--color-primary)] text-[var(--on-primary)] ring-4 ring-teal-200 scale-115'
                           : isMastered
                             ? 'bg-[#15803D] text-white ring-2 ring-white'
                             : h.kind === 'action'
-                              ? 'bg-[var(--color-accent)] text-[var(--on-accent)] ring-2 ring-white'
-                              : 'bg-[var(--color-primary)] text-[var(--on-primary)] ring-2 ring-white',
+                              ? 'bg-[var(--color-accent)]/95 text-[var(--on-accent)] ring-2 ring-white'
+                              : 'bg-[var(--color-primary)]/95 text-[var(--on-primary)] ring-2 ring-white',
                   ].join(' ')}
                 >
                   {isMastered && !isSelected && !blindMode ? (
@@ -360,7 +283,7 @@ export function LivingSceneCanvas({
                   )}
                 </span>
 
-                {/* Floating label in Explore mode — flips below badge when near top edge */}
+                {/* Crisp Floating Word Plaque */}
                 {!blindMode && (isSelected || hoveredId === h.id) && (!hideEnglish || showChinese) && (
                   <span
                     style={{
@@ -370,12 +293,12 @@ export function LivingSceneCanvas({
                         : `${Math.max(4, badgeTopInBox - 34)}%`,
                     }}
                     className={[
-                      'pointer-events-none absolute z-20 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-left shadow-lg',
+                      'pointer-events-none absolute z-20 -translate-x-1/2 whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/95 px-3 py-1.5 text-left shadow-xl backdrop-blur-sm',
                       nearTop ? 'translate-y-2' : '-translate-y-full',
                     ].join(' ')}
                   >
                     {!hideEnglish && (
-                      <span className="block text-xs font-semibold text-[var(--text-primary)]">
+                      <span className="block text-xs font-bold text-[var(--text-primary)]">
                         {h.vocab.word}
                       </span>
                     )}
@@ -390,6 +313,61 @@ export function LivingSceneCanvas({
             );
           })}
         </div>
+
+        {/* Minimal Floating Bottom-Right Glass Pill (Zoom + Spotlight) — Zero Top Bar Clutter! */}
+        {!compact && (
+          <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1 rounded-full border border-white/60 bg-white/85 px-2 py-1 text-[11px] shadow-md backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/85">
+            {toolbarActions}
+            {!blindMode && (
+              <button
+                type="button"
+                aria-pressed={spotlightEnabled}
+                onClick={() => setSpotlightEnabled((v) => !v)}
+                title={locale === 'zh-TW' ? '聚光燈聚焦模式' : '聚光灯聚焦模式'}
+                className={[
+                  'inline-flex h-7 items-center gap-1 rounded-full px-2 font-semibold transition cursor-pointer',
+                  spotlightEnabled
+                    ? 'bg-[var(--color-accent)] text-white'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+                ].join(' ')}
+              >
+                <Focus className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{locale === 'zh-TW' ? '聚光' : '聚光'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => cycleZoom(-0.35)}
+              disabled={zoom <= 1}
+              aria-label="Zoom out"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-black/5 disabled:opacity-35 cursor-pointer"
+            >
+              <ZoomOut className="h-3.5 w-3.5" />
+            </button>
+            <span className="font-mono-code min-w-[36px] text-center text-[10px] font-bold text-[var(--text-muted)]">
+              {Math.round(zoom * 100)}%
+            </span>
+            <button
+              type="button"
+              onClick={() => cycleZoom(0.35)}
+              disabled={zoom >= 1.75}
+              aria-label="Zoom in"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-black/5 disabled:opacity-35 cursor-pointer"
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+            </button>
+            {zoom > 1 && (
+              <button
+                type="button"
+                onClick={() => setZoom(1)}
+                aria-label="Reset zoom"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-primary)] hover:bg-black/5 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

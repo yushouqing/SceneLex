@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F8FAFC;
+  --bg-canvas: #FAF8F4;
   --bg-card: #FFFFFF;
-  --bg-muted: #EEF2F6;
-  --border-subtle: #E2E8F0;
+  --bg-muted: #F3EFE7;
+  --border-subtle: #E6E0D4;
   --color-primary: #0F766E;
   --color-primary-hover: #115E59;
   --color-primary-soft: #CCFBF1;
   --on-primary: #FFFFFF;
-  --color-accent: #B45309;
-  --color-accent-hover: #92400E;
-  --color-accent-soft: #FEF3C7;
+  --color-accent: #C2410C;
+  --color-accent-hover: #9A3412;
+  --color-accent-soft: #FFEDD5;
   --on-accent: #FFFFFF;
   --color-positive: #15803D;
   --color-error: #DC2626;
-  --text-primary: #0F172A;
-  --text-muted: #475569;
+  --text-primary: #161B22;
+  --text-muted: #525B68;
   --font-display: "Newsreader", Georgia, "Songti SC", "Noto Serif SC", serif;
   --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -66,6 +66,17 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* ===== Tactile Duolingo / Brilliant Physical Press Buttons ===== */
+.btn-tactile {
+  border-bottom-width: 3px;
+  transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-tactile:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
 }
 
 /* ===== Living Ambient World Micro-Animations (GPU-composited) ===== */
