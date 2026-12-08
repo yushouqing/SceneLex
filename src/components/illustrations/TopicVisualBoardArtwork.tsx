@@ -3,6 +3,7 @@ import { isDarkEnvironment, SceneEnvironmentBackdrop, type SceneEnvironmentId } 
 import { ConcreteObjectIllustration } from './concrete/ConcreteObjectArt';
 import { ActionVignetteIllustration } from './concrete/ActionVignettesArt';
 import { ClayDioramaStage, getClayObjectFilterUrl } from './ClayStudioDefs';
+import { getClayEnvBackdropUrl } from './ClayArtworkMap';
 
 export interface TopicArtworkProps {
   visual: TopicVisualMetadata;
@@ -134,6 +135,7 @@ export function TopicVisualBoardArtwork({
   const codeKey = code.replace(/\./g, '-');
   const stageUid = `topic-${codeKey}`;
   const clayObjFilter = getClayObjectFilterUrl(stageUid);
+  const clayEnvUrl = getClayEnvBackdropUrl(environment);
 
   const bgShiftX = Number((parallax.x * -5).toFixed(2));
   const bgShiftY = Number((parallax.y * -3).toFixed(2));
@@ -144,15 +146,39 @@ export function TopicVisualBoardArtwork({
 
   return (
     <ClayDioramaStage uid={stageUid} accentColor={accentColor} darkEnv={darkEnv}>
-      {/* Layer 0: Full-bleed domain environment with subtle far-depth parallax */}
+      {/* Layer 0: Pixar 3D Clay photographic environment backdrop (or vector fallback) */}
       <g
         style={{
           transform: `translate3d(${bgShiftX}px, ${bgShiftY}px, 0)`,
           transition: 'transform 160ms ease-out',
         }}
       >
-        <SceneEnvironmentBackdrop env={environment} accent={accentColor} />
-        <AmbientLivingDetails env={environment} />
+        {clayEnvUrl ? (
+          <>
+            <image
+              href={clayEnvUrl}
+              x="14"
+              y="10"
+              width="1172"
+              height="726"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            {/* Gentle readability veil so interactive vocabulary objects pop crisply */}
+            <rect
+              x="14"
+              y="10"
+              width="1172"
+              height="568"
+              fill={darkEnv ? '#0B1120' : '#FAF8F4'}
+              fillOpacity={darkEnv ? 0.14 : 0.16}
+            />
+          </>
+        ) : (
+          <>
+            <SceneEnvironmentBackdrop env={environment} accent={accentColor} />
+            <AmbientLivingDetails env={environment} />
+          </>
+        )}
       </g>
 
       {/* Soft recessed warm clay shelf strip separating scene from bottom Action Tiles */}

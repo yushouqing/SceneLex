@@ -226,15 +226,18 @@ export function HomeClient() {
               </Link>
             </div>
 
-            {/* Direct Showcase Links to the 3 Pixar 3D Clay Diorama Flagships */}
+            {/* Direct Showcase Links to Pixar 3D Clay Diorama Flagships (All 12 Units Live!) */}
             <div className="mt-5 flex flex-wrap items-center gap-1.5 text-[11px]">
               <span className="font-bold text-[var(--text-muted)]">
-                {isTW ? '3D 黏土微縮精選：' : '3D 粘土微缩精选：'}
+                {isTW ? '12 領域 3D 黏土王牌全上線：' : '12 领域 3D 粘土王牌全上线：'}
               </span>
               {[
+                { slug: 'classroom-everyday', label: isTW ? '🏫 1.4 教室' : '🏫 1.4 教室' },
                 { slug: 'kitchen-vocabulary', label: isTW ? '🍳 3.6 廚房' : '🍳 3.6 厨房' },
-                { slug: 'daily-routines-feelings', label: isTW ? '🏡 2.6 家庭晨間' : '🏡 2.6 家庭晨间' },
-                { slug: 'airport-travel-hub', label: isTW ? '✈️ 8.9 國際機場' : '✈️ 8.9 国际机场' },
+                { slug: 'coffee-shop-menu', label: isTW ? '☕ 4.12 咖啡館' : '☕ 4.12 咖啡馆' },
+                { slug: 'health-insurance-clinic', label: isTW ? '🏥 6.12 醫保診所' : '🏥 6.12 医保诊所' },
+                { slug: 'job-interview-soft-skills', label: isTW ? '💼 9.9 面試' : '💼 9.9 面试' },
+                { slug: 'recreation-sports-hobbies', label: isTW ? '⛺ 12.15 戶外' : '⛺ 12.15 户外' },
               ].map((item) => (
                 <Link
                   key={item.slug}

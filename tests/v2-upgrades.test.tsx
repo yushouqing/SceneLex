@@ -72,15 +72,25 @@ describe('SceneLex 3.0 Visual, Audio & Pedagogical Upgrades', () => {
     expect(fruitVisual.objectSubjects).not.toContain('ambulance');
   });
 
-  it('registers 3D polymer clay dioramas and applies calibrated hotspot coordinates cleanly', () => {
+  it('registers ALL 12 flagship 3D polymer clay dioramas and applies calibrated hotspot coordinates cleanly', () => {
+    const flagshipIds = Object.keys(CLAY_ARTWORK_BY_SCENE_ID);
+    expect(flagshipIds).toHaveLength(12);
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-01-classroom']).toBe('/scenes/classroom-everyday.webp');
     expect(CLAY_ARTWORK_BY_SCENE_ID['unit-03-kitchen']).toBe('/scenes/kitchen-vocabulary.webp');
-    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-02-people']).toBe('/scenes/daily-routines-feelings.webp');
-    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-08-transportation']).toBe('/scenes/airport-travel-hub.webp');
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-04-coffee-shop']).toBe('/scenes/coffee-shop-menu.webp');
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-06-health-insurance']).toBe('/scenes/health-insurance-clinic.webp');
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-10-workplace']).toBe('/scenes/workplace-it-office.webp');
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-11-academic']).toBe('/scenes/academic-writing-research.webp');
+    expect(CLAY_ARTWORK_BY_SCENE_ID['unit-12-recreation']).toBe('/scenes/recreation-sports-hobbies.webp');
 
     const kitchen = getSceneBySlug('kitchen-vocabulary')!;
     const blender = kitchen.hotspots.find((h) => h.id === 'kitchen-blender')!;
     expect(blender.x).toBe(CLAY_HOTSPOT_OVERRIDES['unit-03-kitchen']['kitchen-blender'].x);
     expect(blender.y).toBe(CLAY_HOTSPOT_OVERRIDES['unit-03-kitchen']['kitchen-blender'].y);
+
+    const coffee = getSceneBySlug('coffee-shop-menu')!;
+    const espresso = coffee.hotspots.find((h) => h.id === 'cafe-espresso-machine')!;
+    expect(espresso.x).toBe(CLAY_HOTSPOT_OVERRIDES['unit-04-coffee-shop']['cafe-espresso-machine'].x);
   });
 
   it('breaks down multi-syllable words with stress and mnemonic tips', () => {
