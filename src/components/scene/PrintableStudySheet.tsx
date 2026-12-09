@@ -1,14 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { Printer, X, FileText, Scissors, Image as ImageIcon } from 'lucide-react';
+import { Printer, X, FileText, Scissors, Image as ImageIcon, Grid, Link2 } from 'lucide-react';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
+import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { Locale, SceneData } from '@/types/scenelex';
 
-type SheetTemplate = 'poster' | 'quiz' | 'cards';
+type SheetTemplate = 'poster' | 'quiz' | 'matching' | 'bingo' | 'cards';
 
 interface PrintableStudySheetProps {
   scene: SceneData;
+  topicVisual?: TopicVisualMetadata | null;
   locale: Locale;
   onClose: () => void;
 }
@@ -20,7 +22,7 @@ interface PrintableStudySheetProps {
  * 2. Blank Numbered Dictation/Recall Worksheet (with inverted answer key at bottom)
  * 3. Cut-Out A4 Pocket Flashcards
  */
-export function PrintableStudySheet({ scene, locale, onClose }: PrintableStudySheetProps) {
+export function PrintableStudySheet({ scene, topicVisual, locale, onClose }: PrintableStudySheetProps) {
   const isTW = locale === 'zh-TW';
   const [template, setTemplate] = useState<SheetTemplate>('quiz');
 
@@ -43,7 +45,9 @@ export function PrintableStudySheet({ scene, locale, onClose }: PrintableStudySh
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
-              ['quiz', isTW ? '空白編號默寫卷' : '空白编号默写卷', FileText],
+              ['quiz', isTW ? '空白默寫卷' : '空白默写卷', FileText],
+              ['matching', isTW ? '圖詞連線卷' : '图词连线卷', Link2],
+              ['bingo', isTW ? '課堂 Bingo 紙' : '课堂 Bingo 纸', Grid],
               ['poster', isTW ? '彩色圖解海報' : '彩色图解海报', ImageIcon],
               ['cards', isTW ? 'A4 裁剪閃卡' : 'A4 裁剪闪卡', Scissors],
             ] as Array<[SheetTemplate, string, typeof FileText]>
@@ -105,11 +109,11 @@ export function PrintableStudySheet({ scene, locale, onClose }: PrintableStudySh
           )}
         </header>
 
-        {/* Illustrated Scene with Numbered Pins (for Poster & Quiz) */}
-        {(template === 'poster' || template === 'quiz') && (
+        {/* Illustrated Scene with Numbered Pins (for Poster, Quiz & Matching) */}
+        {(template === 'poster' || template === 'quiz' || template === 'matching') && (
           <div className="mt-4 overflow-hidden rounded-xl border border-slate-300">
             <svg viewBox="0 0 1200 760" className="block w-full" aria-label={scene.title.en}>
-              <SceneArtwork sceneId={scene.id} />
+              <SceneArtwork sceneId={scene.id} topicVisual={topicVisual} />
               {scene.hotspots.map((h) => (
                 <g key={h.id}>
                   {h.kind === 'action' ? (
@@ -217,6 +221,86 @@ export function PrintableStudySheet({ scene, locale, onClose }: PrintableStudySh
               </ul>
             </div>
           </>
+        )}
+
+        {/* TEMPLATE 4: Picture-Word Matching Worksheet */}
+        {template === 'matching' && (
+          <div className="mt-4">
+            <p className="text-xs font-semibold text-slate-600">
+              {isTW
+                ? '連線測驗：請將左側場景編號與右側打亂順序的英文單字用線連起來（或填入對應括號）：'
+                : '连线测验：请将左侧场景编号与右侧打乱顺序的英文单词连线（或在括号内填入对应编号）：'}
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-6 text-xs">
+              <div className="space-y-2">
+                {scene.hotspots.map((h) => (
+                  <div
+                    key={h.id}
+                    className="flex items-center justify-between rounded-lg border border-slate-300 px-3 py-2"
+                  >
+                    <span className="font-bold text-slate-900">
+                      {h.badge}. {isTW ? h.vocab.zhTW : h.vocab.zhCN}
+                    </span>
+                    <span className="h-3 w-3 rounded-full border-2 border-slate-700" />
+                  </div>
+                ))}
+              </div>
+              <div className="space-y-2">
+                {[...scene.hotspots]
+                  .sort((a, b) => a.vocab.word.localeCompare(b.vocab.word))
+                  .map((h) => (
+                    <div
+                      key={`m-${h.id}`}
+                      className="flex items-center justify-between rounded-lg border border-slate-300 px-3 py-2"
+                    >
+                      <span className="h-3 w-3 rounded-full border-2 border-slate-700" />
+                      <span className="font-bold text-slate-900">{h.vocab.word}</span>
+                      <span className="font-mono-code text-slate-500">( ___ )</span>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TEMPLATE 5: 4x4 Classroom Listening Bingo Card */}
+        {template === 'bingo' && (
+          <div className="mt-4">
+            <p className="text-xs font-semibold text-slate-600">
+              {isTW
+                ? '課堂聽音 Bingo 遊戲：老師隨機朗讀單字，學生圈出對應格子，先連成 4 格一線喊出 BINGO 獲勝！'
+                : '课堂听音 Bingo 游戏：老师随机朗读单词，学生圈出对应格子，先连成 4 格一线喊出 BINGO 获胜！'}
+            </p>
+            <div className="mt-4 grid grid-cols-4 gap-2">
+              {Array.from({ length: 16 }).map((_, idx) => {
+                const h = scene.hotspots[idx];
+                return (
+                  <div
+                    key={idx}
+                    className="flex min-h-[104px] flex-col items-center justify-center rounded-xl border-2 border-slate-800 p-2 text-center"
+                  >
+                    {h ? (
+                      <>
+                        <span className="font-mono-code text-[10px] font-bold text-teal-700">
+                          {h.badge}
+                        </span>
+                        <span className="mt-1 text-sm font-extrabold text-slate-900">
+                          {h.vocab.word}
+                        </span>
+                        <span className="mt-0.5 text-[10px] text-slate-500">
+                          {h.vocab.ipa}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="font-display text-sm font-bold text-amber-700">
+                        ★ FREE STAR
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         {/* TEMPLATE 3: Cut-Out A4 Pocket Flashcards */}

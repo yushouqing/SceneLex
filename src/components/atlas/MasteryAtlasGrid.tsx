@@ -13,34 +13,74 @@ import {
   Star,
 } from 'lucide-react';
 import { UNITS, TOTAL_TOPICS } from '@/data/units';
-import {
-  SCENES,
-  getSceneBySlug,
-  getSceneByUnitId,
-  getScenesByUnitId,
-  isFlagshipScene,
-} from '@/data/scenes';
-import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
+import { CLAY_ARTWORK_BY_SCENE_ID } from '@/components/illustrations/ClayArtworkMap';
 import { useAppState } from '@/context/AppStateProvider';
+
+export interface AtlasTopicMeta {
+  totalWords: number;
+  vocabIds: string[];
+  isFlagship: boolean;
+}
+
+export interface AtlasUnitSummary {
+  flagshipId: string;
+  flagshipSlug: string;
+  flagshipTitleZhCN: string;
+  flagshipTitleZhTW: string;
+  totalWords: number;
+  vocabIds: string[];
+  topicsBySlug: Record<string, AtlasTopicMeta>;
+}
+
+export interface AtlasSummaryData {
+  totalScenes: number;
+  totalVocab: number;
+  units: Record<string, AtlasUnitSummary>;
+}
+
+const DEFAULT_FLAGSHIP_BY_UNIT: Record<
+  string,
+  { id: string; slug: string; zhCN: string; zhTW: string }
+> = {
+  'everyday-language': { id: 'unit-01-classroom', slug: 'classroom-everyday', zhCN: '现代教室', zhTW: '現代教室' },
+  people: { id: 'unit-02-people', slug: 'daily-routines-feelings', zhCN: '家庭与日常作息', zhTW: '家庭與日常作息' },
+  housing: { id: 'unit-03-kitchen', slug: 'kitchen-vocabulary', zhCN: '现代美式厨房', zhTW: '現代美式廚房' },
+  food: { id: 'unit-04-coffee-shop', slug: 'coffee-shop-menu', zhCN: '咖啡店与早餐点单', zhTW: '咖啡店與早餐點餐' },
+  clothing: { id: 'unit-05-clothing', slug: 'wardrobe-clothing-care', zhCN: '衣橱与衣物洗护', zhTW: '衣櫥與衣物洗護' },
+  health: { id: 'unit-06-health-insurance', slug: 'health-insurance-clinic', zhCN: '医疗保险与看病', zhTW: '醫療保險與看病' },
+  community: { id: 'unit-07-community', slug: 'community-cyber-safety', zhCN: '社区与网络安全', zhTW: '社區與網路安全' },
+  transportation: { id: 'unit-08-transportation', slug: 'airport-travel-hub', zhCN: '国际机场与出行', zhTW: '國際機場與出行' },
+  'job-search': { id: 'unit-09-job-search', slug: 'job-interview-soft-skills', zhCN: '英文面试与职场', zhTW: '英文面試與職場' },
+  workplace: { id: 'unit-10-workplace', slug: 'workplace-it-office', zhCN: 'IT 办公与协作', zhTW: 'IT 辦公與協作' },
+  'academic-study': { id: 'unit-11-academic', slug: 'academic-writing-research', zhCN: '学术写作与科研', zhTW: '學術寫作與科研' },
+  recreation: { id: 'unit-12-recreation', slug: 'recreation-sports-hobbies', zhCN: '户外休闲与运动', zhTW: '戶外休閒與運動' },
+};
 
 type AtlasCategory = 'all' | 'life' | 'society' | 'career';
 
-export function MasteryAtlasGrid() {
+export function MasteryAtlasGrid({ summary }: { summary?: AtlasSummaryData }) {
   const { locale, masteredSet } = useAppState();
   const isTW = locale === 'zh-TW';
   const [expandedUnitId, setExpandedUnitId] = useState<string | null>(null);
   const [category, setCategory] = useState<AtlasCategory>('all');
 
-  // Global 12-domain × 168-topic mastery stats
-  const totalInteractiveWords = SCENES.reduce((acc, s) => acc + s.hotspots.length, 0);
-  const totalMasteredWords = SCENES.reduce(
-    (acc, s) => acc + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
-    0
-  );
-  const litDomainsCount = UNITS.filter((u) => {
-    const unitScenes = getScenesByUnitId(u.id);
-    return unitScenes.some((s) => s.hotspots.some((h) => masteredSet.has(h.vocab.id)));
-  }).length;
+  const totalScenesCount = summary?.totalScenes ?? TOTAL_TOPICS;
+  const totalInteractiveWords = summary?.totalVocab ?? 2066;
+
+  const totalMasteredWords = summary
+    ? Object.values(summary.units).reduce(
+        (acc, u) => acc + u.vocabIds.filter((id) => masteredSet.has(id)).length,
+        0
+      )
+    : masteredSet.size;
+
+  const litDomainsCount = summary
+    ? UNITS.filter((u) => {
+        const meta = summary.units[u.id];
+        return meta ? meta.vocabIds.some((id) => masteredSet.has(id)) : false;
+      }).length
+    : 0;
+
   const globalPct =
     totalInteractiveWords > 0 ? Math.round((totalMasteredWords / totalInteractiveWords) * 100) : 0;
 
@@ -64,15 +104,15 @@ export function MasteryAtlasGrid() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
-            Visual Mastery Atlas · 12 / 12 Domains × {SCENES.length} / {TOTAL_TOPICS} Live Topics
+            Visual Mastery Atlas · 12 / 12 Domains × {totalScenesCount} / {TOTAL_TOPICS} Live Topics
           </span>
           <h2 id="atlas-heading" className="mt-1 font-display text-3xl font-bold text-[var(--text-primary)]">
             {isTW ? '12 大人生領域全景互動圖譜' : '12 大人生领域全景互动图谱'}
           </h2>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             {isTW
-              ? `12 大領域下全部 ${TOTAL_TOPICS} 個主題已 100% 專業實作（點讀・全圖漫遊・盲測・微語法・故事對話），點開任一單元或主題即刻開學。`
-              : `12 大领域下全部 ${TOTAL_TOPICS} 个主题已 100% 专业实现（点读·全图漫游·盲测·微语法·故事对话），点开任一单元或主题即刻开练。`}
+              ? `12 大領域下全部 ${TOTAL_TOPICS} 個主題已 100% 專業實作（皮克斯 3D 黏土實景・真人語音・盲測・微語法・對話），點開任一單元即刻開學。`
+              : `12 大领域下全部 ${TOTAL_TOPICS} 个主题已 100% 专业实现（皮克斯 3D 粘土实景·真人语音·盲测·微语法·对话），点开任一单元即刻开练。`}
           </p>
         </div>
 
@@ -113,8 +153,8 @@ export function MasteryAtlasGrid() {
             <div>
               <div className="text-sm font-bold text-[var(--text-primary)]">
                 {isTW
-                  ? `已點亮 ${litDomainsCount} / 12 大人生領域 · ${SCENES.length} / ${TOTAL_TOPICS} 主題全解鎖`
-                  : `已点亮 ${litDomainsCount} / 12 大人生领域 · ${SCENES.length} / ${TOTAL_TOPICS} 主题全解锁`}
+                  ? `已點亮 ${litDomainsCount} / 12 大人生領域 · ${totalScenesCount} / ${TOTAL_TOPICS} 主題全解鎖`
+                  : `已点亮 ${litDomainsCount} / 12 大人生领域 · ${totalScenesCount} / ${TOTAL_TOPICS} 主题全解锁`}
               </div>
               <div className="text-xs text-[var(--text-muted)]">
                 {isTW
@@ -127,12 +167,11 @@ export function MasteryAtlasGrid() {
           {/* 12-Segment Domain Lighting Strip */}
           <div className="flex flex-wrap items-center gap-1.5" aria-label="12-domain mastery indicator">
             {UNITS.map((u) => {
-              const unitScenes = getScenesByUnitId(u.id);
-              const totalInUnit = unitScenes.reduce((acc, s) => acc + s.hotspots.length, 0);
-              const masteredInUnit = unitScenes.reduce(
-                (acc, s) => acc + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
-                0
-              );
+              const uSummary = summary?.units[u.id];
+              const totalInUnit = uSummary?.totalWords ?? u.topics.length * 12;
+              const masteredInUnit = uSummary
+                ? uSummary.vocabIds.filter((id) => masteredSet.has(id)).length
+                : 0;
               const isLit = masteredInUnit > 0;
               return (
                 <Link
@@ -154,17 +193,23 @@ export function MasteryAtlasGrid() {
         </div>
       </div>
 
-      {/* 12 Illustrated Domain Cards Grid */}
+      {/* 12 Illustrated Pixar 3D Clay Domain Cards Grid (Native Lazy-Loaded WebP!) */}
       <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filteredUnits.map((unit) => {
           const isOpen = expandedUnitId === unit.id;
-          const flagshipScene = getSceneByUnitId(unit.id);
-          const unitScenes = getScenesByUnitId(unit.id);
-          const totalUnitWords = unitScenes.reduce((acc, s) => acc + s.hotspots.length, 0);
-          const masteredUnitWords = unitScenes.reduce(
-            (acc, s) => acc + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
-            0
-          );
+          const uSummary = summary?.units[unit.id];
+          const fallbackFlagship = DEFAULT_FLAGSHIP_BY_UNIT[unit.id];
+          const flagshipId = uSummary?.flagshipId ?? fallbackFlagship?.id ?? 'unit-03-kitchen';
+          const flagshipSlug = uSummary?.flagshipSlug ?? fallbackFlagship?.slug ?? 'kitchen-vocabulary';
+          const flagshipZh = isTW
+            ? uSummary?.flagshipTitleZhTW ?? fallbackFlagship?.zhTW ?? ''
+            : uSummary?.flagshipTitleZhCN ?? fallbackFlagship?.zhCN ?? '';
+          const clayWebp = CLAY_ARTWORK_BY_SCENE_ID[flagshipId] ?? '/scenes/kitchen-vocabulary.webp';
+
+          const totalUnitWords = uSummary?.totalWords ?? unit.topics.length * 12;
+          const masteredUnitWords = uSummary
+            ? uSummary.vocabIds.filter((id) => masteredSet.has(id)).length
+            : 0;
           const pct = totalUnitWords > 0 ? Math.round((masteredUnitWords / totalUnitWords) * 100) : 0;
 
           return (
@@ -172,35 +217,35 @@ export function MasteryAtlasGrid() {
               key={unit.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md"
             >
-              {/* Illustrated Flagship Scene Thumbnail */}
-              {flagshipScene && (
-                <Link
-                  href={`/units/${unit.id}`}
-                  className="relative block aspect-[1200/760] w-full overflow-hidden bg-[var(--bg-muted)]"
-                >
-                  <svg
-                    viewBox="0 0 1200 760"
-                    className="h-full w-full transition duration-300 group-hover:scale-[1.02]"
-                    aria-hidden="true"
+              {/* Pixar 3D Clay Diorama Thumbnail with Native Lazy Loading */}
+              <Link
+                href={`/units/${unit.id}`}
+                className="relative block aspect-[1200/760] w-full overflow-hidden bg-[#FAF8F4] dark:bg-[var(--bg-muted)]"
+              >
+                <img
+                  src={clayWebp}
+                  alt={`Unit ${unit.number}: ${unit.en}`}
+                  width={1200}
+                  height={760}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                />
+                <div className="absolute left-3 top-3 flex items-center gap-1.5">
+                  <span
+                    className="rounded-lg px-2.5 py-1 font-mono-code text-[11px] font-bold text-white shadow"
+                    style={{ backgroundColor: unit.color }}
                   >
-                    <SceneArtwork sceneId={flagshipScene.id} />
-                  </svg>
-                  <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span
-                      className="rounded-lg px-2.5 py-1 font-mono-code text-[11px] font-bold text-white shadow"
-                      style={{ backgroundColor: unit.color }}
-                    >
-                      Unit {unit.number}
-                    </span>
-                    <span className="rounded-lg bg-slate-900/75 px-2 py-1 font-mono-code text-[11px] font-semibold text-white backdrop-blur-sm">
-                      {unit.topics.length}/{unit.topics.length} {isTW ? '主題' : '主题'}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2.5 right-2.5 rounded-lg bg-slate-900/80 px-2.5 py-1 font-mono-code text-[11px] font-semibold text-teal-200 backdrop-blur-sm">
-                    {totalUnitWords} {isTW ? '雙軌詞' : '双轨词'}
-                  </div>
-                </Link>
-              )}
+                    Unit {unit.number}
+                  </span>
+                  <span className="rounded-lg bg-slate-900/75 px-2 py-1 font-mono-code text-[11px] font-semibold text-white backdrop-blur-sm">
+                    {unit.topics.length}/{unit.topics.length} {isTW ? '主題' : '主题'}
+                  </span>
+                </div>
+                <div className="absolute bottom-2.5 right-2.5 rounded-lg bg-slate-900/80 px-2.5 py-1 font-mono-code text-[11px] font-semibold text-teal-200 backdrop-blur-sm">
+                  {totalUnitWords} {isTW ? '雙軌詞' : '双轨词'}
+                </div>
+              </Link>
 
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
@@ -211,9 +256,9 @@ export function MasteryAtlasGrid() {
                         {isTW ? unit.zhTW : unit.zhCN}
                       </span>
                     </h3>
-                    {flagshipScene && (
+                    {flagshipZh && (
                       <div className="mt-0.5 text-xs font-medium text-[var(--text-muted)]">
-                        {isTW ? `王牌全景：${flagshipScene.title.zhTW}` : `王牌全景：${flagshipScene.title.zhCN}`}
+                        {isTW ? `王牌全景：${flagshipZh}` : `王牌全景：${flagshipZh}`}
                       </div>
                     )}
                   </div>
@@ -253,15 +298,13 @@ export function MasteryAtlasGrid() {
                     <span>{isTW ? `全部 ${unit.topics.length} 主題` : `全部 ${unit.topics.length} 主题`}</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </Link>
-                  {flagshipScene && (
-                    <Link
-                      href={`/scenes/${flagshipScene.slug}`}
-                      className="col-span-5 inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-                    >
-                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
-                      <span>{isTW ? '全景場景' : '全景场景'}</span>
-                    </Link>
-                  )}
+                  <Link
+                    href={`/scenes/${flagshipSlug}`}
+                    className="col-span-5 inline-flex min-h-[42px] items-center justify-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                    <span>{isTW ? '全景場景' : '全景场景'}</span>
+                  </Link>
                 </div>
 
                 {/* Expand Full Clickable Topic Roadmap */}
@@ -286,13 +329,13 @@ export function MasteryAtlasGrid() {
                   {isOpen && (
                     <ul className="mt-2 max-h-[260px] space-y-1 overflow-y-auto pr-1 text-xs">
                       {unit.topics.map((topic) => {
-                        const slug = topic.liveSceneSlug ?? flagshipScene?.slug ?? '';
-                        const topicScene = getSceneBySlug(slug);
-                        const masteredInTopic = topicScene
-                          ? topicScene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length
+                        const slug = topic.liveSceneSlug ?? flagshipSlug;
+                        const tMeta = uSummary?.topicsBySlug[slug];
+                        const masteredInTopic = tMeta
+                          ? tMeta.vocabIds.filter((id) => masteredSet.has(id)).length
                           : 0;
-                        const totalInTopic = topicScene ? topicScene.hotspots.length : 0;
-                        const flagship = isFlagshipScene(slug);
+                        const totalInTopic = tMeta?.totalWords ?? 12;
+                        const flagship = tMeta?.isFlagship ?? slug === flagshipSlug;
 
                         return (
                           <li key={topic.code}>

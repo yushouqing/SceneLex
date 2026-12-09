@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import Link from 'next/link';
 import {
   Volume2,
@@ -12,9 +12,14 @@ import {
   RotateCw,
   AlertCircle,
   Trash2,
+  Smartphone,
+  Copy,
+  Check,
+  Calendar,
 } from 'lucide-react';
 import { getAllVocab, getVocabById } from '@/data/scenes';
 import { exportAnkiCsv, exportStateJson, importStateJson } from '@/lib/fsrs-store';
+import { decodeAndMergeSyncCode, encodeSyncCode } from '@/lib/sync-code';
 import { getPhonicsBreakdown } from '@/lib/phonics';
 import { speakText } from '@/lib/speech';
 import { playCorrectChime, playTapTone, playWrongBuzz } from '@/lib/sound-fx';
@@ -24,6 +29,7 @@ import { MemoryDecayHeatmap } from './MemoryDecayHeatmap';
 export function ReviewDeckClient() {
   const {
     state,
+    hydrated,
     locale,
     dueReviewIds,
     masteredSet,
@@ -36,6 +42,64 @@ export function ReviewDeckClient() {
   const isTW = locale === 'zh-TW';
   const [revealed, setRevealed] = useState(false);
   const [importMsg, setImportMsg] = useState<string | null>(null);
+  const [syncInput, setSyncInput] = useState('');
+  const [syncCopied, setSyncCopied] = useState(false);
+  const [recentDays, setRecentDays] = useState<string[]>([]);
+
+  // Client-only 112-day (16-week) study activity calendar + auto ?sync= import
+  useEffect(() => {
+    if (!hydrated || typeof window === 'undefined') return;
+    const days: string[] = [];
+    const now = new Date();
+    for (let i = 111; i >= 0; i--) {
+      const d = new Date(now.getTime() - i * 86400000);
+      days.push(d.toISOString().slice(0, 10));
+    }
+    setRecentDays(days);
+
+    const params = new URLSearchParams(window.location.search);
+    const syncToken = params.get('sync');
+    if (syncToken) {
+      const res = decodeAndMergeSyncCode(syncToken, state);
+      if (res) {
+        replaceState(res.merged);
+        setImportMsg(
+          isTW
+            ? `已透過同步連結自動合併進度（新增 ${res.addedWords} 個掌握詞）！`
+            : `已通过同步链接自动合并进度（新增 ${res.addedWords} 个掌握词）！`
+        );
+      }
+      params.delete('sync');
+      const cleanUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}`;
+      window.history.replaceState({}, '', cleanUrl);
+    }
+    // Run once upon hydration
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated]);
+
+  const handleCopySyncLink = () => {
+    if (typeof window === 'undefined') return;
+    const code = encodeSyncCode(state);
+    const url = `${window.location.origin}/review?sync=${encodeURIComponent(code)}`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setSyncCopied(true);
+    setTimeout(() => setSyncCopied(false), 2200);
+  };
+
+  const handleApplySyncCode = () => {
+    const res = decodeAndMergeSyncCode(syncInput, state);
+    if (res) {
+      replaceState(res.merged);
+      setSyncInput('');
+      setImportMsg(
+        isTW
+          ? `跨裝置同步成功！已合併新增 ${res.addedWords} 個掌握詞。`
+          : `跨设备同步成功！已合并新增 ${res.addedWords} 个掌握词。`
+      );
+    } else {
+      setImportMsg(isTW ? '同步碼格式無效，請檢查是否完整複製。' : '同步码格式无效，请检查是否完整复制。');
+    }
+  };
 
   const currentId = dueReviewIds[0];
   const currentVocab = currentId ? getVocabById(currentId) : undefined;
@@ -323,6 +387,100 @@ export function ReviewDeckClient() {
             ))}
           </div>
         )}
+      </section>
+
+      {/* 16-Week Study Persistence Activity Heatmap */}
+      {recentDays.length > 0 && (
+        <section
+          aria-label="Study activity heatmap"
+          className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+              <Calendar className="h-4 w-4 text-[var(--color-primary)]" />
+              {isTW ? '近 16 週每日堅持打卡熱力日曆' : '近 16 周每日坚持打卡热力日历'}
+            </div>
+            <span className="font-mono-code text-xs font-bold text-[var(--color-accent)]">
+              {isTW ? `連續打卡 ${state.streakDays} 天` : `连续打卡 ${state.streakDays} 天`}
+            </span>
+          </div>
+          <div className="mt-3 grid grid-cols-16 gap-1 sm:gap-1.5" style={{ gridTemplateColumns: 'repeat(16, minmax(0, 1fr))' }}>
+            {recentDays.map((dateStr) => {
+              const rec = state.dailyRecords[dateStr];
+              const activeLast = state.lastActiveDate === dateStr;
+              const level = rec ? (rec.score >= 8 ? 3 : 2) : activeLast ? 1 : 0;
+              const bg =
+                level === 3
+                  ? 'bg-[#0F766E]'
+                  : level === 2
+                    ? 'bg-[#14B8A6]'
+                    : level === 1
+                      ? 'bg-[#5EEAD4]'
+                      : 'bg-[var(--bg-muted)]';
+              return (
+                <div
+                  key={dateStr}
+                  title={`${dateStr}${rec ? ` · ${rec.score}/${rec.total}` : activeLast ? ' · Studied' : ''}`}
+                  className={`aspect-square rounded-[4px] ${bg}`}
+                />
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Zero-Backend Cross-Device Progress Sync (Login-Free!) */}
+      <section
+        aria-label="Cross-device progress sync"
+        data-testid="cross-device-sync-panel"
+        className="mt-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-sm"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+              <Smartphone className="h-4 w-4 text-[var(--color-primary)]" />
+              {isTW ? '免登入跨裝置進度同步（零伺服器 · 100% 隱私）' : '免登录跨设备进度同步（零服务器 · 100% 隐私）'}
+            </h3>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              {isTW
+                ? '複製專屬同步連結傳給手機或電腦打開，立刻自動合併掌握詞與連續天數，無需註冊帳號！'
+                : '复制专属同步链接发给手机或电脑打开，立刻自动合并掌握词与连续天数，无需注册账号！'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleCopySyncLink}
+            className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border-b-[#0A4F4A] bg-[var(--color-primary)] px-4 text-xs font-bold text-white cursor-pointer"
+          >
+            {syncCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            {syncCopied
+              ? isTW
+                ? '已複製跨端同步連結 ✓'
+                : '已复制跨端同步链接 ✓'
+              : isTW
+                ? '一鍵複製跨端同步連結'
+                : '一键复制跨端同步链接'}
+          </button>
+        </div>
+
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <input
+            type="text"
+            value={syncInput}
+            onChange={(e) => setSyncInput(e.target.value)}
+            placeholder={isTW ? '貼上來自另一台裝置的同步連結或 SLX1... 同步碼' : '粘贴来自另一台设备的同步链接或 SLX1... 同步码'}
+            aria-label={isTW ? '同步碼輸入框' : '同步码输入框'}
+            className="min-h-[42px] flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 font-mono-code text-xs text-[var(--text-primary)] focus:border-[var(--color-primary)] focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={handleApplySyncCode}
+            disabled={!syncInput.trim()}
+            className="min-h-[42px] rounded-xl bg-[var(--color-accent)] px-4 text-xs font-bold text-white disabled:opacity-40 cursor-pointer"
+          >
+            {isTW ? '合併同步進度' : '合并同步进度'}
+          </button>
+        </div>
       </section>
 
       {/* Data Portability: Anki CSV & JSON Backup */}

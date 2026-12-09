@@ -23,11 +23,19 @@ import {
   playTapTone,
   playWrongBuzz,
 } from '@/lib/sound-fx';
+import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
+
+export interface AdjacentSceneRef {
+  slug: string;
+  topicCode: string;
+  title: { en: string; zhCN: string; zhTW: string };
+}
 
 export interface FocusSessionOverlayProps {
   scene: SceneData;
-  nextScene: SceneData | null;
+  topicVisual?: TopicVisualMetadata | null;
+  nextScene: AdjacentSceneRef | null;
   locale: Locale;
   masteredIds: Set<string>;
   streakDays: number;
@@ -207,6 +215,7 @@ export function exportFocusPosterPng(params: {
 
 export function FocusSessionOverlay({
   scene,
+  topicVisual,
   nextScene,
   locale,
   masteredIds,
@@ -480,6 +489,7 @@ export function FocusSessionOverlay({
             <div className="lg:col-span-7 xl:col-span-8">
               <LivingSceneCanvas
                 scene={scene}
+                topicVisual={topicVisual}
                 selectedId={stage === 'learn' ? activeLearnWord?.id ?? null : null}
                 masteredIds={masteredIds}
                 blindMode={stage === 'quiz'}

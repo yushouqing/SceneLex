@@ -4,7 +4,11 @@ import { AppStateProvider } from '@/context/AppStateProvider';
 import { SceneStudioClient } from '@/components/scene/SceneStudioClient';
 import { ReviewDeckClient } from '@/components/review/ReviewDeckClient';
 import { HomeClient } from '@/components/atlas/HomeClient';
+import { PronunciationLabClient } from '@/components/pronunciation/PronunciationLabClient';
+import { PlacementQuizClient } from '@/components/placement/PlacementQuizClient';
 import { SCENES, TOPIC_VISUALS, getSceneBySlug } from '@/data/scenes';
+import { createInitialState } from '@/lib/fsrs-store';
+import { decodeAndMergeSyncCode, encodeSyncCode } from '@/lib/sync-code';
 import { NEURAL_AUDIO_US } from '@/data/audio-manifest';
 import { CHINGLISH_VS_NATIVE } from '@/data/chinglish';
 import { CLAY_ARTWORK_BY_SCENE_ID, CLAY_HOTSPOT_OVERRIDES } from '@/components/illustrations/ClayArtworkMap';
@@ -190,7 +194,7 @@ describe('SceneLex 3.0 Visual, Audio & Pedagogical Upgrades', () => {
     expect(screen.getByText('do yoga')).toBeInTheDocument();
   });
 
-  it('renders ReviewDeckClient with 12-Domain Memory Decay Heatmap and Mistake Notebook', () => {
+  it('renders ReviewDeckClient with 12-Domain Memory Decay Heatmap, Mistake Notebook, and Cross-Device Sync', () => {
     render(
       <AppStateProvider>
         <ReviewDeckClient />
@@ -198,5 +202,58 @@ describe('SceneLex 3.0 Visual, Audio & Pedagogical Upgrades', () => {
     );
     expect(screen.getByText(/12 大人生领域大脑记忆保鲜热力星图/i)).toBeInTheDocument();
     expect(screen.getByText(/智能错题本/i)).toBeInTheDocument();
+    expect(screen.getByTestId('cross-device-sync-panel')).toBeInTheDocument();
+  });
+
+  it('encodes and safely merges zero-backend cross-device progress sync codes while ignoring invalid IDs', () => {
+    const source = {
+      ...createInitialState(),
+      masteredWordIds: ['kitchen-blender', 'kitchen-sink', 'fake-deleted-id'],
+      streakDays: 7,
+      lastActiveDate: '2026-12-09',
+    };
+    const code = encodeSyncCode(source);
+    expect(code.startsWith('SLX1.')).toBe(true);
+
+    const target = {
+      ...createInitialState(),
+      masteredWordIds: ['kitchen-sink'],
+      streakDays: 2,
+    };
+    const res = decodeAndMergeSyncCode(`https://scenelex.app/review?sync=${code}`, target);
+    expect(res).not.toBeNull();
+    expect(res!.addedWords).toBe(1);
+    expect(res!.merged.masteredWordIds).toContain('kitchen-blender');
+    expect(res!.merged.masteredWordIds).toContain('kitchen-sink');
+    expect(res!.merged.masteredWordIds).not.toContain('fake-deleted-id');
+    expect(res!.merged.streakDays).toBe(7);
+    expect(decodeAndMergeSyncCode('INVALID_CODE', target)).toBeNull();
+  });
+
+  it('renders PronunciationLabClient minimal pairs & ear-training quiz and PlacementQuizClient 8-question roadmap', () => {
+    render(
+      <AppStateProvider>
+        <PronunciationLabClient />
+      </AppStateProvider>
+    );
+    expect(screen.getByText(/华人发音痛点/i)).toBeInTheDocument();
+    expect(screen.getByText('think')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /10 题听音辨词盲测/i }));
+    expect(screen.getByTestId('pronunciation-quiz-panel')).toBeInTheDocument();
+
+    render(
+      <AppStateProvider>
+        <PlacementQuizClient />
+      </AppStateProvider>
+    );
+    expect(screen.getByTestId('placement-question-card')).toBeInTheDocument();
+    for (let i = 0; i < 8; i++) {
+      const card = screen.getByTestId('placement-question-card');
+      const optionBtns = Array.from(card.querySelectorAll('button')).filter(
+        (b) => !b.textContent?.includes('收听真人发音')
+      );
+      fireEvent.click(optionBtns[0]);
+    }
+    expect(screen.getByTestId('placement-result-card')).toBeInTheDocument();
   });
 });

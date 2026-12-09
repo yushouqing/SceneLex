@@ -13,10 +13,11 @@ import { RecreationHobbiesArtwork } from './RecreationHobbiesArtwork';
 import { TopicVisualBoardArtwork } from './TopicVisualBoardArtwork';
 import { ClayDioramaStage } from './ClayStudioDefs';
 import { getClayArtworkUrl } from './ClayArtworkMap';
-import { TOPIC_VISUALS } from '@/data/scenes';
+import type { TopicVisualMetadata } from '@/data/topics/builder';
 
 export interface SceneArtworkProps {
   sceneId: string;
+  topicVisual?: TopicVisualMetadata | null;
   parallax?: { x: number; y: number };
   revealedIds?: Set<string>;
 }
@@ -67,7 +68,7 @@ function renderFlagshipSvg(sceneId: string) {
   }
 }
 
-export function SceneArtwork({ sceneId, parallax, revealedIds }: SceneArtworkProps) {
+export function SceneArtwork({ sceneId, topicVisual, parallax, revealedIds }: SceneArtworkProps) {
   const clayUrl = getClayArtworkUrl(sceneId);
   if (clayUrl) {
     return (
@@ -85,7 +86,6 @@ export function SceneArtwork({ sceneId, parallax, revealedIds }: SceneArtworkPro
     );
   }
 
-  const topicVisual = TOPIC_VISUALS[sceneId];
   if (topicVisual) {
     return (
       <TopicVisualBoardArtwork

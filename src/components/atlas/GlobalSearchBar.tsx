@@ -1,22 +1,92 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Search, Volume2, ArrowRight, X } from 'lucide-react';
-import { searchCatalog } from '@/lib/search';
+import { Search, Volume2, ArrowRight, X, Loader2 } from 'lucide-react';
+import { UNITS } from '@/data/units';
 import { speakText } from '@/lib/speech';
 import { useAppState } from '@/context/AppStateProvider';
-import type { VocabTag } from '@/types/scenelex';
+import type { TopicMeta, UnitMeta, VocabKind, VocabTag } from '@/types/scenelex';
+
+interface CompactVocabEntry {
+  id: string;
+  slug: string;
+  word: string;
+  ipa: string;
+  zhCN: string;
+  zhTW: string;
+  kind: VocabKind;
+  tags: VocabTag[];
+  collocation: string;
+  sceneSlug: string;
+  sceneTitleEn: string;
+  unitId: string;
+}
+
+let cachedVocabIndex: CompactVocabEntry[] | null = null;
+let inflightFetch: Promise<CompactVocabEntry[]> | null = null;
+
+async function loadSearchIndex(): Promise<CompactVocabEntry[]> {
+  if (cachedVocabIndex) return cachedVocabIndex;
+  if (!inflightFetch) {
+    inflightFetch = fetch('/search-index.json')
+      .then((res) => (res.ok ? (res.json() as Promise<CompactVocabEntry[]>) : []))
+      .then((data) => {
+        cachedVocabIndex = Array.isArray(data) ? data : [];
+        return cachedVocabIndex;
+      })
+      .catch(() => []);
+  }
+  return inflightFetch;
+}
 
 export function GlobalSearchBar() {
   const { locale } = useAppState();
   const [query, setQuery] = useState('');
   const [tagFilter, setTagFilter] = useState<VocabTag | undefined>(undefined);
+  const [vocabIndex, setVocabIndex] = useState<CompactVocabEntry[] | null>(() => cachedVocabIndex);
+  const [loadingIndex, setLoadingIndex] = useState(false);
+
+  const ensureIndexLoaded = useCallback(() => {
+    if (cachedVocabIndex) {
+      if (!vocabIndex) setVocabIndex(cachedVocabIndex);
+      return;
+    }
+    if (typeof fetch === 'undefined') return;
+    setLoadingIndex(true);
+    loadSearchIndex().then((data) => {
+      setVocabIndex(data);
+      setLoadingIndex(false);
+    });
+  }, [vocabIndex]);
 
   const results = useMemo(() => {
-    if (!query.trim() && !tagFilter) return null;
-    return searchCatalog(query, { tag: tagFilter });
-  }, [query, tagFilter]);
+    const q = query.trim().toLowerCase();
+    if (!q && !tagFilter) return null;
+
+    const matchesText = (...fields: Array<string | undefined>): boolean => {
+      if (!q) return true;
+      return fields.some((f) => (f ? f.toLowerCase().includes(q) : false));
+    };
+
+    const topics: Array<TopicMeta & { unit: UnitMeta }> = [];
+    if (!(tagFilter && !q)) {
+      for (const unit of UNITS) {
+        for (const topic of unit.topics) {
+          if (matchesText(topic.code, topic.en, topic.zhCN, topic.zhTW, unit.en, unit.zhCN, unit.zhTW)) {
+            topics.push({ ...topic, unit });
+          }
+        }
+      }
+    }
+
+    const vocab = (vocabIndex ?? []).filter((item) => {
+      if (tagFilter && !item.tags.includes(tagFilter)) return false;
+      return matchesText(item.word, item.zhCN, item.zhTW, item.collocation, item.sceneTitleEn);
+    });
+
+    return { vocab, topics };
+  }, [query, tagFilter, vocabIndex]);
 
   return (
     <div className="w-full">
@@ -27,7 +97,11 @@ export function GlobalSearchBar() {
             type="search"
             aria-label={locale === 'zh-TW' ? '雙語搜尋單字與主題' : '双语搜索单词与主题'}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onFocus={ensureIndexLoaded}
+            onChange={(e) => {
+              ensureIndexLoaded();
+              setQuery(e.target.value);
+            }}
             placeholder={
               locale === 'zh-TW'
                 ? '雙語即時搜尋：輸入英文或中文（如 blender、水波蛋、deductible、醫療保險）...'
@@ -54,7 +128,10 @@ export function GlobalSearchBar() {
               <button
                 key={tag}
                 type="button"
-                onClick={() => setTagFilter(active ? undefined : tag)}
+                onClick={() => {
+                  ensureIndexLoaded();
+                  setTagFilter(active ? undefined : tag);
+                }}
                 className={[
                   'min-h-[44px] rounded-xl border px-3.5 text-xs font-semibold transition cursor-pointer',
                   active
@@ -76,7 +153,8 @@ export function GlobalSearchBar() {
       {results && (
         <div className="mt-3 space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 shadow-lg">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span>
+            <span className="inline-flex items-center gap-1.5">
+              {loadingIndex && <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--color-primary)]" />}
               {locale === 'zh-TW'
                 ? `找到 ${results.vocab.length} 個互動詞條 · ${results.topics.length} 個主題`
                 : `找到 ${results.vocab.length} 个互动词条 · ${results.topics.length} 个主题`}
@@ -165,7 +243,7 @@ export function GlobalSearchBar() {
             </div>
           )}
 
-          {results.vocab.length === 0 && results.topics.length === 0 && (
+          {!loadingIndex && results.vocab.length === 0 && results.topics.length === 0 && (
             <p className="text-xs text-[var(--text-muted)]">
               {locale === 'zh-TW'
                 ? '沒有找到匹配項，試試搜尋 kitchen、egg 或 co-pay。'

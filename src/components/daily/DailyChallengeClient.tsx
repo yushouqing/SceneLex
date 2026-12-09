@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CalendarCheck, Volume2, Copy, Check, RotateCcw, ArrowRight } from 'lucide-react';
-import { SCENES } from '@/data/scenes';
+import { SCENES, TOPIC_VISUALS } from '@/data/scenes';
 import { formatDailyShareCard, getDailyChallenge, getTodayDateString } from '@/lib/daily-challenge';
 import { speakText } from '@/lib/speech';
 import { playCelebrationFanfare, playCorrectChime, playWrongBuzz } from '@/lib/sound-fx';
@@ -186,6 +186,7 @@ export function DailyChallengeClient() {
         <div className="lg:col-span-8">
           <LivingSceneCanvas
             scene={challenge.scene}
+            topicVisual={TOPIC_VISUALS[challenge.scene.id] ?? null}
             selectedId={null}
             masteredIds={masteredSet}
             blindMode={true}

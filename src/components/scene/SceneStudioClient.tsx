@@ -24,6 +24,7 @@ import {
   MoreHorizontal,
   Zap,
   MessageSquare,
+  Share2,
 } from 'lucide-react';
 import { LivingSceneCanvas } from './LivingSceneCanvas';
 import { VocabDetailCard } from './VocabDetailCard';
@@ -33,7 +34,7 @@ import { StoryDialogueLab } from './StoryDialogueLab';
 import { DictationShadowingLab } from './DictationShadowingLab';
 import { PrintableStudySheet } from './PrintableStudySheet';
 import { ClassroomProjectorOverlay } from './ClassroomProjectorOverlay';
-import { FocusSessionOverlay } from './FocusSessionOverlay';
+import { FocusSessionOverlay, type AdjacentSceneRef } from './FocusSessionOverlay';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
 import {
@@ -42,15 +43,27 @@ import {
   playTapTone,
   playWrongBuzz,
 } from '@/lib/sound-fx';
-import { SCENES } from '@/data/scenes';
 import { getUnitById } from '@/data/units';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
+import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { Hotspot, SceneData } from '@/types/scenelex';
 
 type StudioTab = 'explore' | 'practice' | 'story';
 type PracticeSubMode = 'blind' | 'dictation' | 'sentence';
 
-export function SceneStudioClient({ scene }: { scene: SceneData }) {
+export interface SceneStudioClientProps {
+  scene: SceneData;
+  topicVisual?: TopicVisualMetadata | null;
+  prevScene?: AdjacentSceneRef | null;
+  nextScene?: AdjacentSceneRef | null;
+}
+
+export function SceneStudioClient({
+  scene,
+  topicVisual = null,
+  prevScene = null,
+  nextScene = null,
+}: SceneStudioClientProps) {
   const {
     state,
     locale,
@@ -71,6 +84,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
   const [showPrintSheet, setShowPrintSheet] = useState<boolean>(false);
   const [showProjector, setShowProjector] = useState<boolean>(false);
   const [toolboxOpen, setToolboxOpen] = useState<boolean>(false);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const toolboxRef = useRef<HTMLDivElement | null>(null);
 
   const isBlindActive = tab === 'practice' && practiceSub === 'blind';
@@ -358,12 +372,42 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
     stopAutoTour,
   ]);
 
-  const currentSceneIndex = SCENES.findIndex((s) => s.slug === scene.slug);
-  const prevScene = currentSceneIndex > 0 ? SCENES[currentSceneIndex - 1] : null;
-  const nextScene =
-    currentSceneIndex >= 0 && currentSceneIndex < SCENES.length - 1
-      ? SCENES[currentSceneIndex + 1]
-      : null;
+  // Teacher Assignment Deep-Link protocol: ?mode=focus|blind|dictation|sentence|story&variant=audio-only|silhouette&hideZh=1
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('hideZh') === '1') {
+      setShowChinese(false);
+    }
+    const modeParam = params.get('mode');
+    if (modeParam === 'focus') {
+      setShowFocusSession(true);
+    } else if (modeParam === 'blind') {
+      const v = params.get('variant');
+      const nextVar: BlindRecallVariant =
+        v === 'audio-only' || v === 'silhouette' ? v : 'standard';
+      setBlindVariant(nextVar);
+      setPracticeSub('blind');
+      setTab('practice');
+    } else if (modeParam === 'dictation') {
+      setPracticeSub('dictation');
+      setTab('practice');
+    } else if (modeParam === 'sentence') {
+      setPracticeSub('sentence');
+      setTab('practice');
+    } else if (modeParam === 'story') {
+      setTab('story');
+    }
+  }, []);
+
+  const copyAssignmentLink = () => {
+    if (typeof window === 'undefined') return;
+    const url = `${window.location.origin}/scenes/${scene.slug}?mode=focus&hideZh=1`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
+
   const parentUnit = getUnitById(scene.unitId);
   const masteredInScene = scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length;
 
@@ -579,6 +623,28 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
                 <button
                   type="button"
                   role="menuitem"
+                  onClick={copyAssignmentLink}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-muted)] cursor-pointer"
+                >
+                  {copiedLink ? (
+                    <Check className="h-4 w-4 text-green-600" />
+                  ) : (
+                    <Share2 className="h-4 w-4 text-[var(--color-accent)]" />
+                  )}
+                  <span>
+                    {copiedLink
+                      ? isTW
+                        ? '已複製課堂作業連結 ✓'
+                        : '已复制课堂作业链接 ✓'
+                      : isTW
+                        ? '複製 3 分鐘作業直達連結'
+                        : '复制 3 分钟作业直达链接'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
                   onClick={() => {
                     toggleSound();
                     setToolboxOpen(false);
@@ -654,6 +720,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
         <div className="lg:col-span-7 xl:col-span-8">
           <LivingSceneCanvas
             scene={scene}
+            topicVisual={topicVisual}
             selectedId={isBlindActive ? null : selectedId}
             masteredIds={masteredSet}
             blindMode={isBlindActive}
@@ -903,6 +970,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       {showFocusSession && (
         <FocusSessionOverlay
           scene={scene}
+          topicVisual={topicVisual}
           nextScene={nextScene}
           locale={locale}
           masteredIds={masteredSet}
@@ -917,6 +985,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       {showPrintSheet && (
         <PrintableStudySheet
           scene={scene}
+          topicVisual={topicVisual}
           locale={locale}
           onClose={() => setShowPrintSheet(false)}
         />
@@ -926,6 +995,7 @@ export function SceneStudioClient({ scene }: { scene: SceneData }) {
       {showProjector && (
         <ClassroomProjectorOverlay
           scene={scene}
+          topicVisual={topicVisual}
           locale={locale}
           masteredIds={masteredSet}
           onClose={() => setShowProjector(false)}

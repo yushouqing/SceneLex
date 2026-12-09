@@ -4,10 +4,12 @@ import { useState, type MouseEvent, type ReactNode } from 'react';
 import { ZoomIn, ZoomOut, RotateCcw, Check, Focus } from 'lucide-react';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
+import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
 
 export interface LivingSceneCanvasProps {
   scene: SceneData;
+  topicVisual?: TopicVisualMetadata | null;
   selectedId: string | null;
   masteredIds: Set<string>;
   blindMode: boolean;
@@ -34,6 +36,7 @@ const VIEWBOX_H = 760;
 
 export function LivingSceneCanvas({
   scene,
+  topicVisual,
   selectedId,
   masteredIds,
   blindMode,
@@ -119,6 +122,7 @@ export function LivingSceneCanvas({
           >
             <SceneArtwork
               sceneId={scene.id}
+              topicVisual={topicVisual}
               parallax={parallax}
               revealedIds={revealedIds}
             />

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, BookMarked, CalendarCheck, Languages, Moon, Sun, Map, Sparkles } from 'lucide-react';
+import { Flame, BookMarked, CalendarCheck, Languages, Moon, Sun, Map, Sparkles, Ear, Compass } from 'lucide-react';
 import { useAppState } from '@/context/AppStateProvider';
 
 export function Navbar() {
@@ -11,6 +11,8 @@ export function Navbar() {
 
   const navItems = [
     { href: '/', label: locale === 'zh-TW' ? '全景地圖' : '全景地图', icon: Map },
+    { href: '/placement', label: locale === 'zh-TW' ? '60s 定級' : '60s 定级', icon: Compass },
+    { href: '/pronunciation', label: locale === 'zh-TW' ? '發音辨析' : '发音辨析', icon: Ear },
     { href: '/daily', label: locale === 'zh-TW' ? '每日一圖' : '每日一图', icon: CalendarCheck },
     { href: '/review', label: locale === 'zh-TW' ? 'FSRS 複習' : 'FSRS 复习', icon: BookMarked, badge: dueReviewIds.length },
     { href: '/verbs', label: locale === 'zh-TW' ? '動詞實驗室' : '动词实验室', icon: Sparkles },

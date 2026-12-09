@@ -21,7 +21,7 @@ import {
 } from '@/lib/fsrs-store';
 import { getTodayDateString } from '@/lib/daily-challenge';
 import { setSoundEffectsEnabled } from '@/lib/sound-fx';
-import { getVocabById } from '@/data/scenes';
+import { VALID_VOCAB_IDS } from '@/data/valid-vocab-ids';
 import type { DailyRecord, Locale, MistakeEntry, StudyTrack, UserState } from '@/types/scenelex';
 
 interface AppStateContextValue {
@@ -57,6 +57,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setState(loaded);
     setSoundEffectsEnabled(loaded.soundEnabled ?? true);
     setHydrated(true);
+
+    if (
+      typeof window !== 'undefined' &&
+      'serviceWorker' in navigator &&
+      process.env.NODE_ENV === 'production'
+    ) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
   }, []);
 
   useEffect(() => {
@@ -153,7 +161,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const dueReviewIds = useMemo(
-    () => getDueReviewIds(state).filter((id) => Boolean(getVocabById(id))),
+    () => getDueReviewIds(state).filter((id) => VALID_VOCAB_IDS.has(id)),
     [state]
   );
   const masteredSet = useMemo(() => new Set(state.masteredWordIds), [state.masteredWordIds]);

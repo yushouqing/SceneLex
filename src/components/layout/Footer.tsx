@@ -33,6 +33,12 @@ export function Footer() {
           <Link href="/scenes/academic-writing-research" className="hover:text-[var(--color-primary)]">
             Unit 11 {isTW ? '學術寫作' : '学术写作'}
           </Link>
+          <Link href="/placement" className="hover:text-[var(--color-primary)]">
+            {isTW ? '60 秒定級' : '60 秒定级'}
+          </Link>
+          <Link href="/pronunciation" className="hover:text-[var(--color-primary)]">
+            {isTW ? '發音痛點實驗室' : '发音痛点实验室'}
+          </Link>
           <Link href="/daily" className="hover:text-[var(--color-primary)]">
             {isTW ? '每日一圖' : '每日一图'}
           </Link>

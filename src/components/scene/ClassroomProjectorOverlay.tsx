@@ -5,10 +5,12 @@ import { X, Eye, EyeOff, Volume2, Play, Square, Monitor } from 'lucide-react';
 import { LivingSceneCanvas } from './LivingSceneCanvas';
 import { speakText } from '@/lib/speech';
 import { playTapTone } from '@/lib/sound-fx';
+import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
 
 interface ClassroomProjectorOverlayProps {
   scene: SceneData;
+  topicVisual?: TopicVisualMetadata | null;
   locale: Locale;
   masteredIds: Set<string>;
   onClose: () => void;
@@ -21,6 +23,7 @@ interface ClassroomProjectorOverlayProps {
  */
 export function ClassroomProjectorOverlay({
   scene,
+  topicVisual,
   locale,
   masteredIds,
   onClose,
@@ -138,6 +141,7 @@ export function ClassroomProjectorOverlay({
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-3 overflow-auto">
         <LivingSceneCanvas
           scene={scene}
+          topicVisual={topicVisual}
           selectedId={selectedId}
           masteredIds={masteredIds}
           blindMode={false}

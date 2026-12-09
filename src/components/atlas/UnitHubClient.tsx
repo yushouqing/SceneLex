@@ -13,33 +13,52 @@ import {
   Star,
 } from 'lucide-react';
 import { UNITS } from '@/data/units';
-import { getSceneBySlug, getScenesByUnitId, isFlagshipScene } from '@/data/scenes';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
+import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { SceneData, UnitMeta } from '@/types/scenelex';
+
+export interface UnitTopicSummary {
+  slug: string;
+  sceneId: string;
+  topicCode: string;
+  vocabIds: string[];
+  isFlagship: boolean;
+  topicVisual: TopicVisualMetadata | null;
+}
 
 interface UnitHubClientProps {
   unit: UnitMeta;
   scene: SceneData;
+  topicSummaries?: UnitTopicSummary[];
 }
 
-export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
+export function UnitHubClient({ unit, scene, topicSummaries }: UnitHubClientProps) {
   const { locale, masteredSet } = useAppState();
   const isTW = locale === 'zh-TW';
 
-  const unitScenes = getScenesByUnitId(unit.id);
-  const firstTopicScene = unitScenes[0] ?? scene;
+  const summaryBySlug = new Map<string, UnitTopicSummary>(
+    (topicSummaries ?? []).map((t) => [t.slug, t])
+  );
+  const firstTopicSlug = topicSummaries?.[0]?.slug ?? unit.topics[0]?.liveSceneSlug ?? scene.slug;
+  const firstTopicCode = topicSummaries?.[0]?.topicCode ?? unit.topics[0]?.code ?? scene.topicCode;
 
   // Unit-wide mastery across EVERY topic inside this unit
-  const totalUnitWords = unitScenes.reduce((sum, s) => sum + s.hotspots.length, 0);
-  const masteredUnitWords = unitScenes.reduce(
-    (sum, s) => sum + s.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length,
-    0
-  );
-  const completedTopicsCount = unitScenes.filter(
-    (s) => s.hotspots.length > 0 && s.hotspots.every((h) => masteredSet.has(h.vocab.id))
-  ).length;
+  const totalUnitWords = topicSummaries
+    ? topicSummaries.reduce((sum, s) => sum + s.vocabIds.length, 0)
+    : scene.hotspots.length;
+  const masteredUnitWords = topicSummaries
+    ? topicSummaries.reduce(
+        (sum, s) => sum + s.vocabIds.filter((id) => masteredSet.has(id)).length,
+        0
+      )
+    : scene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length;
+  const completedTopicsCount = topicSummaries
+    ? topicSummaries.filter(
+        (s) => s.vocabIds.length > 0 && s.vocabIds.every((id) => masteredSet.has(id))
+      ).length
+    : 0;
   const pct = totalUnitWords > 0 ? Math.round((masteredUnitWords / totalUnitWords) * 100) : 0;
 
   const unitIdx = UNITS.findIndex((u) => u.id === unit.id);
@@ -74,7 +93,7 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
             </span>
             <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--color-primary-soft)] px-2.5 py-1 font-mono-code text-xs font-bold text-[var(--color-primary)]">
               <Layers className="h-3.5 w-3.5" />
-              {unitScenes.length} / {unit.topics.length} {isTW ? '主題全數可互動' : '主题全数可互动'}
+              {unit.topics.length} / {unit.topics.length} {isTW ? '主題全數可互動' : '主题全数可互动'}
             </span>
           </div>
 
@@ -111,14 +130,14 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href={`/scenes/${firstTopicScene.slug}`}
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-[var(--color-primary)] px-5 text-sm font-bold text-[var(--on-primary)] shadow-md transition hover:opacity-95"
+              href={`/scenes/${firstTopicSlug}`}
+              className="btn-tactile inline-flex min-h-[46px] items-center gap-2 rounded-2xl border-b-[#0A4F4A] bg-[var(--color-primary)] px-5 text-sm font-bold text-[var(--on-primary)] shadow-md transition hover:brightness-105"
             >
               <Compass className="h-4 w-4" />
-              {isTW ? `從 ${firstTopicScene.topicCode} 依序開始學` : `从 ${firstTopicScene.topicCode} 依序开始学`}
+              {isTW ? `從 ${firstTopicCode} 依序開始學` : `从 ${firstTopicCode} 依序开始学`}
               <ArrowRight className="h-4 w-4" />
             </Link>
-            {firstTopicScene.slug !== scene.slug && (
+            {firstTopicSlug !== scene.slug && (
               <Link
                 href={`/scenes/${scene.slug}`}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-4 text-sm font-bold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
@@ -181,13 +200,13 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
 
         <ol className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {unit.topics.map((topic) => {
-            const topicScene = topic.liveSceneSlug ? getSceneBySlug(topic.liveSceneSlug) : undefined;
-            const topicTotal = topicScene ? topicScene.hotspots.length : 0;
-            const topicMastered = topicScene
-              ? topicScene.hotspots.filter((h) => masteredSet.has(h.vocab.id)).length
+            const topicMeta = topic.liveSceneSlug ? summaryBySlug.get(topic.liveSceneSlug) : undefined;
+            const topicTotal = topicMeta ? topicMeta.vocabIds.length : 12;
+            const topicMastered = topicMeta
+              ? topicMeta.vocabIds.filter((id) => masteredSet.has(id)).length
               : 0;
             const isComplete = topicTotal > 0 && topicMastered === topicTotal;
-            const flagship = Boolean(topic.liveSceneSlug && isFlagshipScene(topic.liveSceneSlug));
+            const flagship = topicMeta?.isFlagship ?? topic.liveSceneSlug === scene.slug;
 
             return (
               <li key={topic.code}>
@@ -201,14 +220,14 @@ export function UnitHubClient({ unit, scene }: UnitHubClientProps) {
                   ].join(' ')}
                 >
                   {/* Mini panoramic scene preview for every single topic */}
-                  {topicScene && (
+                  {topicMeta && (
                     <div className="relative aspect-[1200/760] w-full overflow-hidden bg-[var(--bg-muted)]">
                       <svg
                         viewBox="0 0 1200 760"
                         className="h-full w-full transition duration-300 group-hover:scale-[1.03]"
                         aria-hidden="true"
                       >
-                        <SceneArtwork sceneId={topicScene.id} />
+                        <SceneArtwork sceneId={topicMeta.sceneId} topicVisual={topicMeta.topicVisual} />
                       </svg>
                       <div className="absolute left-2.5 top-2.5 flex flex-wrap items-center gap-1 font-mono-code text-[10px] font-bold">
                         <span

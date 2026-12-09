@@ -18,16 +18,25 @@ import {
   XCircle,
   RotateCcw,
 } from 'lucide-react';
-import { SCENES, getAllVocab, getSceneBySlug } from '@/data/scenes';
+import { kitchenScene as rawKitchenScene } from '@/data/scenes/kitchen';
+import { CLAY_HOTSPOT_OVERRIDES } from '@/components/illustrations/ClayArtworkMap';
 import { TOTAL_TOPICS, UNITS } from '@/data/units';
 import { CHINGLISH_VS_NATIVE } from '@/data/chinglish';
 import { GlobalSearchBar } from '@/components/atlas/GlobalSearchBar';
-import { MasteryAtlasGrid } from '@/components/atlas/MasteryAtlasGrid';
+import { MasteryAtlasGrid, type AtlasSummaryData } from '@/components/atlas/MasteryAtlasGrid';
 import { LivingSceneCanvas } from '@/components/scene/LivingSceneCanvas';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
 import { playCorrectChime, playTapTone, playWrongBuzz } from '@/lib/sound-fx';
-import type { Hotspot, StudyTrack } from '@/types/scenelex';
+import type { Hotspot, SceneData, StudyTrack } from '@/types/scenelex';
+
+const CALIBRATED_KITCHEN_SCENE: SceneData = {
+  ...rawKitchenScene,
+  hotspots: rawKitchenScene.hotspots.map((h) => {
+    const ov = CLAY_HOTSPOT_OVERRIDES['unit-03-kitchen']?.[h.id];
+    return ov ? { ...h, ...ov } : h;
+  }),
+};
 
 const TRACK_META: Record<
   StudyTrack,
@@ -96,16 +105,14 @@ const HERO_DEMO_IDS = new Set([
   'kitchen-frying-pan',
 ]);
 
-export function HomeClient() {
+export function HomeClient({ atlasSummary }: { atlasSummary?: AtlasSummaryData } = {}) {
   const { locale, studyTrack, setStudyTrack, masteredSet } = useAppState();
   const isTW = locale === 'zh-TW';
-  const liveVocabCount = getAllVocab().length;
+  const liveVocabCount = atlasSummary?.totalVocab ?? 2066;
+  const totalScenesCount = atlasSummary?.totalScenes ?? TOTAL_TOPICS;
   const activeTrack = TRACK_META[studyTrack];
 
-  const kitchenScene = useMemo(
-    () => getSceneBySlug('kitchen-vocabulary') ?? SCENES[0],
-    []
-  );
+  const kitchenScene = CALIBRATED_KITCHEN_SCENE;
 
   const heroHotspots = useMemo(
     () => kitchenScene.hotspots.filter((h) => HERO_DEMO_IDS.has(h.id)),
@@ -253,7 +260,7 @@ export function HomeClient() {
             <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-5 text-xs">
               <div>
                 <div className="font-mono-code text-lg font-bold text-[var(--color-primary)]">
-                  {SCENES.length} / {TOTAL_TOPICS}
+                  {totalScenesCount} / {TOTAL_TOPICS}
                 </div>
                 <div className="text-[var(--text-muted)]">
                   {isTW ? '全主題互動上線' : '全主题互动上线'}
@@ -535,7 +542,7 @@ export function HomeClient() {
       </section>
 
       {/* Full 12-Unit × 168-Topic Visual Mastery Atlas (All 12 Live!) */}
-      <MasteryAtlasGrid />
+      <MasteryAtlasGrid summary={atlasSummary} />
 
       {/* Feature Highlights Strip */}
       <section className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
