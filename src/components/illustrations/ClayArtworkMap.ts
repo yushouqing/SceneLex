@@ -36,7 +36,20 @@ export const CLAY_ARTWORK_BY_SCENE_ID: Record<string, string> = {
  * (`public/scenes/env/<envId>.webp`). Used by `TopicVisualBoardArtwork` so all 156
  * topic scenes sit inside genuine handcrafted 3D clay worlds!
  */
-export const CLAY_ENV_BACKDROP_BY_ID: Record<string, string> = {};
+export const CLAY_ENV_BACKDROP_BY_ID: Record<string, string> = {
+  'corporate-office': '/scenes/env/corporate-office.webp',
+  'clinic-medical': '/scenes/env/clinic-medical.webp',
+  'civic-hall': '/scenes/env/civic-hall.webp',
+  'market-stall': '/scenes/env/market-stall.webp',
+  'fashion-atelier': '/scenes/env/fashion-atelier.webp',
+  'school-campus': '/scenes/env/school-campus.webp',
+  'stage-party': '/scenes/env/stage-party.webp',
+  'park-meadow': '/scenes/env/park-meadow.webp',
+  'downtown-street': '/scenes/env/downtown-street.webp',
+  'farm-orchard': '/scenes/env/farm-orchard.webp',
+  'highway-transit': '/scenes/env/highway-transit.webp',
+  'greeting-plaza': '/scenes/env/greeting-plaza.webp',
+};
 
 export const CLAY_HOTSPOT_OVERRIDES: Record<string, Record<string, CalibratedHotspotBox>> = {
   'unit-01-classroom': {

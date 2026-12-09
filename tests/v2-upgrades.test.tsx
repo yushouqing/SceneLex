@@ -11,7 +11,11 @@ import { createInitialState } from '@/lib/fsrs-store';
 import { decodeAndMergeSyncCode, encodeSyncCode } from '@/lib/sync-code';
 import { NEURAL_AUDIO_US } from '@/data/audio-manifest';
 import { CHINGLISH_VS_NATIVE } from '@/data/chinglish';
-import { CLAY_ARTWORK_BY_SCENE_ID, CLAY_HOTSPOT_OVERRIDES } from '@/components/illustrations/ClayArtworkMap';
+import {
+  CLAY_ARTWORK_BY_SCENE_ID,
+  CLAY_ENV_BACKDROP_BY_ID,
+  CLAY_HOTSPOT_OVERRIDES,
+} from '@/components/illustrations/ClayArtworkMap';
 import { SPATIAL_LAYOUTS, resolveSpatialLayout } from '@/data/topics/builder';
 import { getPhonicsBreakdown } from '@/lib/phonics';
 import {
@@ -95,6 +99,12 @@ describe('SceneLex 3.0 Visual, Audio & Pedagogical Upgrades', () => {
     const coffee = getSceneBySlug('coffee-shop-menu')!;
     const espresso = coffee.hotspots.find((h) => h.id === 'cafe-espresso-machine')!;
     expect(espresso.x).toBe(CLAY_HOTSPOT_OVERRIDES['unit-04-coffee-shop']['cafe-espresso-machine'].x);
+
+    const envKeys = Object.keys(CLAY_ENV_BACKDROP_BY_ID);
+    expect(envKeys.length).toBeGreaterThanOrEqual(12);
+    for (const k of envKeys) {
+      expect(CLAY_ENV_BACKDROP_BY_ID[k]).toMatch(/^\/scenes\/env\/[a-z-]+\.webp$/);
+    }
   });
 
   it('breaks down multi-syllable words with stress and mnemonic tips', () => {
