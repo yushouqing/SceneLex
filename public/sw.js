@@ -1,5 +1,11 @@
-const CACHE_NAME = 'scenelex-v4-offline';
-const CORE_ASSETS = ['/', '/icon.svg', '/manifest.webmanifest', '/scenes/kitchen-vocabulary.webp'];
+const CACHE_NAME = 'scenelex-v5-offline';
+const CORE_ASSETS = [
+  '/',
+  '/icon.svg',
+  '/manifest.webmanifest',
+  '/audio-manifest.json',
+  '/scenes/kitchen-vocabulary.webp',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,6 +35,7 @@ self.addEventListener('fetch', (event) => {
   if (
     url.pathname.startsWith('/scenes/') ||
     url.pathname.startsWith('/audio/') ||
+    url.pathname === '/audio-manifest.json' ||
     url.pathname === '/search-index.json' ||
     url.pathname === '/icon.svg'
   ) {

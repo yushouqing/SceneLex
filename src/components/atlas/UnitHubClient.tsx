@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -11,9 +12,11 @@ import {
   Compass,
   Layers,
   Star,
+  Zap,
 } from 'lucide-react';
 import { UNITS } from '@/data/units';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
+import { UnitSprintModal, type SprintWordItem } from './UnitSprintModal';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
 import type { TopicVisualMetadata } from '@/data/topics/builder';
@@ -32,11 +35,13 @@ interface UnitHubClientProps {
   unit: UnitMeta;
   scene: SceneData;
   topicSummaries?: UnitTopicSummary[];
+  sprintPool?: SprintWordItem[];
 }
 
-export function UnitHubClient({ unit, scene, topicSummaries }: UnitHubClientProps) {
-  const { locale, masteredSet } = useAppState();
+export function UnitHubClient({ unit, scene, topicSummaries, sprintPool = [] }: UnitHubClientProps) {
+  const { locale, masteredSet, markMastered, recordMistake } = useAppState();
   const isTW = locale === 'zh-TW';
+  const [sprintOpen, setSprintOpen] = useState(false);
 
   const summaryBySlug = new Map<string, UnitTopicSummary>(
     (topicSummaries ?? []).map((t) => [t.slug, t])
@@ -145,6 +150,17 @@ export function UnitHubClient({ unit, scene, topicSummaries }: UnitHubClientProp
                 <Star className="h-4 w-4 text-amber-500" />
                 {isTW ? `直達王牌全景 ${scene.topicCode}` : `直达王牌全景 ${scene.topicCode}`}
               </Link>
+            )}
+            {sprintPool.length >= 4 && (
+              <button
+                type="button"
+                onClick={() => setSprintOpen(true)}
+                data-testid="open-unit-sprint-btn"
+                className="btn-tactile inline-flex min-h-[46px] items-center gap-2 rounded-2xl bg-amber-500 px-4 text-sm font-bold text-slate-950 shadow-sm cursor-pointer"
+              >
+                <Zap className="h-4 w-4" />
+                {isTW ? '60 秒單元大混考' : '60 秒单元大混考'}
+              </button>
             )}
           </div>
         </div>
@@ -408,6 +424,16 @@ export function UnitHubClient({ unit, scene, topicSummaries }: UnitHubClientProp
           </Link>
         )}
       </nav>
+      {sprintOpen && (
+        <UnitSprintModal
+          unitTitle={isTW ? unit.zhTW : unit.zhCN}
+          pool={sprintPool}
+          locale={locale}
+          onClose={() => setSprintOpen(false)}
+          onMastered={markMastered}
+          onMistake={recordMistake}
+        />
+      )}
     </div>
   );
 }

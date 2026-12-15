@@ -1,11 +1,16 @@
-import { NEURAL_AUDIO_US } from '@/data/audio-manifest';
-
 export interface SpeakOptions {
   accent?: 'en-US' | 'en-GB';
   rate?: number;
 }
 
+interface AudioManifest {
+  us: Record<string, string>;
+  gb: Record<string, string>;
+}
+
 let activeAudioEl: HTMLAudioElement | null = null;
+let cachedManifest: AudioManifest | null = null;
+let manifestPromise: Promise<AudioManifest | null> | null = null;
 
 function normalizeLang(lang: string): string {
   return lang.replace(/_/g, '-').toLowerCase();
@@ -13,6 +18,30 @@ function normalizeLang(lang: string): string {
 
 function normalizeLookupKey(text: string): string {
   return text.replace(/\(.*?\)/g, '').trim().toLowerCase();
+}
+
+/**
+ * Lazily fetches `/audio-manifest.json` ONCE on the client so none of our
+ * 2,259 static pages pay a ~130 kB First Load JS tax for the full audio map.
+ */
+export function preloadAudioManifest(): Promise<AudioManifest | null> {
+  if (cachedManifest) return Promise.resolve(cachedManifest);
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') {
+    return Promise.resolve(null);
+  }
+  if (!manifestPromise) {
+    manifestPromise = fetch('/audio-manifest.json')
+      .then((res) => (res.ok ? (res.json() as Promise<AudioManifest>) : null))
+      .then((data) => {
+        if (data && data.us) {
+          cachedManifest = { us: data.us, gb: data.gb ?? {} };
+          return cachedManifest;
+        }
+        return null;
+      })
+      .catch(() => null);
+  }
+  return manifestPromise;
 }
 
 /**
@@ -95,6 +124,31 @@ function speakWithBrowserSynthesis(text: string, accent: 'en-US' | 'en-GB', rate
   }
 }
 
+function playNeuralSrc(src: string, text: string, accent: 'en-US' | 'en-GB', rate: number): boolean {
+  if (typeof Audio === 'undefined') return false;
+  try {
+    const audio = new Audio(src);
+    audio.playbackRate = rate;
+    activeAudioEl = audio;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        speakWithBrowserSynthesis(text, accent, rate);
+      });
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function lookupManifestSrc(manifest: AudioManifest, key: string, accent: 'en-US' | 'en-GB'): string | undefined {
+  if (accent === 'en-GB') {
+    return manifest.gb[key];
+  }
+  return manifest.us[key];
+}
+
 export function speakText(text: string, options: SpeakOptions = {}): { supported: boolean } {
   if (typeof window === 'undefined') {
     return { supported: false };
@@ -104,27 +158,19 @@ export function speakText(text: string, options: SpeakOptions = {}): { supported
   const rate = Math.min(1.5, Math.max(0.5, options.rate ?? 1));
   stopSpeech();
 
-  // Tier 1: Studio-quality pre-synthesized Neural Human Voice MP3 (en-US)
   const key = normalizeLookupKey(text);
-  const neuralSrc = accent === 'en-US' ? NEURAL_AUDIO_US[key] : undefined;
-  if (neuralSrc && typeof Audio !== 'undefined') {
-    try {
-      const audio = new Audio(neuralSrc);
-      audio.playbackRate = rate;
-      activeAudioEl = audio;
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          // Graceful fallback to browser speechSynthesis if offline or blocked
-          speakWithBrowserSynthesis(text, accent, rate);
-        });
-      }
+
+  // Fast path: manifest already cached in memory
+  if (cachedManifest) {
+    const neuralSrc = lookupManifestSrc(cachedManifest, key, accent);
+    if (neuralSrc && playNeuralSrc(neuralSrc, text, accent, rate)) {
       return { supported: true };
-    } catch {
-      // Fall through to Tier 2
     }
+    return { supported: speakWithBrowserSynthesis(text, accent, rate) };
   }
 
-  // Tier 2: Best Natural/Neural Browser SpeechSynthesis Voice
+  // Trigger background manifest preload for instant Neural MP3 playback on subsequent clicks,
+  // while speaking immediately with the best Neural browser voice so first-click latency is 0ms.
+  preloadAudioManifest();
   return { supported: speakWithBrowserSynthesis(text, accent, rate) };
 }

@@ -21,6 +21,7 @@ import {
 } from '@/lib/fsrs-store';
 import { getTodayDateString } from '@/lib/daily-challenge';
 import { setSoundEffectsEnabled } from '@/lib/sound-fx';
+import { preloadAudioManifest } from '@/lib/speech';
 import { VALID_VOCAB_IDS } from '@/data/valid-vocab-ids';
 import type { DailyRecord, Locale, MistakeEntry, StudyTrack, UserState } from '@/types/scenelex';
 
@@ -57,6 +58,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setState(loaded);
     setSoundEffectsEnabled(loaded.soundEnabled ?? true);
     setHydrated(true);
+    preloadAudioManifest();
 
     if (
       typeof window !== 'undefined' &&

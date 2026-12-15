@@ -1,0 +1,15 @@
+# Immutable edge CDN caching headers for Cloudflare Pages / Netlify static hosting
+/scenes/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/audio-manifest.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/search-index.json
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate

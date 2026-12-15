@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { AppStateProvider } from '@/context/AppStateProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { CommandPalette } from '@/components/layout/CommandPalette';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import './globals.css';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://scenelex.app';
@@ -80,8 +82,10 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col">
         <AppStateProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-16 md:pb-0">{children}</main>
           <Footer />
+          <CommandPalette />
+          <MobileBottomNav />
         </AppStateProvider>
       </body>
     </html>

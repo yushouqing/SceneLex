@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { speakText } from '@/lib/speech';
 import { playCorrectChime, playWrongBuzz, playCelebrationFanfare } from '@/lib/sound-fx';
+import { VoiceRecorderCompare } from './VoiceRecorderCompare';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
 
 interface DictationShadowingLabProps {
@@ -624,6 +625,9 @@ export function DictationShadowingLab({
               <p className="mt-1 font-medium text-[var(--text-primary)]">“{transcript}”</p>
             </div>
           )}
+
+          {/* Universal Local Recording + Native vs. You A/B Waveform Comparison */}
+          <VoiceRecorderCompare targetText={shadowItem.vocab.example.en} locale={locale} />
         </div>
       )}
     </div>

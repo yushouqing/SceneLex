@@ -16,15 +16,19 @@ import {
   Copy,
   Check,
   Calendar,
+  QrCode,
 } from 'lucide-react';
 import { getAllVocab, getVocabById } from '@/data/scenes';
 import { exportAnkiCsv, exportStateJson, importStateJson } from '@/lib/fsrs-store';
 import { decodeAndMergeSyncCode, encodeSyncCode } from '@/lib/sync-code';
+import { generateQrCode } from '@/lib/qrcode';
 import { getPhonicsBreakdown } from '@/lib/phonics';
 import { speakText } from '@/lib/speech';
 import { playCorrectChime, playTapTone, playWrongBuzz } from '@/lib/sound-fx';
 import { useAppState } from '@/context/AppStateProvider';
 import { MemoryDecayHeatmap } from './MemoryDecayHeatmap';
+import { CommutePodcastPlayer, type PodcastItem } from './CommutePodcastPlayer';
+import { UnitTrophyRoom } from './UnitTrophyRoom';
 
 export function ReviewDeckClient() {
   const {
@@ -44,11 +48,15 @@ export function ReviewDeckClient() {
   const [importMsg, setImportMsg] = useState<string | null>(null);
   const [syncInput, setSyncInput] = useState('');
   const [syncCopied, setSyncCopied] = useState(false);
+  const [showQr, setShowQr] = useState(false);
+  const [syncOrigin, setSyncOrigin] = useState('');
   const [recentDays, setRecentDays] = useState<string[]>([]);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   // Client-only 112-day (16-week) study activity calendar + auto ?sync= import
   useEffect(() => {
     if (!hydrated || typeof window === 'undefined') return;
+    setSyncOrigin(window.location.origin);
     const days: string[] = [];
     const now = new Date();
     for (let i = 111; i >= 0; i--) {
@@ -139,6 +147,37 @@ export function ReviewDeckClient() {
 
   const phonics = currentVocab ? getPhonicsBreakdown(currentVocab.word, currentVocab.ipa) : null;
 
+  // Build podcast playlist: due review words + mistakes, falling back to first 20 high-frequency words
+  const podcastSourceIds = Array.from(new Set([...dueReviewIds, ...Object.keys(mistakes)]));
+  const podcastVocabs =
+    podcastSourceIds.length > 0
+      ? podcastSourceIds.map((id) => getVocabById(id)).filter((v): v is NonNullable<typeof v> => Boolean(v))
+      : allVocab.slice(0, 20);
+  const podcastItems: PodcastItem[] = podcastVocabs.slice(0, 40).map((v) => ({
+    id: v.id,
+    word: v.word,
+    ipa: v.ipa,
+    zhCN: v.zhCN,
+    zhTW: v.zhTW,
+    exampleEn: v.example.en,
+    sceneTitle: v.sceneTitleEn,
+  }));
+
+  const syncQrUrl = syncOrigin ? `${syncOrigin}/review?sync=${encodeURIComponent(encodeSyncCode(state))}` : '';
+  const syncQr = showQr && syncQrUrl ? generateQrCode(syncQrUrl, 3) : null;
+
+  const handleCardRating = (rating: 1 | 2 | 3 | 4) => {
+    if (!currentVocab) return;
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(rating === 1 ? [25, 30, 25] : 14);
+    }
+    if (rating === 1) playWrongBuzz();
+    else playCorrectChime(rating);
+    rateReview(currentVocab.id, rating);
+    if (rating >= 3) clearMistake(currentVocab.id);
+    setRevealed(false);
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -174,10 +213,21 @@ export function ReviewDeckClient() {
         </div>
       </div>
 
-      {/* 3D Perspective Physical Flip Flashcard Stage */}
+      {/* 3D Perspective Physical Flip Flashcard Stage (with mobile swipe support) */}
       <div className="mt-8">
         {currentVocab ? (
-          <div className="perspective-1200">
+          <div
+            className="perspective-1200"
+            onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
+            onTouchEnd={(e) => {
+              if (!revealed || touchStartX === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? touchStartX;
+              const dx = endX - touchStartX;
+              setTouchStartX(null);
+              if (dx <= -70) handleCardRating(1);
+              else if (dx >= 70) handleCardRating(3);
+            }}
+          >
             <div
               className={[
                 'preserve-3d relative min-h-[340px] w-full transition-transform duration-500',
@@ -270,13 +320,7 @@ export function ReviewDeckClient() {
                     <button
                       key={btn.r}
                       type="button"
-                      onClick={() => {
-                        if (btn.r === 1) playWrongBuzz();
-                        else playCorrectChime(btn.r);
-                        rateReview(currentVocab.id, btn.r);
-                        if (btn.r >= 3) clearMistake(currentVocab.id);
-                        setRevealed(false);
-                      }}
+                      onClick={() => handleCardRating(btn.r)}
                       className={`min-h-[46px] rounded-xl text-xs font-bold transition hover:opacity-90 cursor-pointer ${btn.cls}`}
                     >
                       {btn.label}
@@ -318,8 +362,16 @@ export function ReviewDeckClient() {
         )}
       </div>
 
+      {/* Hands-Free Commute Audio Podcast Player */}
+      <div className="mt-8">
+        <CommutePodcastPlayer items={podcastItems} locale={locale} />
+      </div>
+
       {/* 12-Domain FSRS Memory Freshness & Decay Heatmap */}
       <MemoryDecayHeatmap cards={state.cards} masteredSet={masteredSet} locale={locale} />
+
+      {/* 12-Unit 3D Clay Trophy Room & Vertical Poster Export */}
+      <UnitTrophyRoom masteredSet={masteredSet} streakDays={state.streakDays} locale={locale} />
 
       {/* Smart Mistake Notebook */}
       <section
@@ -447,21 +499,71 @@ export function ReviewDeckClient() {
                 : '复制专属同步链接发给手机或电脑打开，立刻自动合并掌握词与连续天数，无需注册账号！'}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleCopySyncLink}
-            className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border-b-[#0A4F4A] bg-[var(--color-primary)] px-4 text-xs font-bold text-white cursor-pointer"
-          >
-            {syncCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {syncCopied
-              ? isTW
-                ? '已複製跨端同步連結 ✓'
-                : '已复制跨端同步链接 ✓'
-              : isTW
-                ? '一鍵複製跨端同步連結'
-                : '一键复制跨端同步链接'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowQr((v) => !v)}
+              data-testid="toggle-sync-qr-btn"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--color-primary)] cursor-pointer"
+            >
+              <QrCode className="h-4 w-4 text-[var(--color-primary)]" />
+              {showQr
+                ? isTW ? '收起二維碼' : '收起二维码'
+                : isTW ? '手機掃碼秒同步' : '手机扫码秒同步'}
+            </button>
+            <button
+              type="button"
+              onClick={handleCopySyncLink}
+              className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border-b-[#0A4F4A] bg-[var(--color-primary)] px-4 text-xs font-bold text-white cursor-pointer"
+            >
+              {syncCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              {syncCopied
+                ? isTW
+                  ? '已複製跨端同步連結 ✓'
+                  : '已复制跨端同步链接 ✓'
+                : isTW
+                  ? '一鍵複製跨端同步連結'
+                  : '一键复制跨端同步链接'}
+            </button>
+          </div>
         </div>
+
+        {showQr && (
+          <div
+            data-testid="sync-qr-panel"
+            className="mt-4 flex flex-col items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 sm:flex-row"
+          >
+            {syncQr ? (
+              <div className="shrink-0 rounded-2xl bg-white p-2.5 shadow-sm ring-1 ring-slate-200">
+                <svg
+                  viewBox={`0 0 ${syncQr.viewBoxSize} ${syncQr.viewBoxSize}`}
+                  className="h-40 w-40"
+                  role="img"
+                  aria-label={isTW ? '跨裝置同步二維碼' : '跨设备同步二维码'}
+                >
+                  <rect width={syncQr.viewBoxSize} height={syncQr.viewBoxSize} fill="#FFFFFF" />
+                  <path d={syncQr.svgPath} fill="#111827" />
+                </svg>
+              </div>
+            ) : (
+              <div className="rounded-xl bg-amber-50 p-3 text-xs text-amber-800">
+                {isTW
+                  ? '目前學習紀錄較龐大，請改用「一鍵複製跨端同步連結」或 JSON 備份。'
+                  : '当前学习记录较庞大，请改用「一键复制跨端同步链接」或 JSON 备份。'}
+              </div>
+            )}
+            <div className="text-xs leading-relaxed text-[var(--text-muted)]">
+              <p className="font-bold text-[var(--text-primary)]">
+                {isTW ? '📱 用手機相機或微信掃一掃，1 秒無縫接力學習' : '📱 用手机相机或微信扫一扫，1 秒无缝接力学习'}
+              </p>
+              <p className="mt-1">
+                {isTW
+                  ? '所有進度已壓縮編碼於二維碼 URL 中，不經過任何第三方伺服器，掃描打開即自動合併！'
+                  : '所有进度已压缩编码于二维码 URL 中，不经过任何第三方服务器，扫描打开即自动合并！'}
+              </p>
+            </div>
+          </div>
+        )}
 
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <input

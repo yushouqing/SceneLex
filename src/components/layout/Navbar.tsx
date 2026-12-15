@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, BookMarked, CalendarCheck, Languages, Moon, Sun, Map, Sparkles, Ear, Compass } from 'lucide-react';
+import { Flame, BookMarked, CalendarCheck, Languages, Moon, Sun, Map, Sparkles, Ear, Compass, Route } from 'lucide-react';
 import { useAppState } from '@/context/AppStateProvider';
+import { AmbientSoundButton } from './AmbientSoundButton';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -11,6 +12,7 @@ export function Navbar() {
 
   const navItems = [
     { href: '/', label: locale === 'zh-TW' ? '全景地圖' : '全景地图', icon: Map },
+    { href: '/tracks', label: locale === 'zh-TW' ? '路線包' : '路线包', icon: Route },
     { href: '/placement', label: locale === 'zh-TW' ? '60s 定級' : '60s 定级', icon: Compass },
     { href: '/pronunciation', label: locale === 'zh-TW' ? '發音辨析' : '发音辨析', icon: Ear },
     { href: '/daily', label: locale === 'zh-TW' ? '每日一圖' : '每日一图', icon: CalendarCheck },
@@ -73,6 +75,7 @@ export function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-2">
+          <AmbientSoundButton />
           <div
             title={locale === 'zh-TW' ? '連續學習天數' : '连续学习天数'}
             className="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-[var(--color-accent-soft)] px-2.5 font-mono-code text-xs font-bold text-[var(--color-accent)]"

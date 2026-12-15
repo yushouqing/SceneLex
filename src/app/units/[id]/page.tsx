@@ -4,6 +4,7 @@ import { UNITS, getUnitById } from '@/data/units';
 import { TOPIC_VISUALS, getSceneByUnitId, getScenesByUnitId, isFlagshipScene } from '@/data/scenes';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
 import { UnitHubClient, type UnitTopicSummary } from '@/components/atlas/UnitHubClient';
+import type { SprintWordItem } from '@/components/atlas/UnitSprintModal';
 
 export function generateStaticParams() {
   return UNITS.map((unit) => ({ id: unit.id }));
@@ -59,6 +60,27 @@ export default async function UnitPage({
     topicVisual: TOPIC_VISUALS[s.id] ?? null,
   }));
 
+  // Sample up to 36 interleaved words across ALL topics inside this unit for 60s Sprint
+  const sprintPool: SprintWordItem[] = [];
+  const seenSprintIds = new Set<string>();
+  for (const s of unitScenes) {
+    for (const h of s.hotspots.slice(0, 4)) {
+      if (!seenSprintIds.has(h.vocab.id)) {
+        seenSprintIds.add(h.vocab.id);
+        sprintPool.push({
+          id: h.vocab.id,
+          word: h.vocab.word,
+          ipa: h.vocab.ipa,
+          zhCN: h.vocab.zhCN,
+          zhTW: h.vocab.zhTW,
+          topicCode: s.topicCode,
+        });
+      }
+      if (sprintPool.length >= 36) break;
+    }
+    if (sprintPool.length >= 36) break;
+  }
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Course',
@@ -75,7 +97,7 @@ export default async function UnitPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <UnitHubClient unit={unit} scene={scene} topicSummaries={topicSummaries} />
+      <UnitHubClient unit={unit} scene={scene} topicSummaries={topicSummaries} sprintPool={sprintPool} />
     </>
   );
 }
