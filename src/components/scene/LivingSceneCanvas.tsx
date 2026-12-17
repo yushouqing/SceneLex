@@ -1,11 +1,14 @@
 'use client';
 
 import { useState, type MouseEvent, type ReactNode } from 'react';
-import { ZoomIn, ZoomOut, RotateCcw, Check, Focus } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, Check, Focus, Sun, Sunset, Moon } from 'lucide-react';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
+import { playObjectFoley } from '@/lib/foley-fx';
 import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
+
+type LightingMood = 'day' | 'golden' | 'night';
 
 export interface LivingSceneCanvasProps {
   scene: SceneData;
@@ -54,7 +57,9 @@ export function LivingSceneCanvas({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [zoom, setZoom] = useState<number>(1);
   const [spotlightEnabled, setSpotlightEnabled] = useState<boolean>(false);
+  const [lightingMood, setLightingMood] = useState<LightingMood>('day');
   const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [glint, setGlint] = useState<{ x: number; y: number; active: boolean }>({ x: 50, y: 50, active: false });
   const [pulseState, setPulseState] = useState<{ id: string; key: number } | null>(null);
 
   const isClayPhoto = Boolean(getClayArtworkUrl(scene.id));
@@ -70,9 +75,11 @@ export function LivingSceneCanvas({
   };
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (isClayPhoto) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
+    const gx = ((e.clientX - rect.left) / rect.width) * 100;
+    const gy = ((e.clientY - rect.top) / rect.height) * 100;
+    setGlint({ x: Math.round(gx), y: Math.round(gy), active: true });
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     setParallax({
@@ -83,12 +90,25 @@ export function LivingSceneCanvas({
 
   const handleMouseLeave = () => {
     setParallax({ x: 0, y: 0 });
+    setGlint((prev) => ({ ...prev, active: false }));
   };
 
   const handleHotspotClick = (h: Hotspot) => {
     setPulseState({ id: h.id, key: Date.now() });
+    playObjectFoley(h.vocab.word, scene.slug);
     onSelectHotspot(h);
   };
+
+  const cycleLighting = () => {
+    setLightingMood((prev) => (prev === 'day' ? 'golden' : prev === 'golden' ? 'night' : 'day'));
+  };
+
+  const moodFilter =
+    lightingMood === 'golden'
+      ? 'sepia(0.15) saturate(1.18) brightness(1.03)'
+      : lightingMood === 'night'
+        ? 'brightness(0.76) contrast(1.08) saturate(0.92) hue-rotate(-8deg)'
+        : 'none';
 
   const activeSpotlight =
     (spotlightEnabled || Boolean(visibleHotspotIds)) && !blindMode
@@ -108,22 +128,27 @@ export function LivingSceneCanvas({
         ].join(' ')}
       >
         <div
-          className="relative origin-top-left transition-transform duration-200"
+          className="relative origin-top-left transition-transform duration-200 will-change-transform"
           style={{
             width: `${zoom * 100}%`,
             aspectRatio: `${VIEWBOX_W} / ${VIEWBOX_H}`,
+            transform:
+              zoom === 1 && glint.active
+                ? `perspective(1400px) rotateX(${(-parallax.y * 1.1).toFixed(2)}deg) rotateY(${(parallax.x * 1.3).toFixed(2)}deg)`
+                : undefined,
           }}
         >
           <svg
             viewBox={`0 0 ${VIEWBOX_W} ${VIEWBOX_H}`}
-            className="block h-full w-full select-none"
+            className="block h-full w-full select-none transition-[filter] duration-500"
+            style={{ filter: moodFilter }}
             role="img"
             aria-label={`${scene.title.en} interactive illustration`}
           >
             <SceneArtwork
               sceneId={scene.id}
               topicVisual={topicVisual}
-              parallax={parallax}
+              parallax={isClayPhoto ? { x: 0, y: 0 } : parallax}
               revealedIds={revealedIds}
             />
 
@@ -323,12 +348,76 @@ export function LivingSceneCanvas({
               </button>
             );
           })}
+
+          {/* Subtle Studio Specular Rim-Light Glint & Day/Golden/Night Optical Vignette */}
+          {glint.active && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+              style={{
+                background: `radial-gradient(420px circle at ${glint.x}% ${glint.y}%, rgba(255,252,240,0.16), transparent 65%)`,
+              }}
+            />
+          )}
+          {lightingMood === 'golden' && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10"
+              style={{
+                background:
+                  'linear-gradient(125deg, rgba(251,191,36,0.18) 0%, rgba(249,115,22,0.06) 45%, rgba(15,23,42,0.12) 100%)',
+              }}
+            />
+          )}
+          {lightingMood === 'night' && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 42%, rgba(254,240,138,0.12) 0%, rgba(15,23,42,0.34) 70%, rgba(2,6,23,0.52) 100%)',
+              }}
+            />
+          )}
         </div>
 
-        {/* Minimal Floating Top-Right Glass Pill (Zoom + Spotlight) — High Contrast & Zero Tile Overlap */}
+        {/* Minimal Floating Top-Right Glass Pill (Lighting Timeline + Zoom + Spotlight) */}
         {!compact && (
           <div className="absolute right-3 top-3 z-20 flex items-center gap-1 rounded-full border border-[#E6E0D4] bg-white/95 px-2 py-1 text-[11px] text-[#161B22] shadow-md backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100">
             {toolbarActions}
+            <button
+              type="button"
+              onClick={cycleLighting}
+              data-testid="lighting-mood-btn"
+              title={
+                locale === 'zh-TW'
+                  ? '切換光影氛圍：清晨日光 / 午後暖陽 / 深夜檯燈'
+                  : '切换光影氛围：清晨日光 / 午后暖阳 / 深夜台灯'
+              }
+              className={[
+                'inline-flex h-7 items-center gap-1 rounded-full px-2 font-semibold transition cursor-pointer',
+                lightingMood === 'day'
+                  ? 'text-[#525B68] hover:text-[#161B22] dark:text-slate-300'
+                  : lightingMood === 'golden'
+                    ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                    : 'bg-indigo-900 text-amber-200',
+              ].join(' ')}
+            >
+              {lightingMood === 'day' ? (
+                <Sun className="h-3.5 w-3.5 text-amber-500" />
+              ) : lightingMood === 'golden' ? (
+                <Sunset className="h-3.5 w-3.5 text-orange-500" />
+              ) : (
+                <Moon className="h-3.5 w-3.5 text-amber-300" />
+              )}
+              <span className="hidden sm:inline">
+                {lightingMood === 'day'
+                  ? locale === 'zh-TW' ? '日光' : '日光'
+                  : lightingMood === 'golden'
+                    ? locale === 'zh-TW' ? '暖陽' : '暖阳'
+                    : locale === 'zh-TW' ? '夜燈' : '夜灯'}
+              </span>
+            </button>
             {!blindMode && (
               <button
                 type="button"

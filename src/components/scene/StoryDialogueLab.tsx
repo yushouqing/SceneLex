@@ -14,6 +14,8 @@ import {
   Repeat,
 } from 'lucide-react';
 import { speakText, stopSpeech } from '@/lib/speech';
+import { ConnectedSpeechText } from './ConnectedSpeechText';
+import { LiveRoleplayStage } from './LiveRoleplayStage';
 import type { Locale, SceneData } from '@/types/scenelex';
 
 interface StoryDialogueLabProps {
@@ -379,7 +381,9 @@ export function StoryDialogueLab({ scene, locale }: StoryDialogueLabProps) {
                           {isTW ? '聽原聲' : '听原声'}
                         </button>
                       </div>
-                      <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">{turn.text}</p>
+                      <div className="mt-1">
+                        <ConnectedSpeechText sentence={turn.text} locale={locale} compact />
+                      </div>
                       <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                         {isTW ? turn.zhTW : turn.zhCN}
                       </p>
@@ -445,6 +449,9 @@ export function StoryDialogueLab({ scene, locale }: StoryDialogueLabProps) {
           </section>
         );
       })}
+
+      {/* Dual-Engine In-Scene Voice Roleplay (Free Local + Optional BYOK Gemini) */}
+      <LiveRoleplayStage scene={scene} locale={locale} />
 
       {/* Zero-Cost BYOK AI Roleplay Prompt Box */}
       <section className="rounded-2xl border border-dashed border-[var(--color-primary)] bg-[var(--color-primary-soft)] p-4">

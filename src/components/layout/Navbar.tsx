@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame, BookMarked, CalendarCheck, Languages, Moon, Sun, Map, Sparkles, Ear, Compass, Route } from 'lucide-react';
+import { Flame, BookMarked, CalendarCheck, Languages, Moon, Sun, Map, Sparkles, Ear, Compass, Route, Orbit, Palette } from 'lucide-react';
 import { useAppState } from '@/context/AppStateProvider';
 import { AmbientSoundButton } from './AmbientSoundButton';
 
@@ -13,6 +13,8 @@ export function Navbar() {
   const navItems = [
     { href: '/', label: locale === 'zh-TW' ? '全景地圖' : '全景地图', icon: Map },
     { href: '/tracks', label: locale === 'zh-TW' ? '路線包' : '路线包', icon: Route },
+    { href: '/galaxy', label: locale === 'zh-TW' ? '語義星圖' : '语义星图', icon: Orbit },
+    { href: '/studio', label: locale === 'zh-TW' ? '微課工坊' : '微课工坊', icon: Palette },
     { href: '/placement', label: locale === 'zh-TW' ? '60s 定級' : '60s 定级', icon: Compass },
     { href: '/pronunciation', label: locale === 'zh-TW' ? '發音辨析' : '发音辨析', icon: Ear },
     { href: '/daily', label: locale === 'zh-TW' ? '每日一圖' : '每日一图', icon: CalendarCheck },

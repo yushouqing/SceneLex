@@ -18,6 +18,8 @@ interface SearchEntry {
 const QUICK_ROUTES = [
   { href: '/', labelCN: '全景地图（12 大领域）', labelTW: '全景地圖（12 大領域）', tag: 'HOME' },
   { href: '/tracks', labelCN: '目标学习路线包（旅游/职场/考试/雅思）', labelTW: '目標學習路線包（旅遊/職場/考試/雅思）', tag: 'TRACKS' },
+  { href: '/galaxy', labelCN: '词境语义星图（2,066 词关联宇宙）', labelTW: '詞境語義星圖（2,066 詞關聯宇宙）', tag: 'GALAXY' },
+  { href: '/studio', labelCN: '3D 粘土自定义微课工坊（零后端分享）', labelTW: '3D 粘土自訂微課工坊（零後端分享）', tag: 'STUDIO' },
   { href: '/placement', labelCN: '60s CEFR 英语水平定级', labelTW: '60s CEFR 英語水平定級', tag: 'TEST' },
   { href: '/pronunciation', labelCN: '华人最小对立音发音辨析', labelTW: '華人最小對立音發音辨析', tag: 'AUDIO' },
   { href: '/review', labelCN: 'FSRS 复习中心 / 磨耳朵播客 / 扫码同步', labelTW: 'FSRS 複習中心 / 磨耳朵播客 / 掃碼同步', tag: 'FSRS' },

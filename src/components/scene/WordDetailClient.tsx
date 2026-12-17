@@ -11,6 +11,7 @@ import {
   Puzzle,
 } from 'lucide-react';
 import { WordSpeakButtons } from '@/components/scene/WordSpeakButtons';
+import { ConnectedSpeechText } from '@/components/scene/ConnectedSpeechText';
 import { useAppState } from '@/context/AppStateProvider';
 import { getPhonicsBreakdown } from '@/lib/phonics';
 import { analyzeMorphology, getConfusableTip } from '@/lib/morphology';
@@ -201,7 +202,9 @@ export function WordDetailClient({
             <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               {isTW ? '實境例句 Contextual Example' : '实景例句 Contextual Example'}
             </h2>
-            <p className="mt-1 text-base text-[var(--text-primary)]">{item.example.en}</p>
+            <div className="mt-1">
+              <ConnectedSpeechText sentence={item.example.en} locale={locale} />
+            </div>
             <p className="mt-1 text-sm text-[var(--text-muted)]">
               {isTW ? item.example.zhTW : item.example.zhCN}
             </p>

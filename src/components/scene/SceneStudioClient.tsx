@@ -35,6 +35,8 @@ import { DictationShadowingLab } from './DictationShadowingLab';
 import { PrintableStudySheet } from './PrintableStudySheet';
 import { ClassroomProjectorOverlay } from './ClassroomProjectorOverlay';
 import { FocusSessionOverlay, type AdjacentSceneRef } from './FocusSessionOverlay';
+import { ClayQuestBanner } from './ClayQuestBanner';
+import { getQuestForScene } from '@/data/quests';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
 import {
@@ -85,7 +87,13 @@ export function SceneStudioClient({
   const [showProjector, setShowProjector] = useState<boolean>(false);
   const [toolboxOpen, setToolboxOpen] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [questActive, setQuestActive] = useState<boolean>(false);
+  const [questStepIdx, setQuestStepIdx] = useState<number>(0);
+  const [questCompleted, setQuestCompleted] = useState<boolean>(false);
+  const [questWrongHint, setQuestWrongHint] = useState<string | null>(null);
   const toolboxRef = useRef<HTMLDivElement | null>(null);
+
+  const sceneQuest = getQuestForScene(scene);
 
   const isBlindActive = tab === 'practice' && practiceSub === 'blind';
   const hasClayArtwork = Boolean(getClayArtworkUrl(scene.id));
@@ -221,8 +229,56 @@ export function SceneStudioClient({
     [blindQueue, blindVariant]
   );
 
+  const startQuest = useCallback(() => {
+    stopAutoTour();
+    clearPendingTimer();
+    setTab('explore');
+    setQuestActive(true);
+    setQuestStepIdx(0);
+    setQuestCompleted(false);
+    setQuestWrongHint(null);
+    setFeedbackMap({});
+    const first = sceneQuest.steps[0];
+    if (first) {
+      speakText(first.cueEn, { accent: 'en-US', rate: 0.94 });
+    }
+  }, [stopAutoTour, clearPendingTimer, sceneQuest]);
+
   const handleSelectHotspot = useCallback(
     (hotspot: Hotspot) => {
+      if (questActive && !questCompleted) {
+        const expected = sceneQuest.steps[questStepIdx];
+        if (expected && hotspot.id === expected.targetHotspotId) {
+          setSelectedId(hotspot.id);
+          setQuestWrongHint(null);
+          setFeedbackMap({ [hotspot.id]: 'correct' });
+          playCorrectChime(questStepIdx + 1);
+          markMastered(hotspot.vocab.id, scene.slug);
+          const nextIdx = questStepIdx + 1;
+          if (nextIdx >= sceneQuest.steps.length) {
+            setQuestCompleted(true);
+            playCelebrationFanfare();
+            speakText(hotspot.vocab.word);
+          } else {
+            setQuestStepIdx(nextIdx);
+            const nextStep = sceneQuest.steps[nextIdx];
+            setTimeout(() => {
+              setFeedbackMap({});
+              if (nextStep) speakText(nextStep.cueEn, { accent: 'en-US', rate: 0.94 });
+            }, 420);
+          }
+        } else {
+          setFeedbackMap({ [hotspot.id]: 'wrong' });
+          playWrongBuzz();
+          setQuestWrongHint(
+            isTW
+              ? `你點了「${hotspot.vocab.word}（${hotspot.vocab.zhTW}）」，再聽聽任務提示找對目標喔！`
+              : `你点了「${hotspot.vocab.word}（${hotspot.vocab.zhCN}）」，再听听任务提示找对目标哦！`
+          );
+        }
+        return;
+      }
+
       if (isBlindActive) {
         if (blindFinished || !currentBlindTarget || advancingRef.current) return;
 
@@ -269,6 +325,10 @@ export function SceneStudioClient({
       speakText(hotspot.vocab.word);
     },
     [
+      questActive,
+      questCompleted,
+      sceneQuest,
+      questStepIdx,
       isBlindActive,
       blindFinished,
       currentBlindTarget,
@@ -497,12 +557,23 @@ export function SceneStudioClient({
           </div>
         </div>
 
-        {/* Minimalist Right Controls: 1 Primary CTA + Mastery Pill + Toolbox Drawer */}
-        <div className="flex items-center gap-2.5">
+        {/* Minimalist Right Controls: Playable Quest + 3-Min CTA + Mastery Pill + Toolbox Drawer */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={startQuest}
+            data-testid="start-clay-quest-btn"
+            className="btn-tactile inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-amber-400 px-3.5 text-xs font-extrabold text-slate-950 shadow-sm hover:brightness-105 cursor-pointer sm:px-4"
+          >
+            <span>{sceneQuest.emoji}</span>
+            {isTW ? '實景劇情任務' : '实景剧情任务'}
+          </button>
+
           <button
             type="button"
             onClick={() => {
               stopAutoTour();
+              setQuestActive(false);
               setShowFocusSession(true);
             }}
             className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-2xl border-b-[#0A4F4A] bg-[var(--color-primary)] px-4 text-xs font-bold text-white shadow-sm hover:brightness-105 cursor-pointer sm:px-5 sm:text-sm"
@@ -718,12 +789,26 @@ export function SceneStudioClient({
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Frameless 3D Clay / Living Canvas */}
         <div className="lg:col-span-7 xl:col-span-8">
+          {questActive && (
+            <ClayQuestBanner
+              quest={sceneQuest}
+              stepIdx={questStepIdx}
+              completed={questCompleted}
+              wrongHint={questWrongHint}
+              locale={locale}
+              onRestart={startQuest}
+              onExit={() => {
+                setQuestActive(false);
+                setFeedbackMap({});
+              }}
+            />
+          )}
           <LivingSceneCanvas
             scene={scene}
             topicVisual={topicVisual}
             selectedId={isBlindActive ? null : selectedId}
             masteredIds={masteredSet}
-            blindMode={isBlindActive}
+            blindMode={isBlindActive || (questActive && !questCompleted)}
             silhouetteMode={isBlindActive && blindVariant === 'silhouette'}
             revealedIds={revealedSilhouettes}
             showChinese={showChinese}

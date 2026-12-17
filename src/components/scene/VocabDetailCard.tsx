@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Volume2, BookmarkPlus, CheckCircle2, KeyRound, GraduationCap, ExternalLink, Lightbulb } from 'lucide-react';
 import { speakText } from '@/lib/speech';
 import { getPhonicsBreakdown } from '@/lib/phonics';
+import { ConnectedSpeechText } from './ConnectedSpeechText';
 import type { Hotspot, Locale } from '@/types/scenelex';
 
 interface VocabDetailCardProps {
@@ -176,7 +177,9 @@ export function VocabDetailCard({
               {locale === 'zh-TW' ? '朗讀例句' : '朗读例句'}
             </button>
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)]">{vocab.example.en}</p>
+          <div className="mt-1">
+            <ConnectedSpeechText sentence={vocab.example.en} locale={locale} compact />
+          </div>
           {showChinese && <p className="mt-1 text-xs text-[var(--text-muted)]">{exampleZh}</p>}
         </div>
       </div>

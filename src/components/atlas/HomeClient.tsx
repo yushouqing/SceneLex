@@ -23,6 +23,7 @@ import { CLAY_HOTSPOT_OVERRIDES } from '@/components/illustrations/ClayArtworkMa
 import { TOTAL_TOPICS, UNITS } from '@/data/units';
 import { CHINGLISH_VS_NATIVE } from '@/data/chinglish';
 import { GlobalSearchBar } from '@/components/atlas/GlobalSearchBar';
+import { ClayTownWorldMap, type TownDistrictSummary } from '@/components/atlas/ClayTownWorldMap';
 import { MasteryAtlasGrid, type AtlasSummaryData } from '@/components/atlas/MasteryAtlasGrid';
 import { LivingSceneCanvas } from '@/components/scene/LivingSceneCanvas';
 import { useAppState } from '@/context/AppStateProvider';
@@ -407,6 +408,21 @@ export function HomeClient({ atlasSummary }: { atlasSummary?: AtlasSummaryData }
       <section className="mt-8" aria-label="Bilingual search">
         <GlobalSearchBar />
       </section>
+
+      {/* Living 3D Clay Archipelago World Map (FSRS Memory Fog + Sunlight Districts) */}
+      {atlasSummary && (
+        <ClayTownWorldMap
+          districts={UNITS.map<TownDistrictSummary>((u) => {
+            const uSum = atlasSummary.units[u.id];
+            return {
+              unitId: u.id,
+              sceneId: uSum?.flagshipId ?? '',
+              flagshipSlug: uSum?.flagshipSlug ?? 'kitchen-vocabulary',
+              vocabIds: uSum?.vocabIds ?? [],
+            };
+          })}
+        />
+      )}
 
       {/* Student Study-Aid Track Switcher (K12 / Exam / Study Abroad) */}
       <section
