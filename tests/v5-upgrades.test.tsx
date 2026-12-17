@@ -1,5 +1,9 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { CLAY_ARTWORK_BY_SCENE_ID, CLAY_ENV_BACKDROP_BY_ID } from '@/components/illustrations/ClayArtworkMap';
+import { resolveTopicEnvironment } from '@/components/illustrations/SceneEnvironments';
 import { generateQrCode } from '@/lib/qrcode';
 import { analyzeMorphology, getConfusableTip } from '@/lib/morphology';
 import { buildLearningTracks } from '@/data/tracks';
@@ -88,5 +92,29 @@ describe('SceneLex 5.0 P1/P2/P3 Upgrades', () => {
     expect(screen.getByRole('button', { name: /逐句高亮朗读/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /单句循环/ })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /双人播客连播/ }).length).toBeGreaterThan(0);
+  });
+
+  it('guarantees 100% bespoke Pixar 3D clay coverage across ALL 12 flagships and ALL 34 topic environments (168/168 scenes)', () => {
+    const flagshipUrls = Object.values(CLAY_ARTWORK_BY_SCENE_ID);
+    const envUrls = Object.values(CLAY_ENV_BACKDROP_BY_ID);
+    expect(flagshipUrls).toHaveLength(12);
+    expect(envUrls).toHaveLength(34);
+
+    // Every registered WebP must physically exist on disk in public/
+    for (const rel of [...flagshipUrls, ...envUrls]) {
+      const full = path.join(process.cwd(), 'public', rel.replace(/^\//, ''));
+      expect(fs.existsSync(full), `Missing clay artwork: ${rel}`).toBe(true);
+    }
+
+    // Every single one of all 168 scenes resolves either to a Flagship clay diorama OR a bespoke Clay Environment backdrop
+    const allVocabSceneSlugs = new Set(getAllVocab().map((v) => v.sceneSlug));
+    expect(allVocabSceneSlugs.size).toBe(168);
+    for (const slug of allVocabSceneSlugs) {
+      const scene = getSceneBySlug(slug)!;
+      const isFlagshipClay = Boolean(CLAY_ARTWORK_BY_SCENE_ID[scene.id]);
+      const envId = resolveTopicEnvironment(scene.topicCode);
+      const isEnvClay = Boolean(CLAY_ENV_BACKDROP_BY_ID[envId]);
+      expect(isFlagshipClay || isEnvClay, `Scene ${scene.topicCode} (${slug}) missing 3D clay backdrop`).toBe(true);
+    }
   });
 });

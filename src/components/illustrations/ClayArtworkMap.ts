@@ -59,6 +59,18 @@ export const CLAY_ENV_BACKDROP_BY_ID: Record<string, string> = {
   'industrial-site': '/scenes/env/industrial-site.webp',
   'neighborhood-home': '/scenes/env/neighborhood-home.webp',
   'ocean-coast': '/scenes/env/ocean-coast.webp',
+  'sports-arena': '/scenes/env/sports-arena.webp',
+  'weather-sky': '/scenes/env/weather-sky.webp',
+  'bathroom-spa': '/scenes/env/bathroom-spa.webp',
+  'auto-garage': '/scenes/env/auto-garage.webp',
+  'science-lab': '/scenes/env/science-lab.webp',
+  'dining-room': '/scenes/env/dining-room.webp',
+  'history-museum': '/scenes/env/history-museum.webp',
+  'fast-food-diner': '/scenes/env/fast-food-diner.webp',
+  'pharmacy-counter': '/scenes/env/pharmacy-counter.webp',
+  'hotel-lobby': '/scenes/env/hotel-lobby.webp',
+  'cosmos-space': '/scenes/env/cosmos-space.webp',
+  'snow-mountain': '/scenes/env/snow-mountain.webp',
 };
 
 export const CLAY_HOTSPOT_OVERRIDES: Record<string, Record<string, CalibratedHotspotBox>> = {
