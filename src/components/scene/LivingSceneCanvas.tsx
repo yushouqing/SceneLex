@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type MouseEvent, type ReactNode } from 'react';
+import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ZoomIn, ZoomOut, RotateCcw, Check, Focus, Sun, Sunset, Moon } from 'lucide-react';
 import { SceneArtwork } from '@/components/illustrations/SceneArtworkRegistry';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
@@ -9,6 +9,8 @@ import type { TopicVisualMetadata } from '@/data/topics/builder';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
 
 type LightingMood = 'day' | 'golden' | 'night';
+
+const STATIC_PARALLAX = { x: 0, y: 0 };
 
 export interface LivingSceneCanvasProps {
   scene: SceneData;
@@ -58,11 +60,10 @@ export function LivingSceneCanvas({
   const [zoom, setZoom] = useState<number>(1);
   const [spotlightEnabled, setSpotlightEnabled] = useState<boolean>(false);
   const [lightingMood, setLightingMood] = useState<LightingMood>('day');
-  const [parallax, setParallax] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [glint, setGlint] = useState<{ x: number; y: number; active: boolean }>({ x: 50, y: 50, active: false });
   const [pulseState, setPulseState] = useState<{ id: string; key: number } | null>(null);
-
+  const glintRef = useRef<HTMLDivElement | null>(null);
   const isClayPhoto = Boolean(getClayArtworkUrl(scene.id));
+
   const renderedHotspots = visibleHotspotIds
     ? scene.hotspots.filter((h) => visibleHotspotIds.has(h.id))
     : scene.hotspots;
@@ -74,23 +75,22 @@ export function LivingSceneCanvas({
     });
   };
 
+  // Zero-re-render, zero-layout-shift studio sheen updated directly via DOM ref
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const overlay = glintRef.current;
+    if (!overlay) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const gx = ((e.clientX - rect.left) / rect.width) * 100;
-    const gy = ((e.clientY - rect.top) / rect.height) * 100;
-    setGlint({ x: Math.round(gx), y: Math.round(gy), active: true });
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setParallax({
-      x: Math.max(-1, Math.min(1, nx)),
-      y: Math.max(-1, Math.min(1, ny)),
-    });
+    const gx = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+    const gy = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    overlay.style.background = `radial-gradient(380px circle at ${gx}% ${gy}%, rgba(255,252,240,0.13), transparent 65%)`;
+    overlay.style.opacity = '1';
   };
 
   const handleMouseLeave = () => {
-    setParallax({ x: 0, y: 0 });
-    setGlint((prev) => ({ ...prev, active: false }));
+    if (glintRef.current) {
+      glintRef.current.style.opacity = '0';
+    }
   };
 
   const handleHotspotClick = (h: Hotspot) => {
@@ -123,19 +123,16 @@ export function LivingSceneCanvas({
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className={[
-          'relative overflow-auto rounded-3xl border border-[var(--border-subtle)] bg-[#FAF8F4] shadow-md dark:bg-[var(--bg-card)]',
+          'relative rounded-3xl border border-[var(--border-subtle)] bg-[#FAF8F4] shadow-md dark:bg-[var(--bg-card)]',
+          zoom > 1 ? 'overflow-auto' : 'overflow-hidden',
           silhouetteMode ? 'scene-silhouette-active' : '',
         ].join(' ')}
       >
         <div
-          className="relative origin-top-left transition-transform duration-200 will-change-transform"
+          className="relative origin-top-left"
           style={{
             width: `${zoom * 100}%`,
             aspectRatio: `${VIEWBOX_W} / ${VIEWBOX_H}`,
-            transform:
-              zoom === 1 && glint.active
-                ? `perspective(1400px) rotateX(${(-parallax.y * 1.1).toFixed(2)}deg) rotateY(${(parallax.x * 1.3).toFixed(2)}deg)`
-                : undefined,
           }}
         >
           <svg
@@ -148,7 +145,7 @@ export function LivingSceneCanvas({
             <SceneArtwork
               sceneId={scene.id}
               topicVisual={topicVisual}
-              parallax={isClayPhoto ? { x: 0, y: 0 } : parallax}
+              parallax={STATIC_PARALLAX}
               revealedIds={revealedIds}
             />
 
@@ -349,16 +346,12 @@ export function LivingSceneCanvas({
             );
           })}
 
-          {/* Subtle Studio Specular Rim-Light Glint & Day/Golden/Night Optical Vignette */}
-          {glint.active && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-              style={{
-                background: `radial-gradient(420px circle at ${glint.x}% ${glint.y}%, rgba(255,252,240,0.16), transparent 65%)`,
-              }}
-            />
-          )}
+          {/* Subtle Studio Specular Rim-Light Glint (zero-reflow DOM ref) & Day/Golden/Night Optical Vignette */}
+          <div
+            ref={glintRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-200"
+          />
           {lightingMood === 'golden' && (
             <div
               aria-hidden="true"
