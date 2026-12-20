@@ -12,9 +12,11 @@ import {
   Square,
   Eye,
   RotateCcw,
+  Shuffle,
 } from 'lucide-react';
 import { speakText } from '@/lib/speech';
 import { playCorrectChime, playWrongBuzz, playCelebrationFanfare } from '@/lib/sound-fx';
+import { shuffleAvoidingSameOrder } from '@/lib/shuffle';
 import { VoiceRecorderCompare } from './VoiceRecorderCompare';
 import type { Hotspot, Locale, SceneData } from '@/types/scenelex';
 
@@ -102,9 +104,43 @@ export function DictationShadowingLab({
   const [speechSupported, setSpeechSupported] = useState(true);
   const recRef = useRef<MinimalSpeechRec | null>(null);
 
-  const items = scene.hotspots;
+  const [items, setItems] = useState<Hotspot[]>(() =>
+    shuffleAvoidingSameOrder(scene.hotspots)
+  );
   const current = items[idx] ?? items[0];
   const shadowItem = items[shadowIdx] ?? items[0];
+  const prevSceneIdRef = useRef(scene.id);
+
+  const stopPaperTimer = () => {
+    if (paperTimerRef.current) {
+      clearInterval(paperTimerRef.current);
+      paperTimerRef.current = null;
+    }
+    setPaperRunning(false);
+  };
+
+  useEffect(() => {
+    if (prevSceneIdRef.current === scene.id) return;
+    prevSceneIdRef.current = scene.id;
+    stopPaperTimer();
+    try {
+      recRef.current?.stop();
+    } catch {
+      // ignore
+    }
+    setListening(false);
+    setItems(shuffleAvoidingSameOrder(scene.hotspots));
+    setIdx(0);
+    setInput('');
+    setShowHint(false);
+    setStatus('idle');
+    setScore(0);
+    setFinished(false);
+    setPaperIdx(0);
+    setPaperShowKey(false);
+    setShadowIdx(0);
+    setTranscript('');
+  }, [scene.id, scene.hotspots]);
 
   useEffect(() => {
     const win = window as unknown as {
@@ -156,34 +192,71 @@ export function DictationShadowingLab({
     }
   };
 
-  const handleRestartDictation = () => {
+  const handleReshuffle = () => {
+    stopPaperTimer();
+    try {
+      recRef.current?.stop();
+    } catch {
+      // ignore
+    }
+    setListening(false);
+    const nextItems = shuffleAvoidingSameOrder(items);
+    setItems(nextItems);
     setIdx(0);
     setInput('');
     setShowHint(false);
     setStatus('idle');
     setScore(0);
     setFinished(false);
-    if (items[0]) {
-      onSelectHotspot(items[0]);
-      speakText(items[0].vocab.word);
+    setPaperIdx(0);
+    setPaperShowKey(false);
+    setShadowIdx(0);
+    setTranscript('');
+    if (nextItems[0]) {
+      onSelectHotspot(nextItems[0]);
+      if (tab === 'dictation') {
+        speakText(nextItems[0].vocab.word);
+      }
+    }
+  };
+
+  const switchLabTab = (nextTab: LabTab) => {
+    if (nextTab !== 'paper' && paperRunning) {
+      stopPaperTimer();
+    }
+    setTab(nextTab);
+  };
+
+  const handleRestartDictation = () => {
+    const nextItems = shuffleAvoidingSameOrder(items);
+    setItems(nextItems);
+    setIdx(0);
+    setInput('');
+    setShowHint(false);
+    setStatus('idle');
+    setScore(0);
+    setFinished(false);
+    if (nextItems[0]) {
+      onSelectHotspot(nextItems[0]);
+      speakText(nextItems[0].vocab.word);
     }
   };
 
   const togglePaperDictation = () => {
     if (paperRunning) {
-      if (paperTimerRef.current) clearInterval(paperTimerRef.current);
-      paperTimerRef.current = null;
-      setPaperRunning(false);
+      stopPaperTimer();
       return;
     }
+    const nextItems = shuffleAvoidingSameOrder(items);
+    setItems(nextItems);
     setPaperShowKey(false);
     setPaperIdx(0);
     setPaperRunning(true);
-    if (items[0]) speakText(items[0].vocab.word, { rate: 0.85 });
+    if (nextItems[0]) speakText(nextItems[0].vocab.word, { rate: 0.85 });
     let cursor = 0;
     paperTimerRef.current = setInterval(() => {
       cursor += 1;
-      if (cursor >= items.length) {
+      if (cursor >= nextItems.length) {
         if (paperTimerRef.current) clearInterval(paperTimerRef.current);
         paperTimerRef.current = null;
         setPaperRunning(false);
@@ -191,7 +264,7 @@ export function DictationShadowingLab({
         return;
       }
       setPaperIdx(cursor);
-      speakText(items[cursor].vocab.word, { rate: 0.85 });
+      speakText(nextItems[cursor].vocab.word, { rate: 0.85 });
     }, paperIntervalSec * 1000);
   };
 
@@ -251,7 +324,7 @@ export function DictationShadowingLab({
       <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[var(--bg-muted)] p-1 text-xs">
         <button
           type="button"
-          onClick={() => setTab('dictation')}
+          onClick={() => switchLabTab('dictation')}
           className={[
             'flex min-h-[38px] items-center justify-center gap-1 rounded-lg font-semibold transition cursor-pointer',
             tab === 'dictation'
@@ -264,7 +337,7 @@ export function DictationShadowingLab({
         </button>
         <button
           type="button"
-          onClick={() => setTab('paper')}
+          onClick={() => switchLabTab('paper')}
           className={[
             'flex min-h-[38px] items-center justify-center gap-1 rounded-lg font-semibold transition cursor-pointer',
             tab === 'paper'
@@ -277,7 +350,7 @@ export function DictationShadowingLab({
         </button>
         <button
           type="button"
-          onClick={() => setTab('shadowing')}
+          onClick={() => switchLabTab('shadowing')}
           className={[
             'flex min-h-[38px] items-center justify-center gap-1 rounded-lg font-semibold transition cursor-pointer',
             tab === 'shadowing'
@@ -287,6 +360,23 @@ export function DictationShadowingLab({
         >
           <Mic className="h-3.5 w-3.5" />
           {isTW ? '口語跟讀' : '口语跟读'}
+        </button>
+      </div>
+
+      {/* Shuffled order indicator + one-click reshuffle */}
+      <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+        <span className="inline-flex items-center gap-1 font-medium">
+          <Shuffle className="h-3 w-3 text-[var(--color-primary)]" />
+          {isTW ? '已打亂順序，避免位置記憶' : '已打乱顺序，避免位置记忆'}
+        </span>
+        <button
+          type="button"
+          onClick={handleReshuffle}
+          aria-label={isTW ? '重新洗牌' : '重新洗牌'}
+          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 py-1 font-semibold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+        >
+          <Shuffle className="h-3 w-3" />
+          {isTW ? '重新洗牌' : '重新洗牌'}
         </button>
       </div>
 

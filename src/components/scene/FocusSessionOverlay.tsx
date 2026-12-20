@@ -17,6 +17,7 @@ import {
 import { LivingSceneCanvas } from './LivingSceneCanvas';
 import { speakText } from '@/lib/speech';
 import { getPhonicsBreakdown } from '@/lib/phonics';
+import { shuffleAvoidingSameOrder } from '@/lib/shuffle';
 import {
   playCelebrationFanfare,
   playCorrectChime,
@@ -49,8 +50,8 @@ const MAX_FOCUS_WORDS = 12;
 
 type SessionStage = 'learn' | 'quiz' | 'complete';
 
-function buildBatches(hotspots: Hotspot[]): Hotspot[][] {
-  const pool = hotspots.slice(0, MAX_FOCUS_WORDS);
+function buildShuffledBatches(hotspots: Hotspot[]): Hotspot[][] {
+  const pool = shuffleAvoidingSameOrder(hotspots).slice(0, MAX_FOCUS_WORDS);
   const batches: Hotspot[][] = [];
   for (let i = 0; i < pool.length; i += BATCH_SIZE) {
     batches.push(pool.slice(i, i + BATCH_SIZE));
@@ -225,7 +226,9 @@ export function FocusSessionOverlay({
   onClose,
 }: FocusSessionOverlayProps) {
   const isTW = locale === 'zh-TW';
-  const batches = useMemo(() => buildBatches(scene.hotspots), [scene.hotspots]);
+  const [batches, setBatches] = useState<Hotspot[][]>(() =>
+    buildShuffledBatches(scene.hotspots)
+  );
   const totalWords = useMemo(
     () => batches.reduce((sum, b) => sum + b.length, 0),
     [batches]
@@ -238,7 +241,8 @@ export function FocusSessionOverlay({
     new Set(batches[0]?.[0] ? [batches[0][0].id] : [])
   );
 
-  // Quiz state for current 4-word batch
+  // Quiz state for current 4-word batch (independently shuffled from learn order)
+  const [quizOrder, setQuizOrder] = useState<Hotspot[]>([]);
   const [quizIdx, setQuizIdx] = useState(0);
   const [showHint, setShowHint] = useState(false);
   const [feedbackMap, setFeedbackMap] = useState<Record<string, 'correct' | 'wrong'>>({});
@@ -258,14 +262,15 @@ export function FocusSessionOverlay({
     [currentBatch]
   );
   const activeLearnWord = currentBatch[learnIdx] ?? currentBatch[0] ?? null;
-  const activeQuizWord = currentBatch[quizIdx] ?? null;
+  const activeQuizTotal = quizOrder.length || currentBatch.length;
+  const activeQuizWord = quizOrder[quizIdx] ?? null;
 
   // Progress computation: each batch has 2 halves (learn + quiz)
   const totalSteps = Math.max(1, batches.length * 2);
   const completedSteps =
     stage === 'complete'
       ? totalSteps
-      : batchIdx * 2 + (stage === 'quiz' ? 1 + quizIdx / Math.max(1, currentBatch.length) : learnIdx / Math.max(1, currentBatch.length));
+      : batchIdx * 2 + (stage === 'quiz' ? 1 + quizIdx / Math.max(1, activeQuizTotal) : learnIdx / Math.max(1, currentBatch.length));
   const progressPct = Math.min(100, Math.round((completedSteps / totalSteps) * 100));
 
   const clearTimer = useCallback(() => {
@@ -279,6 +284,28 @@ export function FocusSessionOverlay({
   useEffect(() => {
     return () => clearTimer();
   }, [clearTimer]);
+
+  useEffect(() => {
+    const nextBatches = buildShuffledBatches(scene.hotspots);
+    clearTimer();
+    setBatches(nextBatches);
+    setBatchIdx(0);
+    setStage('learn');
+    setLearnIdx(0);
+    setQuizOrder([]);
+    setQuizIdx(0);
+    setSeenIds(new Set(nextBatches[0]?.[0] ? [nextBatches[0][0].id] : []));
+    setFeedbackMap({});
+    setFeedbackBanner(null);
+    setShowHint(false);
+    setCombo(0);
+    setMaxCombo(0);
+    setTotalAttempts(0);
+    setCorrectAttempts(0);
+    setPosterSaved(false);
+    // Reset only when switching to a different scene while mounted
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene.id]);
 
   // Escape closes focus session cleanly
   useEffect(() => {
@@ -308,6 +335,7 @@ export function FocusSessionOverlay({
 
   const startBatchQuiz = () => {
     clearTimer();
+    setQuizOrder(shuffleAvoidingSameOrder(currentBatch));
     setStage('quiz');
     setQuizIdx(0);
     setShowHint(false);
@@ -374,13 +402,15 @@ export function FocusSessionOverlay({
         setShowHint(false);
         advancingRef.current = false;
 
-        if (quizIdx + 1 < currentBatch.length) {
+        if (quizIdx + 1 < activeQuizTotal) {
           setQuizIdx((q) => q + 1);
         } else if (batchIdx + 1 < batches.length) {
           const nextB = batchIdx + 1;
           setBatchIdx(nextB);
           setStage('learn');
           setLearnIdx(0);
+          setQuizOrder([]);
+          setQuizIdx(0);
           const firstNext = batches[nextB]?.[0];
           if (firstNext) {
             setSeenIds((prev) => {
@@ -410,9 +440,12 @@ export function FocusSessionOverlay({
 
   const restartSession = () => {
     clearTimer();
+    const nextBatches = buildShuffledBatches(scene.hotspots);
+    setBatches(nextBatches);
     setBatchIdx(0);
     setStage('learn');
     setLearnIdx(0);
+    setQuizOrder([]);
     setQuizIdx(0);
     setCombo(0);
     setMaxCombo(0);
@@ -420,8 +453,9 @@ export function FocusSessionOverlay({
     setCorrectAttempts(0);
     setFeedbackMap({});
     setFeedbackBanner(null);
+    setShowHint(false);
     setPosterSaved(false);
-    setSeenIds(new Set(batches[0]?.[0] ? [batches[0][0].id] : []));
+    setSeenIds(new Set(nextBatches[0]?.[0] ? [nextBatches[0][0].id] : []));
   };
 
   const accuracyPct =
@@ -640,14 +674,14 @@ export function FocusSessionOverlay({
                 >
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="rounded-full bg-[var(--color-accent-soft)] px-3 py-1 text-[var(--color-accent)]">
-                      {isTW ? `聽音直連檢驗 ${quizIdx + 1} / ${currentBatch.length}` : `听音直连检验 ${quizIdx + 1} / ${currentBatch.length}`}
+                      {isTW ? `聽音直連檢驗 ${quizIdx + 1} / ${activeQuizTotal}` : `听音直连检验 ${quizIdx + 1} / ${activeQuizTotal}`}
                     </span>
                     <span
                       data-testid="focus-quiz-target"
                       data-badge={activeQuizWord.badge}
                       className="text-[var(--text-muted)]"
                     >
-                      {isTW ? '跳過中文，聲畫直連' : '跳过中文，声画直连'}
+                      {isTW ? '跳過中文，亂序聲畫直連' : '跳过中文，乱序声画直连'}
                     </span>
                   </div>
 

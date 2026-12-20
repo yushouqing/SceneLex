@@ -1,6 +1,6 @@
 'use client';
 
-import { Volume2, RotateCcw, Flame, CheckCircle2, Sparkles, Headphones, Moon, Eye } from 'lucide-react';
+import { Volume2, RotateCcw, Flame, CheckCircle2, Sparkles, Headphones, Moon, Eye, Shuffle } from 'lucide-react';
 import { speakText } from '@/lib/speech';
 import type { Hotspot, Locale } from '@/types/scenelex';
 
@@ -118,7 +118,7 @@ export function BlindRecallPanel({
               : isTW
                 ? '盲測找物模式'
                 : '盲测找物模式'}{' '}
-          · {currentIndex + 1}/{total}
+          · {isTW ? '亂序' : '乱序'} {currentIndex + 1}/{total}
         </span>
         <div className="flex items-center gap-3">
           <span data-testid="blind-score" className="inline-flex items-center gap-1 font-mono-code font-bold text-[var(--text-primary)]">
@@ -197,6 +197,15 @@ export function BlindRecallPanel({
             className="inline-flex min-h-[40px] items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             {isTW ? '跳過入複習' : '跳过入复习'}
+          </button>
+          <button
+            type="button"
+            onClick={onRestart}
+            aria-label={isTW ? '重新洗牌' : '重新洗牌'}
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs font-medium text-[var(--text-muted)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+          >
+            <Shuffle className="h-3.5 w-3.5" />
+            {isTW ? '洗牌' : '洗牌'}
           </button>
         </div>
       </div>

@@ -39,6 +39,7 @@ import { ClayQuestBanner } from './ClayQuestBanner';
 import { getQuestForScene } from '@/data/quests';
 import { useAppState } from '@/context/AppStateProvider';
 import { speakText } from '@/lib/speech';
+import { shuffleAvoidingSameOrder } from '@/lib/shuffle';
 import {
   playCelebrationFanfare,
   playCorrectChime,
@@ -197,7 +198,8 @@ export function SceneStudioClient({
     (nextVariant?: BlindRecallVariant) => {
       clearPendingTimer();
       const v = nextVariant ?? blindVariant;
-      setBlindQueue([...scene.hotspots]);
+      const nextQueue = shuffleAvoidingSameOrder(scene.hotspots);
+      setBlindQueue(nextQueue);
       setBlindIdx(0);
       setBlindScore(0);
       setBlindCombo(0);
@@ -205,8 +207,8 @@ export function SceneStudioClient({
       setFeedbackMap({});
       setRevealedSilhouettes(new Set());
       setBlindFinished(false);
-      if (v === 'audio-only' && scene.hotspots[0]) {
-        speakText(scene.hotspots[0].vocab.word, { rate: 0.92 });
+      if (v === 'audio-only' && nextQueue[0]) {
+        speakText(nextQueue[0].vocab.word, { rate: 0.92 });
       }
     },
     [scene.hotspots, clearPendingTimer, blindVariant]
@@ -449,6 +451,7 @@ export function SceneStudioClient({
       setBlindVariant(nextVar);
       setPracticeSub('blind');
       setTab('practice');
+      startBlindRound(nextVar);
     } else if (modeParam === 'dictation') {
       setPracticeSub('dictation');
       setTab('practice');

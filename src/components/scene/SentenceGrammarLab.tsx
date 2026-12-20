@@ -1,9 +1,17 @@
 'use client';
 
-import { useState } from 'react';
-import { CheckCircle2, XCircle, Sparkles, Volume2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, XCircle, Sparkles, Volume2, Shuffle } from 'lucide-react';
 import { speakText } from '@/lib/speech';
-import type { Locale, SceneData } from '@/types/scenelex';
+import { shuffleAvoidingSameOrder } from '@/lib/shuffle';
+import type { GrammarExercise, Locale, SceneData } from '@/types/scenelex';
+
+function buildShuffledExercises(exercises: GrammarExercise[]): GrammarExercise[] {
+  return shuffleAvoidingSameOrder(exercises).map((ex) => ({
+    ...ex,
+    options: shuffleAvoidingSameOrder(ex.options),
+  }));
+}
 
 interface SentenceGrammarLabProps {
   scene: SceneData;
@@ -11,10 +19,26 @@ interface SentenceGrammarLabProps {
 }
 
 export function SentenceGrammarLab({ scene, locale }: SentenceGrammarLabProps) {
+  const [exercises, setExercises] = useState<GrammarExercise[]>(() =>
+    buildShuffledExercises(scene.grammarExercises)
+  );
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const prevSceneIdRef = useRef(scene.id);
+
+  useEffect(() => {
+    if (prevSceneIdRef.current === scene.id) return;
+    prevSceneIdRef.current = scene.id;
+    setExercises(buildShuffledExercises(scene.grammarExercises));
+    setAnswers({});
+  }, [scene.id, scene.grammarExercises]);
+
+  const handleReshuffle = () => {
+    setExercises(buildShuffledExercises(exercises));
+    setAnswers({});
+  };
 
   const tipTitle = locale === 'zh-TW' ? scene.grammarTip.title.zhTW : scene.grammarTip.title.zhCN;
-  const correctCount = scene.grammarExercises.filter((ex) => answers[ex.id] === ex.answer).length;
+  const correctCount = exercises.filter((ex) => answers[ex.id] === ex.answer).length;
 
   return (
     <div data-testid="sentence-grammar-lab" className="space-y-5">
@@ -38,16 +62,27 @@ export function SentenceGrammarLab({ scene, locale }: SentenceGrammarLabProps) {
 
       {/* Interactive Sentence Builder Drills */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-bold text-[var(--text-primary)]">
             {locale === 'zh-TW' ? '動靜聯動拼句特訓' : '动静联动拼句特训'}
           </h3>
-          <span className="font-mono-code text-xs font-semibold text-[var(--color-primary)]">
-            {correctCount} / {scene.grammarExercises.length}
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleReshuffle}
+              aria-label={locale === 'zh-TW' ? '重新洗牌' : '重新洗牌'}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+            >
+              <Shuffle className="h-3 w-3" />
+              {locale === 'zh-TW' ? '重新洗牌' : '重新洗牌'}
+            </button>
+            <span className="font-mono-code text-xs font-semibold text-[var(--color-primary)]">
+              {correctCount} / {exercises.length}
+            </span>
+          </div>
         </div>
 
-        {scene.grammarExercises.map((ex, idx) => {
+        {exercises.map((ex, idx) => {
           const picked = answers[ex.id];
           const isCorrect = picked === ex.answer;
           const fullSentence = `${ex.sentenceBefore}${picked ?? '___'}${ex.sentenceAfter}`;
