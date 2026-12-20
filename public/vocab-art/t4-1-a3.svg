@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="32" width="56" height="44" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4"/>
+  <line x1="26" y1="44" x2="82" y2="44" stroke="#EF4444" stroke-width="3"/>
+  <path d="M94 54 H124" stroke="#0284C7" stroke-width="4"/>
+  <polygon points="132,54 120,46 120,62" fill="#0284C7"/>
+  <rect x="138" y="16" width="60" height="72" rx="8" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.4"/>
+  <text x="168" y="64" font-size="36" fill="#0284C7" text-anchor="middle">❄</text></svg>

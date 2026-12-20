@@ -15,6 +15,16 @@ function wb(source: string): RegExp {
  * unmistakable concrete full-color 3D clay illustrations.
  */
 const OBJECT_KEYWORD_RULES: ReadonlyArray<[RegExp, ConcreteObjectKey]> = [
+  // High-specificity multi-word overrides (prevent cross-domain regex collisions)
+  [wb('web developer|front-end|backend|full-stack|programmer'), 'office-laptop'],
+  [wb('slide deck|presentation|pitch deck|keynote'), 'bar-line-chart'],
+  [wb('elevator pitch'), 'speech-chat'],
+  [wb('colleague|coworker|teammate|buddy'), 'family-group'],
+  [wb('garlic clove|garlic'), 'tomato-corn'],
+  [wb('squirrel|chipmunk'), 'cute-puppy'],
+  [wb('elephant|trunk'), 'gray-elephant'],
+  [wb('blood drive|donation'), 'heart-mood'],
+  [wb('vision check|eye chart'), 'smiling-face'],
   // Greetings, People, Family, Everyday
   [wb('handshake|greet\\w*|hello|welcome|introduce|farewell'), 'handshake'],
   [wb('conversation|small talk|speech|bubble|chat|compliment|apolog\\w*|all-hands|feedback|valedictorian|subtitles?'), 'speech-chat'],

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="28" width="144" height="94" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="2.8"/>
+  <rect x="38" y="38" width="124" height="74" rx="4" fill="#FFFFFF"/>
+  <rect x="48" y="48" width="54" height="44" rx="4" fill="#BAE6FD" stroke="#1E293B" stroke-width="2"/>
+  <polygon points="56,74 75,58 94,74" fill="#EA580C"/>
+  <rect x="62" y="74" width="26" height="14" fill="#FEF3C7"/>
+  <rect x="112" y="48" width="40" height="16" rx="4" fill="#22C55E"/>
+  <text x="132" y="61" font-size="12" font-weight="900" fill="#FFFFFF" text-anchor="middle">$</text>
+  <line x1="112" y1="74" x2="152" y2="74" stroke="#94A3B8" stroke-width="4"/>
+  <line x1="112" y1="86" x2="142" y2="86" stroke="#CBD5E1" stroke-width="4"/>
+  <path d="M16 122 H184 L174 134 H26 Z" fill="#64748B" stroke="#1E293B" stroke-width="2.4"/></svg>

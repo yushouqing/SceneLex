@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="28" width="66" height="48" rx="8" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.4"/>
+  <text x="59" y="58" text-anchor="middle" font-size="16" font-weight="900" fill="#B45309">cm</text>
+  <path d="M98 44 H126 M118 36 L126 44 L118 52 M126 60 H98 M106 52 L98 60 L106 68" fill="none" stroke="#0F766E" stroke-width="3"/>
+  <rect x="132" y="28" width="66" height="48" rx="8" fill="#DBEAFE" stroke="#1E293B" stroke-width="2.4"/>
+  <text x="165" y="58" text-anchor="middle" font-size="16" font-weight="900" fill="#1D4ED8">in</text></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="50" width="120" height="36" rx="10" fill="#38BDF8" stroke="#1E293B" stroke-width="2.4"/>
+  <circle cx="48" cy="40" r="16" fill="#FED7AA" stroke="#1E293B" stroke-width="2.2"/>
+  <path d="M40 40 Q44 36 48 40 M50 40 Q54 36 58 40" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="178" cy="46" r="24" fill="#FACC15" stroke="#1E293B" stroke-width="2.4"/>
+  <circle cx="178" cy="46" r="19" fill="#FFFFFF"/>
+  <line x1="178" y1="46" x2="170" y2="38" stroke="#1E293B" stroke-width="3"/>
+  <line x1="178" y1="46" x2="178" y2="30" stroke="#DC2626" stroke-width="2.4"/>
+  <text x="90" y="34" font-size="18" font-weight="900" fill="#4F46E5">Zzz</text></svg>

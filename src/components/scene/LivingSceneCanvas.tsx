@@ -117,7 +117,96 @@ export function LivingSceneCanvas({
   const maskId = `spotlight-mask-${scene.id}`;
 
   return (
-    <div className="relative flex flex-col">
+    <div className="relative flex flex-col gap-2">
+      {/* Slim Top-Right Canvas Controls Row (zero overlap with any scene badge) */}
+      {!compact && (
+        <div className="flex justify-end">
+          <div className="inline-flex items-center gap-1 rounded-full border border-[#E6E0D4] bg-white/95 px-2 py-1 text-[11px] text-[#161B22] shadow-sm backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100">
+            {toolbarActions}
+            <button
+              type="button"
+              onClick={cycleLighting}
+              data-testid="lighting-mood-btn"
+              title={
+                locale === 'zh-TW'
+                  ? '切換光影氛圍：清晨日光 / 午後暖陽 / 深夜檯燈'
+                  : '切换光影氛围：清晨日光 / 午后暖阳 / 深夜台灯'
+              }
+              className={[
+                'inline-flex h-7 items-center gap-1 rounded-full px-2 font-semibold transition cursor-pointer',
+                lightingMood === 'day'
+                  ? 'text-[#525B68] hover:text-[#161B22] dark:text-slate-300'
+                  : lightingMood === 'golden'
+                    ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                    : 'bg-indigo-900 text-amber-200',
+              ].join(' ')}
+            >
+              {lightingMood === 'day' ? (
+                <Sun className="h-3.5 w-3.5 text-amber-500" />
+              ) : lightingMood === 'golden' ? (
+                <Sunset className="h-3.5 w-3.5 text-orange-500" />
+              ) : (
+                <Moon className="h-3.5 w-3.5 text-amber-300" />
+              )}
+              <span className="hidden sm:inline">
+                {lightingMood === 'day'
+                  ? locale === 'zh-TW' ? '日光' : '日光'
+                  : lightingMood === 'golden'
+                    ? locale === 'zh-TW' ? '暖陽' : '暖阳'
+                    : locale === 'zh-TW' ? '夜燈' : '夜灯'}
+              </span>
+            </button>
+            {!blindMode && (
+              <button
+                type="button"
+                aria-pressed={spotlightEnabled}
+                onClick={() => setSpotlightEnabled((v) => !v)}
+                title={locale === 'zh-TW' ? '聚光燈聚焦模式' : '聚光灯聚焦模式'}
+                className={[
+                  'inline-flex h-7 items-center gap-1 rounded-full px-2 font-semibold transition cursor-pointer',
+                  spotlightEnabled
+                    ? 'bg-[var(--color-accent)] text-white'
+                    : 'text-[#525B68] hover:text-[#161B22] dark:text-slate-300 dark:hover:text-white',
+                ].join(' ')}
+              >
+                <Focus className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{locale === 'zh-TW' ? '聚光' : '聚光'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => cycleZoom(-0.35)}
+              disabled={zoom <= 1}
+              aria-label="Zoom out"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 disabled:opacity-35 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
+            >
+              <ZoomOut className="h-3.5 w-3.5" />
+            </button>
+            <span className="font-mono-code min-w-[36px] text-center text-[10px] font-bold text-[#525B68] dark:text-slate-300">
+              {Math.round(zoom * 100)}%
+            </span>
+            <button
+              type="button"
+              onClick={() => cycleZoom(0.35)}
+              disabled={zoom >= 1.75}
+              aria-label="Zoom in"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 disabled:opacity-35 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+            </button>
+            {zoom > 1 && (
+              <button
+                type="button"
+                onClick={() => setZoom(1)}
+                aria-label="Reset zoom"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       {/* Gallery-Clean Frameless Interactive Living Canvas */}
       <div
         onMouseMove={handleMouseMove}
@@ -373,94 +462,6 @@ export function LivingSceneCanvas({
             />
           )}
         </div>
-
-        {/* Minimal Floating Top-Right Glass Pill (Lighting Timeline + Zoom + Spotlight) */}
-        {!compact && (
-          <div className="absolute right-3 top-3 z-20 flex items-center gap-1 rounded-full border border-[#E6E0D4] bg-white/95 px-2 py-1 text-[11px] text-[#161B22] shadow-md backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100">
-            {toolbarActions}
-            <button
-              type="button"
-              onClick={cycleLighting}
-              data-testid="lighting-mood-btn"
-              title={
-                locale === 'zh-TW'
-                  ? '切換光影氛圍：清晨日光 / 午後暖陽 / 深夜檯燈'
-                  : '切换光影氛围：清晨日光 / 午后暖阳 / 深夜台灯'
-              }
-              className={[
-                'inline-flex h-7 items-center gap-1 rounded-full px-2 font-semibold transition cursor-pointer',
-                lightingMood === 'day'
-                  ? 'text-[#525B68] hover:text-[#161B22] dark:text-slate-300'
-                  : lightingMood === 'golden'
-                    ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
-                    : 'bg-indigo-900 text-amber-200',
-              ].join(' ')}
-            >
-              {lightingMood === 'day' ? (
-                <Sun className="h-3.5 w-3.5 text-amber-500" />
-              ) : lightingMood === 'golden' ? (
-                <Sunset className="h-3.5 w-3.5 text-orange-500" />
-              ) : (
-                <Moon className="h-3.5 w-3.5 text-amber-300" />
-              )}
-              <span className="hidden sm:inline">
-                {lightingMood === 'day'
-                  ? locale === 'zh-TW' ? '日光' : '日光'
-                  : lightingMood === 'golden'
-                    ? locale === 'zh-TW' ? '暖陽' : '暖阳'
-                    : locale === 'zh-TW' ? '夜燈' : '夜灯'}
-              </span>
-            </button>
-            {!blindMode && (
-              <button
-                type="button"
-                aria-pressed={spotlightEnabled}
-                onClick={() => setSpotlightEnabled((v) => !v)}
-                title={locale === 'zh-TW' ? '聚光燈聚焦模式' : '聚光灯聚焦模式'}
-                className={[
-                  'inline-flex h-7 items-center gap-1 rounded-full px-2 font-semibold transition cursor-pointer',
-                  spotlightEnabled
-                    ? 'bg-[var(--color-accent)] text-white'
-                    : 'text-[#525B68] hover:text-[#161B22] dark:text-slate-300 dark:hover:text-white',
-                ].join(' ')}
-              >
-                <Focus className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{locale === 'zh-TW' ? '聚光' : '聚光'}</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => cycleZoom(-0.35)}
-              disabled={zoom <= 1}
-              aria-label="Zoom out"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 disabled:opacity-35 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
-            >
-              <ZoomOut className="h-3.5 w-3.5" />
-            </button>
-            <span className="font-mono-code min-w-[36px] text-center text-[10px] font-bold text-[#525B68] dark:text-slate-300">
-              {Math.round(zoom * 100)}%
-            </span>
-            <button
-              type="button"
-              onClick={() => cycleZoom(0.35)}
-              disabled={zoom >= 1.75}
-              aria-label="Zoom in"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 disabled:opacity-35 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
-            >
-              <ZoomIn className="h-3.5 w-3.5" />
-            </button>
-            {zoom > 1 && (
-              <button
-                type="button"
-                onClick={() => setZoom(1)}
-                aria-label="Reset zoom"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#161B22] hover:bg-black/5 dark:text-slate-100 dark:hover:bg-white/10 cursor-pointer"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );

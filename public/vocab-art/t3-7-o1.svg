@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><line x1="44" y1="90" x2="44" y2="140" stroke="#78350F" stroke-width="10"/>
+  <line x1="156" y1="90" x2="156" y2="140" stroke="#78350F" stroke-width="10"/>
+  <polygon points="24,62 176,62 184,106 16,106" fill="#F43F5E" stroke="#1E293B" stroke-width="2.6"/>
+  <path d="M16 106 Q30 118 44 106 Q58 118 72 106 Q86 118 100 106 Q114 118 128 106 Q142 118 156 106 Q170 118 184 106" fill="#F43F5E" stroke="#1E293B" stroke-width="2.4"/>
+  <ellipse cx="100" cy="62" rx="68" ry="14" fill="#FDA4AF" stroke="#1E293B" stroke-width="2.2"/>
+  <path d="M62 62 H138" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="6 6"/></svg>

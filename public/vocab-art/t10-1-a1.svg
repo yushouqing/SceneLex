@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="18" width="64" height="68" rx="8" fill="#1E293B" stroke="#1E293B" stroke-width="2.4"/>
+  <text x="60" y="60" font-size="18" font-weight="900" fill="#22C55E" text-anchor="middle">9:00</text>
+  <path d="M104 52 H132" stroke="#16A34A" stroke-width="4"/>
+  <rect x="138" y="18" width="64" height="68" rx="8" fill="#1E293B" stroke="#1E293B" stroke-width="2.4"/>
+  <text x="170" y="60" font-size="18" font-weight="900" fill="#FACC15" text-anchor="middle">5:00</text></svg>

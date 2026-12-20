@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scenelex-v5-offline';
+const CACHE_NAME = 'scenelex-v6-offline';
 const CORE_ASSETS = [
   '/',
   '/icon.svg',
@@ -34,6 +34,7 @@ self.addEventListener('fetch', (event) => {
   // Cache-First for immutable media: Pixar 3D clay WebPs, Neural Human MP3s & search index
   if (
     url.pathname.startsWith('/scenes/') ||
+    url.pathname.startsWith('/vocab-art/') ||
     url.pathname.startsWith('/audio/') ||
     url.pathname === '/audio-manifest.json' ||
     url.pathname === '/search-index.json' ||

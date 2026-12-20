@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="62,48 138,48 126,128 74,128" fill="#E0F2FE" stroke="#1E293B" stroke-width="2.6"/>
+  <rect x="76" y="96" width="48" height="24" rx="4" fill="#38BDF8"/>
+  <line x1="78" y1="70" x2="100" y2="70" stroke="#1E293B" stroke-width="2.2"/>
+  <line x1="78" y1="90" x2="106" y2="90" stroke="#DC2626" stroke-width="2.6"/>
+  <text x="100" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#0284C7">oz</text></svg>

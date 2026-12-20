@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="48" r="28" fill="#FEF08A" stroke="#1E293B" stroke-width="2.8"/>
+  <rect x="88" y="74" width="24" height="14" rx="4" fill="#94A3B8" stroke="#1E293B" stroke-width="2.4"/>
+  <path d="M90 54 Q100 38 110 54" fill="none" stroke="#EA580C" stroke-width="3"/>
+  <path d="M100 6 V16 M48 48 H58 M142 48 H152 M62 20 L70 28 M138 20 L130 28" stroke="#F59E0B" stroke-width="4"/>
+  <g transform="translate(100,114) scale(0.72)">
+    <path d="M-24 44 Q-24 14 0 14 Q24 14 24 44 Z" fill="#7C3AED" stroke="#1E293B" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="16" fill="#FDBA74" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M-16 -4 Q-16 -22 0 -22 Q16 -22 16 -4 Q12 -12 0 -13 Q-12 -12 -16 -4 Z" fill="#334155" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="-5.5" cy="-2" r="2" fill="#1E293B"/>
+    <circle cx="5.5" cy="-2" r="2" fill="#1E293B"/>
+    <path d="M-7 4 Q0 13 7 4 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  </g>
+  <path d="M154,79 L156.52,85.48 L163,88 L156.52,90.52 L154,97 L151.48,90.52 L145,88 L151.48,85.48 Z" fill="#F43F5E"/></svg>

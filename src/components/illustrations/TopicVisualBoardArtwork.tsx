@@ -1,7 +1,5 @@
 import { ACTION_TILE_SLOTS, type TopicVisualMetadata } from '@/data/topics/builder';
 import { isDarkEnvironment, SceneEnvironmentBackdrop, type SceneEnvironmentId } from './SceneEnvironments';
-import { ConcreteObjectIllustration } from './concrete/ConcreteObjectArt';
-import { ActionVignetteIllustration } from './concrete/ActionVignettesArt';
 import { ClayDioramaStage, getClayObjectFilterUrl } from './ClayStudioDefs';
 import { getClayEnvBackdropUrl } from './ClayArtworkMap';
 
@@ -130,7 +128,7 @@ export function TopicVisualBoardArtwork({
   parallax = { x: 0, y: 0 },
   revealedIds,
 }: TopicArtworkProps) {
-  const { accentColor, code, environment, slots, objectSubjects, actionSubjects } = visual;
+  const { accentColor, code, environment, slots } = visual;
   const darkEnv = isDarkEnvironment(environment);
   const codeKey = code.replace(/\./g, '-');
   const stageUid = `topic-${codeKey}`;
@@ -200,17 +198,16 @@ export function TopicVisualBoardArtwork({
         strokeWidth="2"
       />
 
-      {/* Layers 1 & 2: 8 Sculpted 3D Clay Miniature Objects with grounded ambient occlusion */}
+      {/* Layers 1 & 2: 8 Bespoke 1-to-1 Sculpted Concrete Objects with grounded ambient occlusion */}
       {slots.map((slot, idx) => {
-        const subject = objectSubjects[idx] ?? 'book-stack';
         const hotspotId = `t${codeKey}-o${idx + 1}`;
         const isRevealed = revealedIds ? revealedIds.has(hotspotId) : false;
         const cx = Number((slot.x + slot.w / 2).toFixed(2));
         const cy = Number((slot.y + slot.h / 2).toFixed(2));
         const groundY = Number((slot.y + slot.h - 18).toFixed(2));
         const scale = slot.depthScale;
-        const drawW = 200 * scale;
-        const drawH = 160 * scale;
+        const drawW = Number((200 * scale).toFixed(2));
+        const drawH = Number((160 * scale).toFixed(2));
         const artX = Number((cx - drawW / 2).toFixed(2));
         const artY = Number((cy - drawH / 2 - 4).toFixed(2));
         const sx = slot.layer === 'front' ? frontShiftX : midShiftX;
@@ -254,14 +251,20 @@ export function TopicVisualBoardArtwork({
               fillOpacity={darkEnv ? 0.35 : 0.48}
             />
 
-            {/* Concrete full-color illustration with 3D Polymer Clay specular shader */}
+            {/* Bespoke 1-to-1 literal full-color illustration matching the exact vocabulary word */}
             <g
               data-scene-object="true"
               data-revealed={isRevealed ? 'true' : 'false'}
               filter={clayObjFilter}
-              transform={`translate(${artX}, ${artY}) scale(${scale})`}
             >
-              <ConcreteObjectIllustration subject={subject} accent={accentColor} />
+              <image
+                href={`/vocab-art/${hotspotId}.svg`}
+                x={artX}
+                y={artY}
+                width={drawW}
+                height={drawH}
+                preserveAspectRatio="xMidYMid meet"
+              />
             </g>
           </g>
         );
@@ -269,7 +272,6 @@ export function TopicVisualBoardArtwork({
 
       {/* Layer 3: 4 Tactile 3D Extruded Polymer Clay Action Tiles (A–D) */}
       {ACTION_TILE_SLOTS.map((slot, idx) => {
-        const action = actionSubjects[idx] ?? 'act-check';
         const hotspotId = `t${codeKey}-a${idx + 1}`;
         const isRevealed = revealedIds ? revealedIds.has(hotspotId) : false;
         return (
@@ -327,9 +329,15 @@ export function TopicVisualBoardArtwork({
               data-scene-object="true"
               data-revealed={isRevealed ? 'true' : 'false'}
               filter={clayObjFilter}
-              transform={`translate(${slot.x + 24}, ${slot.y + 14})`}
             >
-              <ActionVignetteIllustration action={action} accent={accentColor} />
+              <image
+                href={`/vocab-art/${hotspotId}.svg`}
+                x={slot.x + 21}
+                y={slot.y + 12}
+                width="224"
+                height="104"
+                preserveAspectRatio="xMidYMid meet"
+              />
             </g>
           </g>
         );

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(66,48) scale(0.78)">
+    <path d="M-24 44 Q-24 14 0 14 Q24 14 24 44 Z" fill="#0F766E" stroke="#1E293B" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="16" fill="#FDBA74" stroke="#1E293B" stroke-width="2.4"/>
+    <path d="M-18 -2 Q-20 -23 0 -23 Q20 -23 18 -2 L21 18 Q15 15 14 2 L-14 2 Q-15 15 -21 18 Z" fill="#334155" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="-5.5" cy="-2" r="2" fill="#1E293B"/>
+    <circle cx="5.5" cy="-2" r="2" fill="#1E293B"/>
+    <path d="M-5 5 Q0 10 5 5" fill="none" stroke="#1E293B" stroke-width="2"/>
+  </g>
+  <rect x="108" y="58" width="84" height="32" rx="8" fill="#A855F7" stroke="#1E293B" stroke-width="2.4"/>
+  <circle cx="132" cy="48" r="14" fill="#FED7AA" stroke="#1E293B" stroke-width="2.2"/>
+  <path d="M126 48 Q130 44 134 48 M136 48 Q140 44 144 48" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <path d="M116,31.35 C102.8,22.55 103.9,11.55 116,19.25 C128.1,11.55 129.2,22.55 116,31.35 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.2"/></svg>

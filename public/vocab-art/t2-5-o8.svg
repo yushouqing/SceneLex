@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="22" width="108" height="122" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
+  <rect x="78" y="14" width="44" height="18" rx="5" fill="#F59E0B" stroke="#1E293B" stroke-width="2.4"/>
+  <ellipse cx="78" cy="56" rx="11" ry="8" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+  <line x1="98" y1="56" x2="122" y2="56" stroke="#CBD5E1" stroke-width="5"/>
+  <g><circle cx="134" cy="56" r="9" fill="#DC2626" stroke="#1E293B" stroke-width="2.2"/><path d="M130.58,52.58 L137.42,59.42 M137.42,52.58 L130.58,59.42" stroke="#FFFFFF" stroke-width="3.4"/></g>
+  <rect x="70" y="78" width="16" height="20" rx="3" fill="#DBEAFE" stroke="#1E293B" stroke-width="2"/>
+  <line x1="98" y1="88" x2="122" y2="88" stroke="#CBD5E1" stroke-width="5"/>
+  <g><circle cx="134" cy="88" r="9" fill="#DC2626" stroke="#1E293B" stroke-width="2.2"/><path d="M130.58,84.58 L137.42,91.42 M137.42,84.58 L130.58,91.42" stroke="#FFFFFF" stroke-width="3.4"/></g>
+  <circle cx="78" cy="118" r="9" fill="#EF4444" stroke="#1E293B" stroke-width="2"/>
+  <line x1="98" y1="118" x2="122" y2="118" stroke="#CBD5E1" stroke-width="5"/>
+  <g><circle cx="134" cy="118" r="9" fill="#DC2626" stroke="#1E293B" stroke-width="2.2"/><path d="M130.58,114.58 L137.42,121.42 M137.42,114.58 L130.58,121.42" stroke="#FFFFFF" stroke-width="3.4"/></g></svg>
