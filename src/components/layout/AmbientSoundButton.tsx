@@ -51,7 +51,7 @@ export function AmbientSoundButton() {
   const { locale } = useAppState();
   const isTW = locale === 'zh-TW';
   const [preset, setPreset] = useState<AmbientPreset>('off');
-  const [volumePct, setVolumePct] = useState<number>(45);
+  const [volumePct, setVolumePct] = useState<number>(65);
   const [open, setOpen] = useState(false);
   const [alignRight, setAlignRight] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -69,7 +69,7 @@ export function AmbientSoundButton() {
     };
   }, []);
 
-  const mapPctToGain = (pct: number) => 0.02 + (pct / 100) * 0.36;
+  const mapPctToGain = (pct: number) => 0.08 + (pct / 100) * 0.87;
 
   const choose = (next: AmbientPreset) => {
     setAmbientSound(next, mapPctToGain(volumePct));
