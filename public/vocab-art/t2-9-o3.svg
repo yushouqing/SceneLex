@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="34" width="126" height="98" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t2-9-o3-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFFDF2" stop-opacity="0.94"/><stop offset="66%" stop-color="#F8EBD0" stop-opacity="0.48"/><stop offset="100%" stop-color="#F8EBD0" stop-opacity="0"/></radialGradient><linearGradient id="t2-9-o3-ivory" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FFF8E1"/><stop offset="100%" stop-color="#E5D8B3"/></linearGradient><linearGradient id="t2-9-o3-tangerine" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFC490"/><stop offset="52%" stop-color="#F97316"/><stop offset="100%" stop-color="#BD4C08"/></linearGradient><linearGradient id="t2-9-o3-mint" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#A6F4C0"/><stop offset="52%" stop-color="#26C961"/><stop offset="100%" stop-color="#14843D"/></linearGradient><linearGradient id="t2-9-o3-ochre" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FBD076"/><stop offset="52%" stop-color="#DE8212"/><stop offset="100%" stop-color="#9C4D06"/></linearGradient></defs><ellipse cx="100" cy="78" rx="88" ry="62" fill="url(#t2-9-o3-aura)"/><ellipse cx="100" cy="138" rx="58" ry="8.5" fill="#2B2520" opacity="0.14"/><rect x="28" y="34" width="126" height="98" rx="8" fill="url(#t2-9-o3-ivory)" stroke="#B45309" stroke-width="2.8"/>
   <line x1="28" y1="58" x2="154" y2="58" stroke="#EF4444" stroke-width="2"/>
   <line x1="28" y1="76" x2="154" y2="76" stroke="#93C5FD" stroke-width="1.6"/>
   <line x1="28" y1="94" x2="154" y2="94" stroke="#93C5FD" stroke-width="1.6"/>
   <line x1="28" y1="112" x2="154" y2="112" stroke="#93C5FD" stroke-width="1.6"/>
-  <circle cx="52" cy="84" r="5" fill="#F97316"/>
-  <circle cx="52" cy="102" r="5" fill="#22C55E"/>
-  <line x1="66" y1="46" x2="124" y2="46" stroke="#1E293B" stroke-width="4"/>
+  <circle cx="52" cy="84" r="5" fill="url(#t2-9-o3-tangerine)"/>
+  <circle cx="52" cy="102" r="5" fill="url(#t2-9-o3-mint)"/>
+  <line x1="66" y1="46" x2="124" y2="46" stroke="#332922" stroke-width="4"/>
   <line x1="66" y1="84" x2="136" y2="84" stroke="#64748B" stroke-width="3"/>
   <line x1="66" y1="102" x2="120" y2="102" stroke="#64748B" stroke-width="3"/>
   <path d="M160 22 V136" stroke="#92400E" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="160" cy="30" rx="14" ry="18" fill="#D97706" stroke="#1E293B" stroke-width="2.4"/></svg>
+  <ellipse cx="160" cy="30" rx="14" ry="18" fill="url(#t2-9-o3-ochre)" stroke="#332922" stroke-width="2.4"/></svg>

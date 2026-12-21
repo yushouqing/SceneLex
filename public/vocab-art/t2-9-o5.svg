@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M46 34 L84 26 L98 78 Q86 98 66 90 Z" fill="#FEF08A" stroke="#1E293B" stroke-width="2.8"/>
-  <line x1="82" y1="92" x2="72" y2="132" stroke="#1E293B" stroke-width="4"/>
-  <line x1="54" y1="132" x2="90" y2="132" stroke="#1E293B" stroke-width="4"/>
-  <path d="M154 34 L116 26 L102 78 Q114 98 134 90 Z" fill="#FEF08A" stroke="#1E293B" stroke-width="2.8"/>
-  <line x1="118" y1="92" x2="128" y2="132" stroke="#1E293B" stroke-width="4"/>
-  <line x1="110" y1="132" x2="146" y2="132" stroke="#1E293B" stroke-width="4"/>
-  <path d="M100,6 L103.36,14.64 L112,18 L103.36,21.36 L100,30 L96.64,21.36 L88,18 L96.64,14.64 Z" fill="#F59E0B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t2-9-o5-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFFDF2" stop-opacity="0.94"/><stop offset="66%" stop-color="#F8EBD0" stop-opacity="0.48"/><stop offset="100%" stop-color="#F8EBD0" stop-opacity="0"/></radialGradient><linearGradient id="t2-9-o5-canary" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFEE6"/><stop offset="52%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#DFC04D"/></linearGradient><linearGradient id="t2-9-o5-gold" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFF0A3"/><stop offset="52%" stop-color="#F7AE1B"/><stop offset="100%" stop-color="#C27406"/></linearGradient></defs><ellipse cx="100" cy="78" rx="88" ry="62" fill="url(#t2-9-o5-aura)"/><ellipse cx="100" cy="138" rx="58" ry="8.5" fill="#2B2520" opacity="0.14"/><path d="M46 34 L84 26 L98 78 Q86 98 66 90 Z" fill="url(#t2-9-o5-canary)" stroke="#332922" stroke-width="2.8"/>
+  <line x1="82" y1="92" x2="72" y2="132" stroke="#332922" stroke-width="4"/>
+  <line x1="54" y1="132" x2="90" y2="132" stroke="#332922" stroke-width="4"/>
+  <path d="M154 34 L116 26 L102 78 Q114 98 134 90 Z" fill="url(#t2-9-o5-canary)" stroke="#332922" stroke-width="2.8"/>
+  <line x1="118" y1="92" x2="128" y2="132" stroke="#332922" stroke-width="4"/>
+  <line x1="110" y1="132" x2="146" y2="132" stroke="#332922" stroke-width="4"/>
+  <path d="M100,6 L103.36,14.64 L112,18 L103.36,21.36 L100,30 L96.64,21.36 L88,18 L96.64,14.64 Z" fill="url(#t2-9-o5-gold)"/>
   <line x1="100" y1="36" x2="100" y2="48" stroke="#F59E0B" stroke-width="3.2"/></svg>

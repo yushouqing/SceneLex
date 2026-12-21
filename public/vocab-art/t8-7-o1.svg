@@ -1,4 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="52" y="28" width="82" height="106" rx="8" fill="#EF4444" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="64" y="42" width="58" height="36" rx="4" fill="#E0F2FE"/>
-  <path d="M134 62 Q168 62 162 106 Q158 122 140 122" fill="none" stroke="#1E293B" stroke-width="7"/>
-  <rect x="42" y="130" width="102" height="12" rx="3" fill="#475569"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-7-o1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-7-o1-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-7-o1-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-7-o1-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-7-o1-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-7-o1-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-7-o1-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-7-o1-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="62" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- concrete island base -->
+  <rect x="44" y="126" width="112" height="14" rx="7" fill="url(#t8-7-o1-metal)" stroke="#332922" stroke-width="2"/>
+  <!-- curvy black fuel hose & nozzle docked on right -->
+  <path d="M132 66 Q164 78 156 112 Q146 130 136 106 L136 86" fill="none" stroke="#3B322C" stroke-width="7.5"/>
+  <path d="M136 66 L146 58 L152 64 L142 74 Z" fill="url(#t8-7-o1-yellow)" stroke="#332922" stroke-width="1.8"/>
+  <!-- plump coral gas pump body -->
+  <rect x="58" y="28" width="76" height="100" rx="14" fill="url(#t8-7-o1-coral)" stroke="#332922" stroke-width="2.4"/>
+  <rect x="64" y="34" width="64" height="44" rx="8" fill="url(#t8-7-o1-cream)" stroke="#332922" stroke-width="1.9"/>
+  <!-- glowing pump LCD readout (numbers only) -->
+  <rect x="72" y="42" width="48" height="18" rx="4" fill="url(#t8-7-o1-dark)" stroke="#332922" stroke-width="1.4"/>
+  <text x="96" y="55" text-anchor="middle" font-family="monospace" font-weight="800" font-size="11" fill="#86EFAC">14.2</text>
+  <!-- little indicator buttons -->
+  <circle cx="80" cy="69" r="3.5" fill="url(#t8-7-o1-yellow)" stroke="#332922" stroke-width="1"/>
+  <circle cx="96" cy="69" r="3.5" fill="url(#t8-7-o1-mint)" stroke="#332922" stroke-width="1"/>
+  <circle cx="112" cy="69" r="3.5" fill="url(#t8-7-o1-blue)" stroke="#332922" stroke-width="1"/>
+  <!-- fuel droplet emblem -->
+  <circle cx="96" cy="102" r="14" fill="url(#t8-7-o1-cream)" stroke="#332922" stroke-width="1.8"/>
+  <path d="M96 92 C89 101 89 110 96 111 C103 110 103 101 96 92 Z" fill="url(#t8-7-o1-amber)" stroke="#332922" stroke-width="1.4"/>
+  <!-- highlight -->
+  <path d="M64 42 V116" stroke="#FFFFFF" stroke-width="2.6" opacity="0.32"/>
+</svg>

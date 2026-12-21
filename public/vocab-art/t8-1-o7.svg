@@ -1,3 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M32 98 C32 42 74 28 112 36 C150 44 166 76 164 108 H38 Z" fill="#F97316" stroke="#1E293B" stroke-width="3"/>
-  <rect x="114" y="64" width="50" height="28" rx="8" fill="#1E293B"/>
-  <path d="M56 108 L78 134 L112 108" fill="none" stroke="#334155" stroke-width="6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-1-o7-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-1-o7-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-1-o7-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="134" rx="62" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- inner dark foam shell -->
+  <path d="M40 94 Q42 82 100 82 Q158 82 162 94 L154 102 Q102 108 48 102 Z" fill="url(#t8-1-o7-dark)" stroke="#332922" stroke-width="2"/>
+  <!-- chin strap loop & buckle -->
+  <path d="M62 96 Q70 128 96 132 Q122 130 130 98" fill="none" stroke="#64748B" stroke-width="6"/>
+  <path d="M62 96 Q70 128 96 132 Q122 130 130 98" fill="none" stroke="#332922" stroke-width="1.7"/>
+  <rect x="88" y="125" width="16" height="10" rx="3" fill="url(#t8-1-o7-coral)" stroke="#332922" stroke-width="1.7"/>
+  <!-- outer domed glossy helmet shell -->
+  <path d="M36 92 C36 44 68 24 108 26 C144 28 164 56 168 88 L178 93 Q168 100 144 96 Q104 89 44 98 Q36 98 36 92 Z" fill="url(#t8-1-o7-amber)" stroke="#332922" stroke-width="2.4"/>
+  <!-- racing stripe -->
+  <path d="M72 32 Q108 24 138 40 L122 64 Q100 54 68 58 Z" fill="#FFFFFF" opacity="0.32"/>
+  <!-- aerodynamic vents -->
+  <path d="M60 58 Q74 44 92 48 L88 57 Q74 55 62 66 Z" fill="url(#t8-1-o7-dark)" stroke="#332922" stroke-width="1.6"/>
+  <path d="M100 48 Q122 44 138 56 L132 64 Q118 55 100 58 Z" fill="url(#t8-1-o7-dark)" stroke="#332922" stroke-width="1.6"/>
+  <path d="M140 66 Q150 70 156 79 L146 82 Q142 75 135 72 Z" fill="url(#t8-1-o7-dark)" stroke="#332922" stroke-width="1.5"/>
+  <!-- front visor lip -->
+  <path d="M146 86 Q168 86 180 94 Q165 101 142 96 Z" fill="url(#t8-1-o7-dark)" stroke="#332922" stroke-width="1.8"/>
+  <!-- specular gloss highlight -->
+  <path d="M52 74 Q64 46 98 36" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.5"/>
+  <circle cx="48" cy="84" r="3" fill="url(#t8-1-o7-coral)" stroke="#332922" stroke-width="1.3"/>
+</svg>

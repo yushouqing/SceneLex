@@ -1,2 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M24 134 Q68 62 118 96 T176 28" fill="none" stroke="#D97706" stroke-width="22"/>
-  <path d="M24 134 Q68 62 118 96 T176 28" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-2-o5-jp-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#BBF7D0"/><stop offset="100%" stop-color="#4ADE80"/></linearGradient>
+    <linearGradient id="t12-2-o5-jp-track" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="t12-2-o5-jp-tree" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="100" cy="140" rx="82" ry="8" fill="#2B2520" opacity="0.14"/>
+    <rect x="18" y="54" width="164" height="82" rx="22" fill="url(#t12-2-o5-jp-grass)" stroke="#332922" stroke-width="2"/>
+    <path d="M40 136 Q32 96 98 88 Q154 82 146 54 L122 54 Q124 72 80 76 Q18 84 18 122 L18 136 Z" fill="url(#t12-2-o5-jp-track)" stroke="#332922" stroke-width="2"/>
+    <path d="M29 134 Q26 90 92 82 Q138 78 134 55" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="6 6" fill="none"/>
+    <rect x="44" y="48" width="8" height="26" rx="2" fill="#92400E" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="48" cy="36" r="22" fill="url(#t12-2-o5-jp-tree)" stroke="#332922" stroke-width="2"/>
+    <rect x="160" y="76" width="8" height="28" rx="2" fill="#92400E" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="164" cy="64" r="20" fill="url(#t12-2-o5-jp-tree)" stroke="#332922" stroke-width="2"/>
+    <rect x="114" y="102" width="12" height="28" rx="3" fill="#E9C496" stroke="#332922" stroke-width="1.8"/>
+    <polygon points="111,106 129,106 120,96" fill="#FDE047" stroke="#332922" stroke-width="1.6"/>
+    <ellipse cx="64" cy="116" rx="4" ry="2.2" fill="#FFF7ED" opacity="0.85" transform="rotate(-18 64 116)"/>
+    <ellipse cx="80" cy="108" rx="4" ry="2.2" fill="#FFF7ED" opacity="0.85" transform="rotate(-18 80 108)"/>
+  
+  </g>
+</svg>

@@ -1,3 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="52" r="20" fill="#38BDF8" stroke="#1E293B" stroke-width="2.2"/>
-  <polygon points="84,48 100,52 84,58" fill="#FACC15"/>
-  <text x="150" y="58" font-size="34" font-weight="900" fill="#EC4899" text-anchor="middle">♪♫</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1114a3_sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="52%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#F9A8D4"/></linearGradient><linearGradient id="t1114a3_bird" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs>
+  <rect x="6" y="4" width="212" height="96" rx="14" fill="url(#t1114a3_sky)" stroke="#332922" stroke-width="1.7"/>
+   <circle cx="174" cy="76" r="24" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.8"/>
+   <path d="M6 80 Q58 64 114 78 T218 76 V88 Q218 100 206 100 H18 Q6 100 6 88 Z" fill="#15803D" stroke="#332922" stroke-width="1.6"/>
+   <path d="M18 68 Q68 62 114 68" fill="none" stroke="#5C3A21" stroke-width="6.5"/>
+   <g transform="translate(72 52)">
+     <path d="M-20 4 L-38 14 L-30 -2 Z" fill="#1E40AF" stroke="#332922" stroke-width="1.5"/>
+     <ellipse cx="0" cy="0" rx="18" ry="13" fill="url(#t1114a3_bird)" stroke="#332922" stroke-width="1.8"/>
+     <path d="M-4 6 Q6 14 14 4" fill="#FEF3C7"/>
+     <circle cx="12" cy="-6" r="10" fill="url(#t1114a3_bird)" stroke="#332922" stroke-width="1.7"/>
+     <polygon points="20,-10 34,-14 23,-4" fill="#FBBF24" stroke="#332922" stroke-width="1.4"/>
+     <polygon points="20,-6 32,-2 22,-1" fill="#F59E0B" stroke="#332922" stroke-width="1.2"/>
+     <circle cx="14" cy="-8" r="2" fill="#332922"/>
+     <path d="M-4 12 V18 M6 12 V18" stroke="#332922" stroke-width="2"/>
+   </g>
+   <text x="128" y="34" font-size="22" font-weight="800" fill="#7C2D12">♪</text>
+   <text x="150" y="24" font-size="18" font-weight="800" fill="#BE185D">♫</text>
+</svg>

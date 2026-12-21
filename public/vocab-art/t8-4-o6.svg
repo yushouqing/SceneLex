@@ -1,5 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="56" fill="#FACC15" stroke="#1E293B" stroke-width="4"/>
-  <line x1="60" y1="40" x2="140" y2="120" stroke="#1E293B" stroke-width="9"/>
-  <line x1="140" y1="40" x2="60" y2="120" stroke="#1E293B" stroke-width="9"/>
-  <text x="58" y="88" font-size="28" font-weight="900" fill="#1E293B" text-anchor="middle">R</text>
-  <text x="142" y="88" font-size="28" font-weight="900" fill="#1E293B" text-anchor="middle">R</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-4-o6-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-4-o6-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-4-o6-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <radialGradient id="t8-4-o6-glowRed" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.95"/><stop offset="55%" stop-color="#EF4444" stop-opacity="0.4"/><stop offset="100%" stop-color="#EF4444" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="82" ry="7" fill="#2B2520" opacity="0.14"/>
+  <!-- railroad tracks & wooden sleepers across foreground -->
+  <rect x="10" y="114" width="180" height="22" rx="6" fill="url(#t8-4-o6-slate)" stroke="#332922" stroke-width="1.8"/>
+  <path d="M26 114 V136 M52 114 V136 M78 114 V136 M104 114 V136 M130 114 V136 M156 114 V136 M180 114 V136" stroke="#B87846" stroke-width="6"/>
+  <line x1="12" y1="120" x2="188" y2="120" stroke="#CBD5E1" stroke-width="3.2"/>
+  <line x1="12" y1="130" x2="188" y2="130" stroke="#CBD5E1" stroke-width="3.2"/>
+  <!-- crossing post -->
+  <rect x="94" y="34" width="12" height="82" rx="3" fill="url(#t8-4-o6-slate)" stroke="#332922" stroke-width="2"/>
+  <!-- classic white X crossbuck -->
+  <g transform="translate(100,52)">
+    <rect x="-46" y="-8" width="92" height="16" rx="4" transform="rotate(28)" fill="#FFFFFF" stroke="#332922" stroke-width="2"/>
+    <rect x="-46" y="-8" width="92" height="16" rx="4" transform="rotate(-28)" fill="#FFFFFF" stroke="#332922" stroke-width="2"/>
+  </g>
+  <!-- alternating glowing red crossing lamps -->
+  <rect x="64" y="78" width="72" height="14" rx="7" fill="url(#t8-4-o6-dark)" stroke="#332922" stroke-width="1.8"/>
+  <circle cx="76" cy="85" r="14" fill="url(#t8-4-o6-glowRed)"/>
+  <circle cx="124" cy="85" r="14" fill="url(#t8-4-o6-glowRed)"/>
+  <circle cx="76" cy="85" r="8" fill="#EF4444" stroke="#332922" stroke-width="1.8"/>
+  <circle cx="124" cy="85" r="8" fill="#EF4444" stroke="#332922" stroke-width="1.8"/>
+  <!-- yellow circular R x R badge upper-left -->
+  <circle cx="40" cy="40" r="21" fill="url(#t8-4-o6-yellow)" stroke="#332922" stroke-width="2.1"/>
+  <line x1="25" y1="25" x2="55" y2="55" stroke="#332922" stroke-width="3"/>
+  <line x1="55" y1="25" x2="25" y2="55" stroke="#332922" stroke-width="3"/>
+  <text x="29" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" fill="#332922">R</text>
+  <text x="51" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" fill="#332922">R</text>
+</svg>

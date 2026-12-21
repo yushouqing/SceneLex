@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="18" width="160" height="124" rx="12" fill="#1E293B" stroke="#1E293B" stroke-width="2.6"/>
-  <polygon points="100,48 44,132 156,132" fill="#FEF08A" opacity="0.4"/>
-  <rect x="92" y="54" width="16" height="80" fill="#475569" stroke="#1E293B" stroke-width="2"/>
-  <circle cx="100" cy="46" r="18" fill="#FEF08A" stroke="#F59E0B" stroke-width="3"/>
-  <path d="M60,35 L61.96,40.04 L67,42 L61.96,43.96 L60,49 L58.04,43.96 L53,42 L58.04,40.04 Z" fill="#FDE047"/>
-  <path d="M140,35 L141.96,40.04 L147,42 L141.96,43.96 L140,49 L138.04,43.96 L133,42 L138.04,40.04 Z" fill="#FDE047"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t315o3_pole" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748B"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#1E293B"/></linearGradient><radialGradient id="t315o3_glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.78"/><stop offset="55%" stop-color="#FDE047" stop-opacity="0.28"/><stop offset="100%" stop-color="#FEF08A" stop-opacity="0"/></radialGradient><linearGradient id="t315o3_glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
+  <ellipse cx="100" cy="144" rx="52" ry="7" fill="#2B2520" opacity="0.14"/>
+  <circle cx="100" cy="48" r="46" fill="url(#t315o3_glow)"/>
+  <polygon points="84,132 116,132 122,142 78,142" fill="url(#t315o3_pole)" stroke="#332922" stroke-width="2.3"/>
+  <rect x="94" y="68" width="12" height="66" rx="3" fill="url(#t315o3_pole)" stroke="#332922" stroke-width="2.3"/>
+  <rect x="88" y="64" width="24" height="8" rx="3" fill="#475569" stroke="#332922" stroke-width="2"/>
+  <polygon points="82,36 118,36 112,66 88,66" fill="url(#t315o3_glass)" stroke="#332922" stroke-width="2.4"/>
+  <line x1="94" y1="36" x2="96" y2="66" stroke="#332922" stroke-width="1.8"/>
+  <line x1="106" y1="36" x2="104" y2="66" stroke="#332922" stroke-width="1.8"/>
+  <circle cx="100" cy="50" r="7" fill="#FFFFFF" opacity="0.9"/>
+  <polygon points="74,36 126,36 108,20 92,20" fill="url(#t315o3_pole)" stroke="#332922" stroke-width="2.3"/>
+  <circle cx="100" cy="17" r="4.5" fill="#475569" stroke="#332922" stroke-width="1.8"/>
+  <path d="M 60 50 L 70 50 M 130 50 L 140 50 M 68 28 L 76 34 M 132 28 L 124 34" stroke="#F59E0B" stroke-width="2.8" opacity="0.85"/>
+  <path d="M 154.0 57.2 L 155.4 60.6 L 158.8 62.0 L 155.4 63.4 L 154.0 66.8 L 152.6 63.4 L 149.2 62.0 L 152.6 60.6 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.9"/>
+</svg>

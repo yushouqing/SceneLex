@@ -1,3 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="24" width="84" height="52" rx="6" fill="#FACC15" stroke="#1E293B" stroke-width="2.2"/>
-  <text x="70" y="58" font-size="18" font-weight="900" fill="#78350F" text-anchor="middle">10:00</text>
-  <g><circle cx="166" cy="52" r="16" fill="#16A34A" stroke="#1E293B" stroke-width="2.2"/><path d="M158.8,52.32 L164.4,57.76 L173.68,46.88" fill="none" stroke="#FFFFFF" stroke-width="3.4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-1-a1-bt-ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+    <linearGradient id="t12-1-a1-bt-scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#7DD3FC"/></linearGradient>
+    <linearGradient id="t12-1-a1-bt-tk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="t12-1-a1-bt-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="92" rx="86" ry="7" fill="#2B2520" opacity="0.14"/>
+    <rect x="52" y="14" width="60" height="74" rx="10" fill="url(#t12-1-a1-bt-ph)" stroke="#332922" stroke-width="2.1"/>
+    <rect x="58" y="22" width="48" height="56" rx="5" fill="url(#t12-1-a1-bt-scr)" stroke="#332922" stroke-width="1.4"/>
+    <circle cx="82" cy="40" r="12" fill="#FFFFFF" stroke="#332922" stroke-width="1.7"/>
+    <line x1="82" y1="40" x2="82" y2="33" stroke="#332922" stroke-width="1.8"/>
+    <line x1="82" y1="40" x2="88" y2="43" stroke="#E11D48" stroke-width="1.8"/>
+    <rect x="65" y="58" width="34" height="12" rx="4" fill="#10B981" stroke="#332922" stroke-width="1.5"/>
+    <path d="M77 64 L81 67 L88 60" stroke="#FFFFFF" stroke-width="2.1" fill="none"/>
+    <path d="M22 66 Q38 60 52 60 L58 66 Q58 76 46 80 L24 84 Z" fill="url(#t12-1-a1-bt-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M126 68 L98 54 Q93 52 96 58 L112 72 L134 86 L146 74 Z" fill="url(#t12-1-a1-bt-skin)" stroke="#332922" stroke-width="1.9"/>
+    <circle cx="94" cy="54" r="9" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.8"/>
+    <path d="M114 34 Q134 20 152 30" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+    <polygon points="150,25 157,33 147,33" fill="#F59E0B"/>
+    <g transform="rotate(9 174 52)">
+      <path d="M148 36 H202 V46 A6 6 0 0 0 202 58 V70 H148 V58 A6 6 0 0 0 148 46 Z" fill="url(#t12-1-a1-bt-tk)" stroke="#332922" stroke-width="2"/>
+      <line x1="186" y1="39" x2="186" y2="67" stroke="#332922" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="167" y="57" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#332922" text-anchor="middle">10:00</text>
+    </g>
+  
+  </g>
+</svg>

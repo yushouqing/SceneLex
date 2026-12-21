@@ -1,7 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="80" r="24" fill="#2563EB" stroke="#1E293B" stroke-width="2.6"/>
-  <text x="48" y="88" font-size="22" font-weight="900" fill="#FFFFFF" text-anchor="middle">A</text>
-  <path d="M80 70 H116 M120 90 H84" stroke="#16A34A" stroke-width="5"/>
-  <polygon points="124,70 112,62 112,78" fill="#16A34A"/>
-  <polygon points="76,90 88,82 88,98" fill="#16A34A"/>
-  <circle cx="152" cy="80" r="24" fill="#EF4444" stroke="#1E293B" stroke-width="2.6"/>
-  <text x="152" y="88" font-size="22" font-weight="900" fill="#FFFFFF" text-anchor="middle">B</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-2-o4-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-2-o4-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-2-o4-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <radialGradient id="t8-2-o4-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="100" cy="138" rx="74" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- transit map plaque base -->
+  <rect x="18" y="20" width="164" height="114" rx="16" fill="url(#t8-2-o4-cream)" stroke="#332922" stroke-width="2.3"/>
+  <!-- Line A (blue horizontal) -->
+  <path d="M26 56 H174" stroke="#3B82F6" stroke-width="10"/>
+  <path d="M26 56 H174" stroke="#332922" stroke-width="10" opacity="0.14"/>
+  <!-- Line B (coral sweeping vertical/diagonal) -->
+  <path d="M126 28 Q126 98 172 104 H28" fill="none" stroke="#EF5A47" stroke-width="10"/>
+  <!-- transfer interchange hub circle -->
+  <circle cx="100" cy="80" r="24" fill="#FFFFFF" stroke="#332922" stroke-width="3.2"/>
+  <circle cx="100" cy="80" r="19" fill="url(#t8-2-o4-glowYellow)"/>
+  <!-- curved interchange swap arrows inside hub -->
+  <path d="M89 75 A12 12 0 0 1 111 75" fill="none" stroke="#3B82F6" stroke-width="3.8"/>
+  <polygon points="114,76 107,71 108,80" fill="url(#t8-2-o4-blue)"/>
+  <path d="M111 85 A12 12 0 0 1 89 85" fill="none" stroke="#EF5A47" stroke-width="3.8"/>
+  <polygon points="86,84 93,89 92,80" fill="url(#t8-2-o4-coral)"/>
+  <!-- route badges A and B -->
+  <circle cx="48" cy="56" r="14" fill="url(#t8-2-o4-blue)" stroke="#332922" stroke-width="2"/>
+  <text x="48" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">A</text>
+  <circle cx="150" cy="104" r="14" fill="url(#t8-2-o4-coral)" stroke="#332922" stroke-width="2"/>
+  <text x="150" y="109" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">B</text>
+  <!-- dotted connection walkway between lines -->
+  <line x1="100" y1="56" x2="100" y2="104" stroke="#332922" stroke-width="2.5" stroke-dasharray="3 4" opacity="0.5"/>
+</svg>

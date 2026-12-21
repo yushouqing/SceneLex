@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="130" rx="52" ry="12" fill="#0F172A" opacity="0.1"/>
-  <path d="M52 104 Q52 60 100 60 Q148 60 148 104 Q148 134 100 134 Q52 134 52 104 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t2-1-o1-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.94"/><stop offset="66%" stop-color="#F7EBDA" stop-opacity="0.48"/><stop offset="100%" stop-color="#F7EBDA" stop-opacity="0"/></radialGradient><linearGradient id="t2-1-o1-babyBlue" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#E8F7FF"/><stop offset="52%" stop-color="#B5E4FC"/><stop offset="100%" stop-color="#79B6DB"/></linearGradient><linearGradient id="t2-1-o1-skinLt" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFF2E2"/><stop offset="52%" stop-color="#F8CCA4"/><stop offset="100%" stop-color="#D79E70"/></linearGradient><linearGradient id="t2-1-o1-blush" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFD6DD"/><stop offset="52%" stop-color="#FDA4AF"/><stop offset="100%" stop-color="#D96D7E"/></linearGradient><linearGradient id="t2-1-o1-rose" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FF9EB0"/><stop offset="52%" stop-color="#F04765"/><stop offset="100%" stop-color="#B51F3B"/></linearGradient><linearGradient id="t2-1-o1-lemon" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFAD1"/><stop offset="52%" stop-color="#FDE047"/><stop offset="100%" stop-color="#D6A40A"/></linearGradient></defs><ellipse cx="100" cy="78" rx="88" ry="62" fill="url(#t2-1-o1-aura)"/><ellipse cx="100" cy="130" rx="52" ry="12" fill="#2B2520" opacity="0.14"/>
+  <path d="M52 104 Q52 60 100 60 Q148 60 148 104 Q148 134 100 134 Q52 134 52 104 Z" fill="url(#t2-1-o1-babyBlue)" stroke="#332922" stroke-width="2.8"/>
   <path d="M60 92 Q100 110 140 92" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
   <path d="M62 114 Q100 128 138 114" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
-  <circle cx="100" cy="56" r="24" fill="#FED7AA" stroke="#1E293B" stroke-width="2.6"/>
+  <circle cx="100" cy="56" r="24" fill="url(#t2-1-o1-skinLt)" stroke="#332922" stroke-width="2.6"/>
   <path d="M92 34 Q98 22 106 32 Q110 26 112 36" fill="none" stroke="#92400E" stroke-width="2.4"/>
-  <path d="M88 56 Q92 52 96 56" fill="none" stroke="#1E293B" stroke-width="2.2"/>
-  <path d="M104 56 Q108 52 112 56" fill="none" stroke="#1E293B" stroke-width="2.2"/>
-  <circle cx="85" cy="62" r="4" fill="#FDA4AF" opacity="0.7"/>
-  <circle cx="115" cy="62" r="4" fill="#FDA4AF" opacity="0.7"/>
-  <circle cx="100" cy="66" r="6" fill="#F43F5E" stroke="#1E293B" stroke-width="2"/>
-  <circle cx="100" cy="66" r="2.5" fill="#FDE047"/>
+  <path d="M88 56 Q92 52 96 56" fill="none" stroke="#332922" stroke-width="2.2"/>
+  <path d="M104 56 Q108 52 112 56" fill="none" stroke="#332922" stroke-width="2.2"/>
+  <circle cx="85" cy="62" r="4" fill="url(#t2-1-o1-blush)" opacity="0.7"/>
+  <circle cx="115" cy="62" r="4" fill="url(#t2-1-o1-blush)" opacity="0.7"/>
+  <circle cx="100" cy="66" r="6" fill="url(#t2-1-o1-rose)" stroke="#332922" stroke-width="2"/>
+  <circle cx="100" cy="66" r="2.5" fill="url(#t2-1-o1-lemon)"/>
   <path d="M92 66 Q92 78 100 78 Q108 78 108 66" fill="none" stroke="#38BDF8" stroke-width="2.2"/></svg>

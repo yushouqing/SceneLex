@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="94" y="68" width="12" height="72" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.2"/>
-  <ellipse cx="100" cy="38" rx="8" ry="26" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
-  <ellipse cx="74" cy="80" rx="26" ry="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" transform="rotate(-30 74 80)"/>
-  <ellipse cx="126" cy="80" rx="26" ry="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" transform="rotate(30 126 80)"/>
-  <circle cx="100" cy="66" r="10" fill="#0EA5E9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1117o3_tower" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient><linearGradient id="t1117o3_grass" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#15803D"/></linearGradient></defs>
+  <ellipse cx="100" cy="144" rx="42" ry="7" fill="#2B2520" opacity="0.15"/>
+   <path d="M24 118 Q54 106 86 118 T152 114" fill="none" stroke="#BAE6FD" stroke-width="2.4" stroke-dasharray="6 5"/>
+   <path d="M22 44 Q42 36 58 46 M142 36 Q164 28 182 38" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
+   <ellipse cx="100" cy="138" rx="44" ry="8" fill="url(#t1117o3_grass)" stroke="#332922" stroke-width="1.8"/>
+   <path d="M93 138 L97 64 H103 L107 138 Z" fill="url(#t1117o3_tower)" stroke="#332922" stroke-width="2"/>
+   <rect x="86" y="134" width="28" height="8" rx="3" fill="#CBD5E1" stroke="#332922" stroke-width="1.6"/>
+   <g transform="translate(100 62)">
+     <path d="M0 0 C-10 -24 -8 -48 -2 -52 C4 -48 8 -22 4 0 Z" fill="url(#t1117o3_tower)" stroke="#332922" stroke-width="1.8"/>
+     <path d="M0 0 C22 14 44 26 44 32 C38 36 16 22 0 6 Z" fill="url(#t1117o3_tower)" stroke="#332922" stroke-width="1.8"/>
+     <path d="M0 0 C-22 14 -44 26 -44 32 C-38 36 -16 22 0 6 Z" fill="url(#t1117o3_tower)" stroke="#332922" stroke-width="1.8"/>
+     <circle cx="0" cy="0" r="8" fill="#FFFFFF" stroke="#332922" stroke-width="1.9"/>
+     <circle cx="0" cy="0" r="3" fill="#38BDF8"/>
+   </g>
+</svg>

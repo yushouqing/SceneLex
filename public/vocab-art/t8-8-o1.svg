@@ -1,5 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="54" fill="none" stroke="#1E293B" stroke-width="14"/>
-  <circle cx="100" cy="80" r="16" fill="#334155"/>
-  <line x1="48" y1="80" x2="84" y2="80" stroke="#334155" stroke-width="10"/>
-  <line x1="116" y1="80" x2="152" y2="80" stroke="#334155" stroke-width="10"/>
-  <line x1="100" y1="96" x2="100" y2="132" stroke="#334155" stroke-width="10"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-8-o1-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+  <linearGradient id="t8-8-o1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-8-o1-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-8-o1-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-8-o1-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <radialGradient id="t8-8-o1-glowAmber" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.95"/><stop offset="50%" stop-color="#F97316" stop-opacity="0.5"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="78" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- car cockpit windshield framing sky & road outside -->
+  <rect x="14" y="16" width="172" height="118" rx="18" fill="url(#t8-8-o1-dark)" stroke="#332922" stroke-width="2.4"/>
+  <path d="M26 28 H174 L164 78 H36 Z" fill="url(#t8-8-o1-sky)" stroke="#332922" stroke-width="1.6"/>
+  <polygon points="64,78 136,78 110,50 90,50" fill="url(#t8-8-o1-slate)" opacity="0.6"/>
+  <!-- muted curved interior dashboard behind wheel -->
+  <path d="M18 82 Q100 56 182 82 V126 Q182 132 174 132 H26 Q18 132 18 126 Z" fill="url(#t8-8-o1-slate)" stroke="#332922" stroke-width="2"/>
+  <circle cx="100" cy="84" r="18" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+  <!-- soft highlight glow halo around STEERING WHEEL -->
+  <circle cx="100" cy="96" r="40" fill="url(#t8-8-o1-glowAmber)" opacity="0.45"/>
+  <!-- prominent sculpted highlighted steering wheel -->
+  <circle cx="100" cy="96" r="34" fill="none" stroke="#332922" stroke-width="13"/>
+  <circle cx="100" cy="96" r="34" fill="none" stroke="#EF5A47" stroke-width="8.5"/>
+  <!-- 3 wheel spokes & center horn pad -->
+  <path d="M68 94 H132 M100 96 V128" stroke="#F5B223" stroke-width="9"/>
+  <path d="M68 94 H132 M100 96 V128" stroke="#332922" stroke-width="2"/>
+  <circle cx="100" cy="96" r="12" fill="url(#t8-8-o1-cream)" stroke="#332922" stroke-width="2"/>
+  <circle cx="100" cy="96" r="4" fill="url(#t8-8-o1-coral)"/>
+  <path d="M76 74 A26 26 0 0 1 118 69" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.55"/>
+</svg>

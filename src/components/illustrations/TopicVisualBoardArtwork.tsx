@@ -134,6 +134,7 @@ export function TopicVisualBoardArtwork({
   const stageUid = `topic-${codeKey}`;
   const clayObjFilter = getClayObjectFilterUrl(stageUid);
   const clayEnvUrl = getClayEnvBackdropUrl(environment);
+  const aoShadowId = `clay-ao-${stageUid}`;
 
   const bgShiftX = Number((parallax.x * -5).toFixed(2));
   const bgShiftY = Number((parallax.y * -3).toFixed(2));
@@ -144,6 +145,13 @@ export function TopicVisualBoardArtwork({
 
   return (
     <ClayDioramaStage uid={stageUid} accentColor={accentColor} darkEnv={darkEnv}>
+      <defs>
+        <radialGradient id={aoShadowId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={darkEnv ? '#020617' : '#2B1F16'} stopOpacity={darkEnv ? 0.56 : 0.28} />
+          <stop offset="58%" stopColor={darkEnv ? '#020617' : '#3B281B'} stopOpacity={darkEnv ? 0.24 : 0.12} />
+          <stop offset="100%" stopColor={darkEnv ? '#020617' : '#3B281B'} stopOpacity="0" />
+        </radialGradient>
+      </defs>
       {/* Layer 0: Pixar 3D Clay photographic environment backdrop (or vector fallback) */}
       <g
         style={{
@@ -161,14 +169,14 @@ export function TopicVisualBoardArtwork({
               height="726"
               preserveAspectRatio="xMidYMid slice"
             />
-            {/* Gentle readability veil so interactive vocabulary objects pop crisply */}
+            {/* Gentle readability veil preserving crisp 3D clay backdrop richness */}
             <rect
               x="14"
               y="10"
               width="1172"
               height="568"
               fill={darkEnv ? '#0B1120' : '#FAF8F4'}
-              fillOpacity={darkEnv ? 0.14 : 0.16}
+              fillOpacity={darkEnv ? 0.1 : 0.09}
             />
           </>
         ) : (
@@ -204,12 +212,12 @@ export function TopicVisualBoardArtwork({
         const isRevealed = revealedIds ? revealedIds.has(hotspotId) : false;
         const cx = Number((slot.x + slot.w / 2).toFixed(2));
         const cy = Number((slot.y + slot.h / 2).toFixed(2));
-        const groundY = Number((slot.y + slot.h - 18).toFixed(2));
+        const groundY = Number((slot.y + slot.h - 20).toFixed(2));
         const scale = slot.depthScale;
-        const drawW = Number((200 * scale).toFixed(2));
-        const drawH = Number((160 * scale).toFixed(2));
+        const drawW = Number((216 * scale).toFixed(2));
+        const drawH = Number((172 * scale).toFixed(2));
         const artX = Number((cx - drawW / 2).toFixed(2));
-        const artY = Number((cy - drawH / 2 - 4).toFixed(2));
+        const artY = Number((cy - drawH / 2 - 2).toFixed(2));
         const sx = slot.layer === 'front' ? frontShiftX : midShiftX;
         const sy = slot.layer === 'front' ? frontShiftY : midShiftY;
 
@@ -233,22 +241,13 @@ export function TopicVisualBoardArtwork({
               />
             )}
 
-            {/* Sculpted soft clay miniature pedestal & double-layer warm contact shadow */}
+            {/* Soft radial ambient occlusion contact shadow grounding object onto 3D backdrop */}
             <ellipse
               cx={cx}
-              cy={Number((groundY + 3).toFixed(2))}
-              rx={Number((78 * scale).toFixed(2))}
-              ry={Number((15 * scale).toFixed(2))}
-              fill={darkEnv ? '#020617' : '#3B281B'}
-              fillOpacity={darkEnv ? 0.45 : 0.15}
-            />
-            <ellipse
-              cx={cx}
-              cy={groundY}
-              rx={Number((56 * scale).toFixed(2))}
-              ry={Number((9 * scale).toFixed(2))}
-              fill={darkEnv ? '#1E293B' : '#FFFDF8'}
-              fillOpacity={darkEnv ? 0.35 : 0.48}
+              cy={Number((groundY + 4).toFixed(2))}
+              rx={Number((86 * scale).toFixed(2))}
+              ry={Number((17 * scale).toFixed(2))}
+              fill={`url(#${aoShadowId})`}
             />
 
             {/* Bespoke 1-to-1 literal full-color illustration matching the exact vocabulary word */}
@@ -332,10 +331,10 @@ export function TopicVisualBoardArtwork({
             >
               <image
                 href={`/vocab-art/${hotspotId}.svg`}
-                x={slot.x + 21}
-                y={slot.y + 12}
-                width="224"
-                height="104"
+                x={slot.x + 15}
+                y={slot.y + 10}
+                width="236"
+                height="110"
                 preserveAspectRatio="xMidYMid meet"
               />
             </g>

@@ -1,2 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M100 18 C72 18 52 40 52 68 C52 104 100 142 100 142 C100 142 148 104 148 68 C148 40 128 18 100 18 Z" fill="#2563EB" stroke="#1E293B" stroke-width="3"/>
-  <circle cx="100" cy="68" r="20" fill="#FACC15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-5-o4-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-5-o4-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-5-o4-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-5-o4-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-5-o4-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-5-o4-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D99B66"/><stop offset="100%" stop-color="#9C6034"/></linearGradient>
+  <radialGradient id="t8-5-o4-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <g transform="translate(40,28) scale(0.6)">
+    <path d="M-20 6 Q-25 6 -25 0 Q-25 -6 -17 -6 Q-14 -14 -4 -13 Q4 -18 13 -11 Q23 -10 23 -2 Q25 6 17 6 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.5" opacity="0.9"/>
+  </g>
+  <ellipse cx="100" cy="138" rx="76" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- lush town square plaza -->
+  <ellipse cx="100" cy="128" rx="76" ry="12" fill="url(#t8-5-o4-grass)" stroke="#332922" stroke-width="1.8"/>
+  <path d="M62 128 L76 118 H124 L138 128 Z" fill="url(#t8-5-o4-cream)" stroke="#332922" stroke-width="1.6"/>
+  <g transform="translate(46,112) scale(0.85)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-5-o4-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-5-o4-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <g transform="translate(156,114) scale(0.8)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-5-o4-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-5-o4-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <!-- iconic clock tower monument landmark -->
+  <rect x="78" y="48" width="44" height="76" rx="5" fill="url(#t8-5-o4-cream)" stroke="#332922" stroke-width="2.2"/>
+  <polygon points="72,50 100,18 128,50" fill="url(#t8-5-o4-coral)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="92" y="96" width="16" height="28" rx="4" fill="url(#t8-5-o4-wood)" stroke="#332922" stroke-width="1.7"/>
+  <!-- gleaming tower clock face -->
+  <circle cx="100" cy="68" r="14" fill="#FFFFFF" stroke="#332922" stroke-width="2"/>
+  <line x1="100" y1="68" x2="100" y2="59" stroke="#332922" stroke-width="2.2"/>
+  <line x1="100" y1="68" x2="107" y2="71" stroke="#EF5A47" stroke-width="2"/>
+  <!-- bold floating coral map-pin flagging it as a landmark -->
+  <circle cx="146" cy="44" r="14" fill="url(#t8-5-o4-glowYellow)" opacity="0.7"/>
+  <path d="M134 38 Q134 24 146 24 Q158 24 158 38 Q158 48 146 60 Q134 48 134 38 Z" fill="url(#t8-5-o4-amber)" stroke="#332922" stroke-width="2"/>
+  <circle cx="146" cy="37" r="4.5" fill="#FFFFFF"/>
+</svg>

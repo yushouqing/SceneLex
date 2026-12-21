@@ -1,3 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="108" width="160" height="28" rx="8" fill="#22C55E"/>
-  <rect x="90" y="76" width="20" height="44" fill="#92400E"/>
-  <circle cx="100" cy="56" r="42" fill="#16A34A" stroke="#1E293B" stroke-width="2.8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-2-o7-lt-lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#16A34A"/></linearGradient>
+    <linearGradient id="t12-2-o7-lt-can1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+    <linearGradient id="t12-2-o7-lt-can2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#22C55E"/></linearGradient>
+    <linearGradient id="t12-2-o7-lt-bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A47148"/><stop offset="100%" stop-color="#6F4518"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="38" cy="34" r="15" fill="#FDE047" stroke="#F59E0B" stroke-width="1.8"/>
+    <path d="M58 44 L80 56 M48 54 L60 72" stroke="#FDE047" stroke-width="2.6" opacity="0.7"/>
+    <path d="M16 130 Q62 104 116 108 Q164 112 186 128 L186 142 L16 142 Z" fill="url(#t12-2-o7-lt-lawn)" stroke="#332922" stroke-width="2"/>
+    <ellipse cx="110" cy="126" rx="52" ry="11" fill="#14532D" opacity="0.28"/>
+    <path d="M98 76 L94 122 Q104 126 116 122 L112 76 Z" fill="url(#t12-2-o7-lt-bark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="76" cy="70" r="24" fill="url(#t12-2-o7-lt-can1)" stroke="#332922" stroke-width="2"/>
+    <circle cx="136" cy="70" r="24" fill="url(#t12-2-o7-lt-can1)" stroke="#332922" stroke-width="2"/>
+    <circle cx="106" cy="48" r="28" fill="url(#t12-2-o7-lt-can2)" stroke="#332922" stroke-width="2"/>
+    <circle cx="94" cy="64" r="20" fill="#4ADE80" opacity="0.8"/>
+    <circle cx="120" cy="62" r="19" fill="#22C55E" opacity="0.7"/>
+    <path d="M84 36 Q102 22 122 32" stroke="#DCFCE7" stroke-width="3.5" opacity="0.65" fill="none"/>
+    <circle cx="46" cy="126" r="4" fill="#FFFFFF" stroke="#332922" stroke-width="1"/>
+    <circle cx="46" cy="126" r="1.5" fill="#FACC15"/>
+    <circle cx="164" cy="128" r="3.8" fill="#FFFFFF" stroke="#332922" stroke-width="1"/>
+    <circle cx="164" cy="128" r="1.4" fill="#FACC15"/>
+  
+  </g>
+</svg>

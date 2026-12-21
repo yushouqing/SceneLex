@@ -1,3 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="34" r="22" fill="#FDE047"/>
-  <path d="M156 80 Q112 52 146 22 Q188 46 156 80 Z" fill="#22C55E" stroke="#1E293B" stroke-width="2.2"/>
-  <path d="M90 38 H122" stroke="#F59E0B" stroke-width="5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><radialGradient id="t1111a2_sun" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="55%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></radialGradient><linearGradient id="t1111a2_ray" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.55"/><stop offset="100%" stop-color="#FEF08A" stop-opacity="0.04"/></linearGradient><linearGradient id="t1111a2_leaf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#15803D"/></linearGradient></defs>
+  <polygon points="46,24 148,14 178,76 82,78" fill="url(#t1111a2_ray)"/>
+   <circle cx="44" cy="28" r="18" fill="url(#t1111a2_sun)" stroke="#332922" stroke-width="1.8"/>
+   <path d="M68 38 L108 54 M62 48 L96 66" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="4 3"/>
+   <ellipse cx="134" cy="92" rx="42" ry="6" fill="#2B2520" opacity="0.14"/>
+   <ellipse cx="134" cy="88" rx="46" ry="8" fill="#78350F" stroke="#332922" stroke-width="1.8"/>
+   <path d="M134 86 V42" stroke="#15803D" stroke-width="6"/>
+   <path d="M134 62 C98 62 84 40 108 30 C122 38 132 50 134 62 Z" fill="url(#t1111a2_leaf)" stroke="#332922" stroke-width="1.9"/>
+   <path d="M134 56 C168 56 184 34 160 24 C146 32 136 44 134 56 Z" fill="url(#t1111a2_leaf)" stroke="#332922" stroke-width="1.9"/>
+   <path d="M134 42 C122 24 136 10 144 26 Z" fill="#4ADE80" stroke="#332922" stroke-width="1.7"/>
+   <path d="M110 37 Q110 40.3 115 42 Q110 43.7 110 47 Q110 43.7 105 42 Q110 40.3 110 37 Z" fill="#FEF08A" opacity="1"/><path d="M154 33.5 Q154 36.47 158.5 38 Q154 39.53 154 42.5 Q154 39.53 149.5 38 Q154 36.47 154 33.5 Z" fill="#FEF08A" opacity="1"/><path d="M136 18 Q136 20.64 140 22 Q136 23.36 136 26 Q136 23.36 132 22 Q136 20.64 136 18 Z" fill="#FFFFFF" opacity="1"/>
+</svg>

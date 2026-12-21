@@ -1,4 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M34 86 L58 54 H142 L166 86 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2.6"/>
-  <circle cx="80" cy="72" r="9" fill="#FED7AA"/><circle cx="106" cy="72" r="9" fill="#FED7AA"/><circle cx="128" cy="72" r="9" fill="#FED7AA"/>
-  <rect x="26" y="84" width="148" height="32" rx="10" fill="#2563EB" stroke="#1E293B" stroke-width="2.8"/>
-  <circle cx="58" cy="118" r="14" fill="#1E293B"/><circle cx="142" cy="118" r="14" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-1-o6-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-1-o6-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-1-o6-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-1-o6-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-1-o6-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-1-o6-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0C2"/><stop offset="100%" stop-color="#F0B68A"/></linearGradient>
+</defs>
+
+  <g transform="translate(42,26) scale(0.65)">
+    <path d="M-20 6 Q-25 6 -25 0 Q-25 -6 -17 -6 Q-14 -14 -4 -13 Q4 -18 13 -11 Q23 -10 23 -2 Q25 6 17 6 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.5" opacity="0.9"/>
+  </g>
+  <g transform="translate(156,28) scale(0.55)">
+    <path d="M-20 6 Q-25 6 -25 0 Q-25 -6 -17 -6 Q-14 -14 -4 -13 Q4 -18 13 -11 Q23 -10 23 -2 Q25 6 17 6 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.5" opacity="0.9"/>
+  </g>
+  <ellipse cx="100" cy="134" rx="78" ry="9" fill="#2B2520" opacity="0.14"/>
+  <!-- carpool SUV carrying 3 smiling friends -->
+  <path d="M22 108 L24 85 Q26 79 34 77 L46 53 Q52 46 68 46 H132 Q145 46 154 62 L166 77 Q178 79 180 90 V108 Q180 115 172 115 H30 Q22 115 22 108 Z" fill="url(#t8-1-o6-teal)" stroke="#332922" stroke-width="2.2"/>
+  <path d="M52 54 Q57 50 70 50 H130 Q139 50 146 63 L152 75 H42 Z" fill="url(#t8-1-o6-glass)" stroke="#332922" stroke-width="1.8"/>
+  <!-- 3 smiling riders visible inside windows -->
+  <g transform="translate(65,67)">
+    <circle cx="0" cy="-2" r="8.5" fill="url(#t8-1-o6-skin)" stroke="#332922" stroke-width="1.6"/>
+    <path d="M-8 -4 Q-8 -12 0 -12 Q8 -12 8 -4 Z" fill="#5C3A21" stroke="#332922" stroke-width="1.3"/>
+    <circle cx="-2.8" cy="-2" r="1.2" fill="#332922"/><circle cx="2.8" cy="-2" r="1.2" fill="#332922"/>
+    <path d="M-2.5 2 Q0 4.5 2.5 2" fill="none" stroke="#332922" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(97,67)">
+    <circle cx="0" cy="-2" r="8.5" fill="url(#t8-1-o6-skin)" stroke="#332922" stroke-width="1.6"/>
+    <path d="M-8 -4 Q-8 -12 0 -12 Q8 -12 8 -4 Z" fill="#D97706" stroke="#332922" stroke-width="1.3"/>
+    <circle cx="-2.8" cy="-2" r="1.2" fill="#332922"/><circle cx="2.8" cy="-2" r="1.2" fill="#332922"/>
+    <path d="M-2.5 2 Q0 4.5 2.5 2" fill="none" stroke="#332922" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(129,67)">
+    <circle cx="0" cy="-2" r="8.5" fill="url(#t8-1-o6-skin)" stroke="#332922" stroke-width="1.6"/>
+    <path d="M-8 -4 Q-8 -12 0 -12 Q8 -12 8 -4 Z" fill="#334155" stroke="#332922" stroke-width="1.3"/>
+    <circle cx="-2.8" cy="-2" r="1.2" fill="#332922"/><circle cx="2.8" cy="-2" r="1.2" fill="#332922"/>
+    <path d="M-2.5 2 Q0 4.5 2.5 2" fill="none" stroke="#332922" stroke-width="1.3"/>
+  </g>
+  <!-- window pillars -->
+  <line x1="81" y1="50" x2="81" y2="75" stroke="#332922" stroke-width="3"/>
+  <line x1="113" y1="50" x2="113" y2="75" stroke="#332922" stroke-width="3"/>
+  <!-- body sheen & lights -->
+  <path d="M36 86 H158" stroke="#FFFFFF" stroke-width="2.6" opacity="0.4"/>
+  <rect x="166" y="87" width="12" height="8" rx="3" fill="#FEF08A" stroke="#332922" stroke-width="1.5"/>
+  <rect x="24" y="87" width="10" height="7" rx="2.5" fill="#EF4444" stroke="#332922" stroke-width="1.4"/>
+  <!-- little green leaf chip signifying eco sharing -->
+  <circle cx="100" cy="30" r="11" fill="url(#t8-1-o6-mint)" stroke="#332922" stroke-width="1.7"/>
+  <text x="100" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#332922">3+</text>
+  <g>
+    <circle cx="56" cy="115" r="16" fill="url(#t8-1-o6-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="56" cy="115" r="9.9" fill="url(#t8-1-o6-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="56" cy="115" r="4.0" fill="#332922"/>
+    <path d="M47.2 106.7 A11.5 11.5 0 0 1 61.6 104.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="144" cy="115" r="16" fill="url(#t8-1-o6-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="144" cy="115" r="9.9" fill="url(#t8-1-o6-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="144" cy="115" r="4.0" fill="#332922"/>
+    <path d="M135.2 106.7 A11.5 11.5 0 0 1 149.6 104.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+</svg>

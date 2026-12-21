@@ -1,2 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><path d="M74 20 H150 Q144 62 112 62 Q80 62 74 20 Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.4"/>
-  <rect x="92" y="62" width="40" height="22" fill="#B45309"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-6-a4-pb-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="t12-6-a4-pb-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="92" rx="96" ry="7" fill="#2B2520" opacity="0.14"/>
+    <line x1="150" y1="44" x2="206" y2="44" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M178 68 V24" stroke="#10B981" stroke-width="4"/>
+    <polygon points="178,16 170,28 186,28" fill="#10B981" stroke="#332922" stroke-width="1.3"/>
+    <polygon points="196,24 198,30 205,30 200,34 202,41 196,37 190,41 192,34 187,30 194,30" fill="#FDE047" stroke="#332922" stroke-width="1.3"/>
+    <path d="M40 52 Q84 48 94 40 M122 44 Q146 54 166 56" stroke="#FB7185" stroke-width="5.5" fill="none"/>
+    <line x1="94" y1="62" x2="80" y2="86" stroke="#1E293B" stroke-width="5.5"/>
+    <line x1="106" y1="62" x2="120" y2="86" stroke="#1E293B" stroke-width="5.5"/>
+    <path d="M90 36 L112 36 L110 64 L90 64 Z" fill="url(#t12-6-a4-pb-top)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M90 38 L74 20" stroke="#E09152" stroke-width="5"/>
+    <path d="M112 38 L128 20" stroke="#E09152" stroke-width="5"/>
+    <circle cx="101" cy="22" r="9.5" fill="url(#t12-6-a4-pb-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M92 20 Q101 8 110 20" fill="#78350F"/>
+    <circle cx="178" cy="14" r="2.2" fill="#FDE047"/>
+  
+  </g>
+</svg>

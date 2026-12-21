@@ -1,2 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="64" width="156" height="24" rx="4" fill="#92400E"/>
-  <path d="M112,10 L115.92,20.08 L126,24 L115.92,27.92 L112,38 L108.08,27.92 L98,24 L108.08,20.08 Z" fill="#FACC15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-7-a3-cs-seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+    <linearGradient id="t12-7-a3-cs-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="14" y="68" width="196" height="12" rx="3" fill="url(#t12-7-a3-cs-seat)" stroke="#332922" stroke-width="1.8"/>
+    <rect x="14" y="84" width="196" height="12" rx="3" fill="#64748B" stroke="#332922" stroke-width="1.8"/>
+    <path d="M40 20 Q60 6 80 20 M144 20 Q164 6 184 20" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="4 3" fill="none"/>
+    <rect x="26" y="42" width="28" height="28" rx="6" fill="#FB7185" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="40" cy="30" r="8.5" fill="url(#t12-7-a3-cs-skin)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M28 46 L18 28" stroke="#E09152" stroke-width="4.5"/>
+    <rect x="74" y="42" width="28" height="28" rx="6" fill="#38BDF8" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="88" cy="30" r="8.5" fill="url(#t12-7-a3-cs-skin)" stroke="#332922" stroke-width="1.8"/>
+    <rect x="66" y="12" width="58" height="10" rx="3" fill="#FDE047" stroke="#332922" stroke-width="1.6"/>
+    <rect x="122" y="42" width="28" height="28" rx="6" fill="#4ADE80" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="136" cy="30" r="8.5" fill="url(#t12-7-a3-cs-skin)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M148 46 L156 26" stroke="#E09152" stroke-width="4.5"/>
+    <rect x="168" y="42" width="28" height="28" rx="6" fill="#A78BFA" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="182" cy="30" r="8.5" fill="url(#t12-7-a3-cs-skin)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M192 42 L198 16 Q204 16 204 28 V46 Z" fill="#FDE047" stroke="#332922" stroke-width="1.6"/>
+  
+  </g>
+</svg>

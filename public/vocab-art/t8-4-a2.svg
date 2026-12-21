@@ -1,3 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><polygon points="56,14 96,52 56,90 16,52" fill="#F97316" stroke="#1E293B" stroke-width="2.4"/>
-  <path d="M118 76 Q142 36 184 36" fill="none" stroke="#16A34A" stroke-width="6"/>
-  <polygon points="196,36 178,24 178,48" fill="#16A34A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-4-a2-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-4-a2-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-4-a2-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-4-a2-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-4-a2-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="55%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+</defs>
+
+  <rect x="6" y="6" width="212" height="92" rx="14" fill="url(#t8-4-a2-grass)" stroke="#332922" stroke-width="1.6"/>
+  <!-- main horizontal road blocked ahead -->
+  <ellipse cx="112" cy="96" rx="98" ry="5" fill="#2B2520" opacity="0.14"/>
+  <rect x="6" y="20" width="212" height="28" fill="url(#t8-4-a2-asphalt)" stroke="#332922" stroke-width="1.8"/>
+  <!-- curving orange detour bypass -->
+  <path d="M22 34 Q112 96 202 34" fill="none" stroke="#475569" stroke-width="24"/>
+  <!-- striped roadblock barricade -->
+  <rect x="116" y="18" width="44" height="24" rx="3" fill="url(#t8-4-a2-orange)" stroke="#332922" stroke-width="1.8"/>
+  <path d="M126 18 L118 42 M140 18 L132 42 M154 18 L146 42" stroke="#FFFFFF" stroke-width="4.5"/>
+  <!-- blinking orange diamond arrow sign -->
+  <polygon points="84,12 98,26 84,40 70,26" fill="url(#t8-4-a2-orange)" stroke="#332922" stroke-width="1.8"/>
+  <path d="M79 25 L87 29 M83 31 L88 29 L87 24" fill="none" stroke="#332922" stroke-width="2.2"/>
+  <!-- teal car smoothly curving down along detour -->
+  <g>
+    <path d="M28 36 Q112 92 194 38" fill="none" stroke="#332922" stroke-width="7.2" stroke-dasharray="8 6"/>
+    <path d="M28 36 Q112 92 194 38" fill="none" stroke="#FACC15" stroke-width="4.2" stroke-dasharray="8 6"/>
+    <polygon points="195.7,36.9 190.9,47.8 183.7,37.0" fill="#FACC15" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(112,66) rotate(0) scale(0.78)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-4-a2-teal)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-4-a2-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-4-a2-teal)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+</svg>

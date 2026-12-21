@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="64" width="188" height="26" rx="10" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.2"/><path d="M34 74 Q82 60 132 76 T192 68" fill="none" stroke="#FFFFFF" stroke-width="4"/><path d="M78 24 H112 V52 L144 58 Q152 62 146 68 H76 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/><line x1="74" y1="74" x2="152" y2="74" stroke="#64748B" stroke-width="5"/><line x1="88" y1="68" x2="88" y2="74" stroke="#64748B" stroke-width="4"/><line x1="132" y1="68" x2="132" y2="74" stroke="#64748B" stroke-width="4"/><path d="M34 46 H62 M26 56 H54" stroke="#0EA5E9" stroke-width="3.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-5-a2-gi-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#7DD3FC"/></linearGradient>
+    <linearGradient id="t12-5-a2-gi-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="t12-5-a2-gi-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="84" rx="102" ry="15" fill="url(#t12-5-a2-gi-ice)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M24 84 Q68 68 92 84 Q108 92 126 84" stroke="#FFFFFF" stroke-width="3.5" fill="none"/>
+    <path d="M36 74 Q64 60 88 74" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+    <line x1="122" y1="54" x2="122" y2="82" stroke="#1E293B" stroke-width="5"/>
+    <line x1="116" y1="84" x2="132" y2="84" stroke="#475569" stroke-width="3"/>
+    <path d="M116 54 L86 46 L72 52" stroke="#1E293B" stroke-width="5" fill="none"/>
+    <path d="M112 30 L132 30 L130 56 L114 56 Z" fill="url(#t12-5-a2-gi-top)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M114 34 L90 24" stroke="#E09152" stroke-width="4.5"/>
+    <path d="M130 34 L156 26" stroke="#E09152" stroke-width="4.5"/>
+    <path d="M114 26 Q98 18 82 28" stroke="#FB7185" stroke-width="4" fill="none"/>
+    <circle cx="122" cy="18" r="8.5" fill="url(#t12-5-a2-gi-skin)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M113 15 Q122 5 131 15" fill="#78350F"/>
+  
+  </g>
+</svg>

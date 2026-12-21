@@ -1,4 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="44" y="24" width="112" height="112" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
-  <path d="M78 106 V68 A22 22 0 0 1 122 68 V100" fill="none" stroke="#1E293B" stroke-width="8"/>
-  <circle cx="100" cy="80" r="42" fill="none" stroke="#DC2626" stroke-width="9"/>
-  <line x1="70" y1="50" x2="130" y2="110" stroke="#DC2626" stroke-width="9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-4-o7-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-4-o7-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-4-o7-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-4-o7-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-4-o7-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D99B66"/><stop offset="100%" stop-color="#9C6034"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="74" ry="7" fill="#2B2520" opacity="0.14"/>
+  <!-- real mini road & curb base -->
+  <rect x="14" y="118" width="172" height="22" rx="7" fill="url(#t8-4-o7-asphalt)" stroke="#332922" stroke-width="1.8"/>
+  <line x1="26" y1="129" x2="174" y2="129" stroke="#FEF08A" stroke-width="2" stroke-dasharray="7 6"/>
+  <g transform="translate(38,102) scale(0.72)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-4-o7-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-4-o7-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <g transform="translate(162,102) scale(0.68)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-4-o7-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-4-o7-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <!-- metallic signpost -->
+  <rect x="94" y="88" width="12" height="40" rx="2.5" fill="url(#t8-4-o7-slate)" stroke="#332922" stroke-width="2"/>
+  <!-- white square sign frame -->
+  <rect x="52" y="16" width="96" height="84" rx="14" fill="url(#t8-4-o7-cream)" stroke="#332922" stroke-width="2.4"/>
+  <!-- bold U-turn arrow inside sign -->
+  <path d="M114 78 V48 A14 14 0 0 0 86 48 V66" fill="none" stroke="#332922" stroke-width="8"/>
+  <polygon points="86,78 75,60 97,60" fill="#332922"/>
+  <!-- red prohibition circle & slash -->
+  <circle cx="100" cy="58" r="34" fill="none" stroke="#EF5A47" stroke-width="8"/>
+  <line x1="76" y1="34" x2="124" y2="82" stroke="#EF5A47" stroke-width="8"/>
+  <circle cx="100" cy="58" r="38" fill="none" stroke="#332922" stroke-width="1.5"/>
+</svg>

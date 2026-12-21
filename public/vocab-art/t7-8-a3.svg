@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="56" width="50" height="24" rx="5" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
-  <rect x="148" y="56" width="50" height="24" rx="5" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
-  <rect x="86" y="34" width="52" height="26" rx="6" fill="#22C55E" stroke="#1E293B" stroke-width="2.2"/>
-  <path d="M112 62 V74" stroke="#16A34A" stroke-width="3.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="t7-8-a3_c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#2563EB"/></linearGradient><linearGradient id="t7-8-a3_cy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#EAB308"/></linearGradient>
+</defs>
+<rect x="8" y="68" width="208" height="24" rx="4" fill="#475569" stroke="#332922" stroke-width="2"/><rect x="8" y="84" width="208" height="10" rx="2" fill="#CBD5E1" stroke="#332922" stroke-width="1.8"/><rect x="18" y="54" width="46" height="24" rx="7" fill="url(#t7-8-a3_c1)" stroke="#332922" stroke-width="2.1"/><rect x="160" y="54" width="46" height="24" rx="7" fill="url(#t7-8-a3_c1)" stroke="#332922" stroke-width="2.1"/><path d="M142 30 Q114 34 110 56" fill="none" stroke="#22C55E" stroke-width="3.6" stroke-dasharray="6 4"/><polygon points="109,64 102,52 117,52" fill="#22C55E"/><rect x="92" y="18" width="48" height="24" rx="7" transform="rotate(-14 116 30)" fill="url(#t7-8-a3_cy)" stroke="#332922" stroke-width="2.2"/><rect x="104" y="22" width="20" height="14" rx="3" transform="rotate(-14 114 29)" fill="#E0F2FE"/><circle cx="114" cy="29" r="4.8" fill="#FCD5B5" stroke="#332922" stroke-width="1.2"/><line x1="72" y1="68" x2="72" y2="84" stroke="#FDE047" stroke-width="3"/><line x1="152" y1="68" x2="152" y2="84" stroke="#FDE047" stroke-width="3"/>
+</svg>

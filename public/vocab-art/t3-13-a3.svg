@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><path d="M112 12 L152 26 V54 Q152 78 112 92 Q72 78 72 54 V26 Z" fill="#16A34A" stroke="#1E293B" stroke-width="2.6"/>
-  <path d="M94 52 L106 64 L132 38" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
-  <path d="M46,24 L48.8,31.2 L56,34 L48.8,36.8 L46,44 L43.2,36.8 L36,34 L43.2,31.2 Z" fill="#38BDF8"/>
-  <path d="M178,24 L180.8,31.2 L188,34 L180.8,36.8 L178,44 L175.2,36.8 L168,34 L175.2,31.2 Z" fill="#FACC15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t313a3_shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#22C55E"/><stop offset="100%" stop-color="#15803D"/></linearGradient><linearGradient id="t313a3_spray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs>
+  <ellipse cx="112" cy="95" rx="70" ry="6.5" fill="#2B2520" opacity="0.14"/>
+  <rect x="34" y="42" width="32" height="46" rx="8" fill="#E0F2FE" stroke="#332922" stroke-width="2.2"/>
+  <path d="M 38 42 L 38 26 L 74 26 L 74 36 L 58 36 L 58 42 Z" fill="url(#t313a3_spray)" stroke="#332922" stroke-width="2.1"/>
+  <path d="M 78 30 L 108 20 M 80 32 L 112 34 M 78 34 L 106 48" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <path d="M 142 16 L 178 28 L 174 62 Q 160 82 142 90 Q 124 82 110 62 L 106 28 Z" fill="url(#t313a3_shield)" stroke="#332922" stroke-width="2.5"/>
+  <path d="M 142 24 L 170 33 L 166 59 Q 156 75 142 82 Q 128 75 118 59 L 114 33 Z" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.55"/>
+  <path d="M 127 52 L 138 64 L 159 40" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M 188.0 16.5 L 189.7 20.4 L 193.5 22.0 L 189.7 23.6 L 188.0 27.5 L 186.3 23.6 L 182.5 22.0 L 186.3 20.4 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.95"/>
+  <path d="M 100.0 69.2 L 101.4 72.6 L 104.8 74.0 L 101.4 75.4 L 100.0 78.8 L 98.6 75.4 L 95.2 74.0 L 98.6 72.6 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9"/>
+  <path d="M 184.0 67.5 L 185.3 70.7 L 188.5 72.0 L 185.3 73.3 L 184.0 76.5 L 182.7 73.3 L 179.5 72.0 L 182.7 70.7 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.9"/>
+</svg>

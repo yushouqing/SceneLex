@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="44" y="28" width="76" height="106" rx="6" fill="#F97316" stroke="#1E293B" stroke-width="2.8"/>
-  <circle cx="82" cy="82" r="24" fill="#FEF08A" stroke="#1E293B" stroke-width="2.2"/>
-  <path d="M72 86 Q82 64 92 86 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
-  <path d="M126 116 H178 Q174 136 152 136 Q130 136 126 116 Z" fill="#0EA5E9" stroke="#1E293B" stroke-width="2.4"/>
-  <path d="M132 116 Q152 94 172 116 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t313o7_front" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB923C"/><stop offset="60%" stop-color="#F97316"/><stop offset="100%" stop-color="#EA580C"/></linearGradient><linearGradient id="t313o7_side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#C2410C"/></linearGradient><linearGradient id="t313o7_top" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FED7AA"/><stop offset="100%" stop-color="#FB923C"/></linearGradient></defs>
+  <ellipse cx="100" cy="140" rx="62" ry="9" fill="#2B2520" opacity="0.14"/>
+  <rect x="48" y="34" width="76" height="100" rx="5" fill="url(#t313o7_front)" stroke="#332922" stroke-width="2.5"/>
+  <polygon points="124,34 150,24 150,122 124,134" fill="url(#t313o7_side)" stroke="#332922" stroke-width="2.4"/>
+  <polygon points="48,34 74,24 150,24 124,34" fill="url(#t313o7_top)" stroke="#332922" stroke-width="2.4"/>
+  <circle cx="86" cy="78" r="24" fill="#FEF08A" stroke="#332922" stroke-width="2.2"/>
+  <circle cx="86" cy="78" r="18" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <path d="M 86 64 C 98 68 98 86 86 92 C 74 86 74 68 86 64 Z" fill="#4ADE80" stroke="#332922" stroke-width="1.4"/>
+  <line x1="86" y1="68" x2="86" y2="88" stroke="#15803D" stroke-width="1.6"/>
+  <rect x="56" y="42" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.6"/>
+  <rect x="56" y="116" width="60" height="6" rx="3" fill="#FFFFFF" opacity="0.6"/>
+  <path d="M 118 134 Q 140 108 166 134 Z" fill="#FFFFFF" stroke="#332922" stroke-width="2"/>
+  <circle cx="136.0" cy="108.0" r="4.2" fill="#E0F2FE" fill-opacity="0.78" stroke="#38BDF8" stroke-width="1.2"/><circle cx="134.7" cy="106.7" r="1.1" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="150.0" cy="102.0" r="3.2" fill="#FFFFFF" fill-opacity="0.78" stroke="#38BDF8" stroke-width="1.1"/><circle cx="149.0" cy="101.0" r="1.0" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M 162.0 69.0 L 163.5 72.5 L 167.0 74.0 L 163.5 75.5 L 162.0 79.0 L 160.5 75.5 L 157.0 74.0 L 160.5 72.5 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.9"/>
+</svg>

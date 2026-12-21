@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="28" r="12" fill="#FFFFFF" opacity="0.8"/><circle cx="62" cy="28" r="14" fill="#FFFFFF" opacity="0.8"/><circle cx="182" cy="34" r="11" fill="#FFFFFF" opacity="0.8"/><path d="M52 54 Q88 14 112 46 Q136 14 172 54 Q142 58 112 72 Q82 58 52 54 Z" fill="#78350F" stroke="#1E293B" stroke-width="2.6"/><circle cx="112" cy="48" r="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/><polygon points="112,50 119,58 105,58" fill="#FACC15"/><path d="M36 74 Q74 84 112 80 M112 80 Q150 84 188 74" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1114a1_sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#FEF9C3"/></linearGradient><linearGradient id="t1114a1_eag" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#78350F"/><stop offset="100%" stop-color="#451A03"/></linearGradient></defs>
+  <rect x="6" y="4" width="212" height="96" rx="14" fill="url(#t1114a1_sky)" stroke="#332922" stroke-width="1.7"/>
+   <path d="M22 66 Q44 58 64 66 T104 62" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-dasharray="6 4"/>
+   <g transform="translate(66 38) rotate(-10)">
+     <path d="M-38 -12 Q-14 -16 0 -2 Q14 -16 38 -12 Q20 10 0 6 Q-20 10 -38 -12 Z" fill="url(#t1114a1_eag)" stroke="#332922" stroke-width="1.7"/>
+     <circle cx="0" cy="2" r="5" fill="#FFFFFF" stroke="#332922" stroke-width="1.2"/>
+   </g>
+   <line x1="126" y1="14" x2="126" y2="90" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+   <path d="M196 86 V48" stroke="#16A34A" stroke-width="4"/>
+   <path d="M196 48 C184 36 202 22 208 38 C204 46 199 48 196 48 Z" fill="#FB7185" stroke="#332922" stroke-width="1.5"/>
+   <g transform="translate(160 44)">
+     <ellipse cx="-8" cy="-14" rx="14" ry="5" transform="rotate(-24 -8 -14)" fill="#E0F2FE" opacity="0.85" stroke="#332922" stroke-width="1.1"/>
+     <ellipse cx="-6" cy="-8" rx="12" ry="4" transform="rotate(14 -6 -8)" fill="#E0F2FE" opacity="0.7" stroke="#332922" stroke-width="1"/>
+     <ellipse cx="0" cy="0" rx="12" ry="7" fill="#10B981" stroke="#332922" stroke-width="1.6"/>
+     <line x1="12" y1="-2" x2="30" y2="-2" stroke="#332922" stroke-width="1.8"/>
+     <circle cx="9" cy="-2" r="1.4" fill="#332922"/>
+   </g>
+</svg>

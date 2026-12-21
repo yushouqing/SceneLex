@@ -1,5 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="78" cy="34" rx="34" ry="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
-  <ellipse cx="78" cy="34" rx="12" ry="4.5" fill="#92400E"/>
-  <path d="M44 34 V126 Q78 142 112 126 V34" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M112 42 H164 V134 H112 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.4"/>
-  <line x1="112" y1="88" x2="164" y2="88" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="5 4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t313o5_roll" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient><linearGradient id="t313o5_tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D99B5E"/><stop offset="100%" stop-color="#8C5225"/></linearGradient></defs>
+  <ellipse cx="100" cy="140" rx="68" ry="9" fill="#2B2520" opacity="0.14"/>
+  <path d="M 110 38 L 110 124 Q 140 132 174 126 L 174 44 Q 140 50 110 38 Z" fill="#FFFFFF" stroke="#332922" stroke-width="2.4"/>
+  <line x1="142" y1="45" x2="142" y2="128" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <circle cx="124" cy="62" r="2.4" fill="#CBD5E1" opacity="0.8"/>
+  <circle cx="158" cy="62" r="2.4" fill="#CBD5E1" opacity="0.8"/>
+  <circle cx="124" cy="86" r="2.4" fill="#CBD5E1" opacity="0.8"/>
+  <circle cx="158" cy="86" r="2.4" fill="#CBD5E1" opacity="0.8"/>
+  <circle cx="124" cy="110" r="2.4" fill="#CBD5E1" opacity="0.8"/>
+  <circle cx="158" cy="110" r="2.4" fill="#CBD5E1" opacity="0.8"/>
+  <path d="M 42 36 L 112 36 L 112 126 Q 77 140 42 126 Z" fill="url(#t313o5_roll)" stroke="#332922" stroke-width="2.5"/>
+  <ellipse cx="77" cy="36" rx="35" ry="13" fill="#FFFFFF" stroke="#332922" stroke-width="2.4"/>
+  <ellipse cx="77" cy="36" rx="22" ry="8" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+  <ellipse cx="77" cy="36" rx="12" ry="4.8" fill="url(#t313o5_tube)" stroke="#332922" stroke-width="1.9"/>
+  <path d="M 54 50 L 54 122" stroke="#FFFFFF" stroke-width="5" opacity="0.8"/>
+  <path d="M 102 48 L 102 124" stroke="#94A3B8" stroke-width="3" opacity="0.32"/>
+  <path d="M 164.0 23.2 L 165.4 26.6 L 168.8 28.0 L 165.4 29.4 L 164.0 32.8 L 162.6 29.4 L 159.2 28.0 L 162.6 26.6 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.9"/>
+</svg>

@@ -1,2 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M100,93.2 C61.6,67.6 64.8,35.6 100,58 C135.2,35.6 138.4,67.6 100,93.2 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.2"/>
-  <path d="M40 100 Q64 134 100 128 Q136 134 160 100" fill="none" stroke="#16A34A" stroke-width="10" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="t7-10-o2_sh1" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#332922" stop-opacity="0.22"/><stop offset="70%" stop-color="#332922" stop-opacity="0.1"/><stop offset="100%" stop-color="#332922" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t7-10-o2_g2" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#93d292"/><stop offset="55%" stop-color="#69C167"/><stop offset="100%" stop-color="#529750"/></linearGradient>
+    <linearGradient id="t7-10-o2_g3" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#f69489"/><stop offset="55%" stop-color="#F26B5B"/><stop offset="100%" stop-color="#bd5347"/></linearGradient>
+    <linearGradient id="t7-10-o2_g4" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#fff7e6"/><stop offset="55%" stop-color="#FFF4DC"/><stop offset="100%" stop-color="#c7beac"/></linearGradient>
+    <linearGradient id="t7-10-o2_g5" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#ed9583"/><stop offset="55%" stop-color="#E66C53"/><stop offset="100%" stop-color="#b35441"/></linearGradient>
+    <linearGradient id="t7-10-o2_g6" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#83a9da"/><stop offset="55%" stop-color="#5388CC"/><stop offset="100%" stop-color="#416a9f"/></linearGradient>
+    <linearGradient id="t7-10-o2_g7" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#b7ddf6"/><stop offset="55%" stop-color="#9BD0F2"/><stop offset="100%" stop-color="#79a2bd"/></linearGradient>
+    <linearGradient id="t7-10-o2_g8" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#f4cfb3"/><stop offset="55%" stop-color="#F0BC96"/><stop offset="100%" stop-color="#bb9375"/></linearGradient>
+    <linearGradient id="t7-10-o2_g9" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#d6a887"/><stop offset="55%" stop-color="#C68658"/><stop offset="100%" stop-color="#9a6945"/></linearGradient>
+  </defs>
+  <ellipse cx="100" cy="80" rx="70" ry="56" fill="#E9F7EF" opacity="0.78"/>
+  <ellipse cx="100" cy="139" rx="60" ry="9" fill="url(#t7-10-o2_sh1)"/>
+  <line x1="100" y1="52" x2="100" y2="34" stroke="#48A85B" stroke-width="2.6"/>
+  <path d="M100 44 Q85 41 85 30 Q97 30 100 44 Z" fill="url(#t7-10-o2_g2)" stroke="#332922" stroke-width="1.8"/>
+  <path d="M100 38.2 C85 28.6 86.8 16.6 100 24.6 C113.2 16.6 115 28.6 100 38.2Z" fill="url(#t7-10-o2_g3)" stroke="#332922" stroke-width="2.1"/>
+  <ellipse cx="95.8" cy="24.2" rx="2.4" ry="1.4" transform="rotate(-30 95.8 24.2)" fill="#FFFFFF" opacity="0.55"/>
+  <rect x="62" y="74" width="76" height="48" rx="6" fill="url(#t7-10-o2_g4)" stroke="#332922" stroke-width="2.3"/>
+  <polygon points="50,78 100,44 150,78" fill="url(#t7-10-o2_g5)" stroke="#332922" stroke-width="2.4"/>
+  <path d="M90 122 V97 Q100 90 110 97 V122 Z" fill="url(#t7-10-o2_g6)" stroke="#332922" stroke-width="2"/>
+  <rect x="71" y="88" width="13" height="13" rx="3" fill="url(#t7-10-o2_g7)" stroke="#332922" stroke-width="1.7"/>
+  <rect x="116" y="88" width="13" height="13" rx="3" fill="url(#t7-10-o2_g7)" stroke="#332922" stroke-width="1.7"/>
+  <path d="M28 104 Q44 134 94 134 L94 122 Q56 122 44 100 Q36 93 28 104 Z" fill="url(#t7-10-o2_g8)" stroke="#332922" stroke-width="2.2"/>
+  <path d="M172 104 Q156 134 106 134 L106 122 Q144 122 156 100 Q164 93 172 104 Z" fill="url(#t7-10-o2_g9)" stroke="#332922" stroke-width="2.2"/>
+  <ellipse cx="76" cy="62" rx="8" ry="2.4" transform="rotate(-32 76 62)" fill="#FFFFFF" opacity="0.35"/>
+</svg>

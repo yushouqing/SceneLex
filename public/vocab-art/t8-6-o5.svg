@@ -1,4 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="78" width="84" height="40" rx="4" fill="#F97316" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M104 48 H148 L174 80 V118 H104 Z" fill="#EA580C" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="114" y="58" width="30" height="22" rx="2" fill="#E0F2FE"/>
-  <circle cx="56" cy="120" r="16" fill="#1E293B"/><circle cx="148" cy="120" r="16" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-6-o5-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-6-o5-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-6-o5-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-6-o5-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D99B66"/><stop offset="100%" stop-color="#9C6034"/></linearGradient>
+  <linearGradient id="t8-6-o5-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="55%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="134" rx="84" ry="9" fill="#2B2520" opacity="0.14"/>
+  <!-- wooden cargo crate sitting inside open pickup bed -->
+  <rect x="26" y="64" width="44" height="28" rx="3" fill="url(#t8-6-o5-wood)" stroke="#332922" stroke-width="1.9"/>
+  <line x1="26" y1="78" x2="70" y2="78" stroke="#332922" stroke-width="1.4"/>
+  <line x1="48" y1="64" x2="48" y2="92" stroke="#332922" stroke-width="1.4"/>
+  <!-- tall high-riding pickup truck body -->
+  <path d="M16 108 V82 H88 V52 Q88 46 98 46 H130 Q140 46 148 64 L154 78 H178 Q186 80 186 92 V108 Q186 114 178 114 H24 Q16 114 16 108 Z" fill="url(#t8-6-o5-orange)" stroke="#332922" stroke-width="2.3"/>
+  <!-- cab window -->
+  <path d="M97 53 H126 Q135 53 142 70 L144 77 H97 Z" fill="url(#t8-6-o5-glass)" stroke="#332922" stroke-width="1.7"/>
+  <!-- chrome side step & lights -->
+  <rect x="86" y="106" width="40" height="5" rx="2.5" fill="url(#t8-6-o5-metal)" stroke="#332922" stroke-width="1.4"/>
+  <rect x="174" y="83" width="11" height="9" rx="2.5" fill="#FEF08A" stroke="#332922" stroke-width="1.4"/>
+  <rect x="18" y="85" width="7" height="12" rx="2" fill="#DC2626" stroke="#332922" stroke-width="1.2"/>
+  <path d="M22 88 H82" stroke="#FFFFFF" stroke-width="2.2" opacity="0.35"/>
+  <!-- big chunky truck tires -->
+  <g>
+    <circle cx="48" cy="114" r="19" fill="url(#t8-6-o5-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="48" cy="114" r="11.8" fill="url(#t8-6-o5-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="48" cy="114" r="4.8" fill="#332922"/>
+    <path d="M37.5 104.1 A13.7 13.7 0 0 1 54.6 101.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="152" cy="114" r="19" fill="url(#t8-6-o5-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="152" cy="114" r="11.8" fill="url(#t8-6-o5-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="152" cy="114" r="4.8" fill="#332922"/>
+    <path d="M141.6 104.1 A13.7 13.7 0 0 1 158.7 101.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+</svg>

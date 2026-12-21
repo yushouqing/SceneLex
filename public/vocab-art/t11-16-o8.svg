@@ -1,3 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M100 18 L152 38 V82 Q152 122 100 144 Q48 122 48 82 V38 Z" fill="#16A34A" stroke="#1E293B" stroke-width="3"/>
-  <circle cx="100" cy="92" r="14" fill="#FFFFFF"/>
-  <circle cx="76" cy="64" r="9" fill="#FFFFFF"/><circle cx="100" cy="54" r="9" fill="#FFFFFF"/><circle cx="124" cy="64" r="9" fill="#FFFFFF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1116o8_sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#FEF9C3"/></linearGradient><linearGradient id="t1116o8_hill" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#15803D"/></linearGradient><linearGradient id="t1116o8_wood" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#B45309"/><stop offset="100%" stop-color="#78350F"/></linearGradient></defs>
+  <rect x="10" y="14" width="180" height="132" rx="22" fill="url(#t1116o8_sky)" stroke="#332922" stroke-width="2"/>
+   <polygon points="18,108 66,52 114,108" fill="#64748B" opacity="0.5"/>
+   <polygon points="88,108 138,44 186,108" fill="#475569" opacity="0.45"/>
+   <path d="M12 104 Q68 88 124 102 T188 98 V124 Q188 144 168 144 H32 Q12 144 12 124 Z" fill="url(#t1116o8_hill)" stroke="#332922" stroke-width="1.8"/>
+   <polygon points="44,96 30,118 58,118" fill="#166534" stroke="#332922" stroke-width="1.3"/>
+   <polygon points="154,94 140,116 168,116" fill="#166534" stroke="#332922" stroke-width="1.3"/>
+   <path d="M18 118 H182 M18 129 H182" stroke="#92400E" stroke-width="4.2"/>
+   <rect x="44" y="42" width="12" height="96" rx="3" fill="url(#t1116o8_wood)" stroke="#332922" stroke-width="1.8"/>
+   <rect x="144" y="42" width="12" height="96" rx="3" fill="url(#t1116o8_wood)" stroke="#332922" stroke-width="1.8"/>
+   <path d="M36 48 Q100 22 164 48 L160 62 Q100 38 40 62 Z" fill="url(#t1116o8_wood)" stroke="#332922" stroke-width="1.9"/>
+   <circle cx="100" cy="40" r="10" fill="#15803D" stroke="#FEF3C7" stroke-width="1.6"/>
+   <polygon points="100,32 94,44 106,44" fill="#FEF3C7"/>
+   <g transform="translate(102 106) scale(0.72)">
+     <path d="M-12 6 L-12 24 M12 6 L12 24" stroke="#92400E" stroke-width="4"/>
+     <rect x="-18" y="-8" width="34" height="18" rx="7" fill="#C48A52" stroke="#332922" stroke-width="1.8"/>
+     <path d="M12 -6 L18 -24 L26 -20 L20 -2 Z" fill="#C48A52" stroke="#332922" stroke-width="1.7"/>
+     <path d="M18 -26 L12 -38 M22 -26 L28 -38" stroke="#78350F" stroke-width="2.6"/>
+   </g>
+</svg>

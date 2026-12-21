@@ -1,4 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="24" width="152" height="112" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="24" y="24" width="152" height="24" rx="10" fill="#2563EB"/>
-  <rect x="42" y="64" width="116" height="22" rx="4" fill="#DBEAFE"/>
-  <rect x="42" y="96" width="116" height="22" rx="4" fill="#DCFCE7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t9-1-o1-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4A3628" stop-opacity="0.24"/><stop offset="68%" stop-color="#4A3628" stop-opacity="0.10"/><stop offset="100%" stop-color="#4A3628" stop-opacity="0"/></radialGradient><linearGradient id="t9-1-o1-cr" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E6DBC5"/></linearGradient><linearGradient id="t9-1-o1-mt" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EEF3F8"/><stop offset="100%" stop-color="#8394A5"/></linearGradient><linearGradient id="t9-1-o1-wd" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E8BE8D"/><stop offset="100%" stop-color="#A46A3B"/></linearGradient><linearGradient id="t9-1-o1-tl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#84E4D4"/><stop offset="100%" stop-color="#1F9183"/></linearGradient><linearGradient id="t9-1-o1-am" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE999"/><stop offset="100%" stop-color="#E09A24"/></linearGradient></defs>
+<ellipse cx="100" cy="144" rx="72" ry="10" fill="url(#t9-1-o1-sh)"/>
+<rect x="26" y="22" width="148" height="114" rx="14" fill="url(#t9-1-o1-wd)" stroke="#332922" stroke-width="2.6"/>
+<rect x="35" y="31" width="130" height="96" rx="9" fill="#EBD3AF" stroke="#332922" stroke-width="2"/>
+<rect x="35" y="31" width="130" height="12" rx="4" fill="#FFFFFF" opacity="0.22"/>
+<g transform="rotate(-4 66 64)">
+<rect x="44" y="42" width="52" height="36" rx="5" fill="url(#t9-1-o1-cr)" stroke="#332922" stroke-width="2"/>
+<circle cx="70" cy="44" r="4.5" fill="#E85E4B" stroke="#332922" stroke-width="1.6"/>
+<rect x="51" y="53" width="22" height="5" rx="2.5" fill="#4BA3D9"/>
+<rect x="51" y="62" width="38" height="3.5" rx="1.7" fill="#A9B5C2"/>
+<rect x="51" y="69" width="28" height="3.5" rx="1.7" fill="#C7D0D9"/>
+</g>
+<g transform="rotate(3 130 62)">
+<rect x="104" y="41" width="52" height="36" rx="5" fill="url(#t9-1-o1-am)" stroke="#332922" stroke-width="2"/>
+<circle cx="130" cy="43" r="4.5" fill="#2A9D8F" stroke="#332922" stroke-width="1.6"/>
+<rect x="111" y="52" width="24" height="5" rx="2.5" fill="#D9742B"/>
+<rect x="111" y="61" width="38" height="3.5" rx="1.7" fill="#8C6730" opacity="0.55"/>
+<rect x="111" y="68" width="25" height="3.5" rx="1.7" fill="#8C6730" opacity="0.4"/>
+</g>
+<g transform="rotate(-2 100 101)">
+<rect x="50" y="83" width="76" height="36" rx="6" fill="url(#t9-1-o1-tl)" stroke="#332922" stroke-width="2.1"/>
+<circle cx="88" cy="85" r="4.8" fill="#FFD166" stroke="#332922" stroke-width="1.6"/>
+<rect x="58" y="95" width="30" height="5.5" rx="2.7" fill="#FFFFFF"/>
+<rect x="58" y="105" width="52" height="3.5" rx="1.7" fill="#FFFFFF" opacity="0.72"/>
+<circle cx="111" cy="99" r="7" fill="#FFD166" stroke="#332922" stroke-width="1.5"/>
+</g>
+<g transform="translate(132,96)">
+<line x1="15" y1="15" x2="32" y2="33" stroke="#8C5932" stroke-width="8"/>
+<line x1="15" y1="15" x2="32" y2="33" stroke="#332922" stroke-width="2"/>
+<circle cx="0" cy="0" r="21" fill="#DCF4FF" fill-opacity="0.76" stroke="#8394A5" stroke-width="6"/>
+<circle cx="0" cy="0" r="24" fill="none" stroke="#332922" stroke-width="2.1"/>
+<circle cx="0" cy="0" r="18" fill="none" stroke="#332922" stroke-width="1.6"/>
+<path d="M-9 -9 A13 13 0 0 1 6 -12" fill="none" stroke="#FFFFFF" stroke-width="3.2" opacity="0.75"/>
+</g>
+<path d="M48.0 106.5 L50.0 111.2 L55.1 111.7 L51.2 115.1 L52.4 120.1 L48.0 117.4 L43.6 120.1 L44.8 115.1 L40.9 111.7 L46.0 111.2 Z" fill="#FFD65A" stroke="#332922" stroke-width="1.8"/>
+</svg>

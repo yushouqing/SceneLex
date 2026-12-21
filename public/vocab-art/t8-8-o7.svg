@@ -1,4 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="52" y="34" width="96" height="84" rx="14" fill="#334155" stroke="#1E293B" stroke-width="3"/>
-  <line x1="72" y1="54" x2="128" y2="54" stroke="#94A3B8" stroke-width="5"/>
-  <line x1="72" y1="76" x2="128" y2="76" stroke="#94A3B8" stroke-width="5"/>
-  <line x1="72" y1="98" x2="128" y2="98" stroke="#94A3B8" stroke-width="5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-8-o7-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-8-o7-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-8-o7-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <radialGradient id="t8-8-o7-glowRed" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.95"/><stop offset="55%" stop-color="#EF4444" stop-opacity="0.4"/><stop offset="100%" stop-color="#EF4444" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="76" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- dark carpeted interior car footwell box -->
+  <rect x="20" y="18" width="160" height="118" rx="18" fill="url(#t8-8-o7-dark)" stroke="#332922" stroke-width="2.4"/>
+  <polygon points="24,106 176,106 164,132 36,132" fill="#3B332E"/>
+  <!-- steering column rod context peeking from upper center -->
+  <path d="M98 18 L98 48" stroke="#CBD5E1" stroke-width="10"/>
+  <!-- LEFT: muted clutch/footrest pedal -->
+  <line x1="56" y1="30" x2="56" y2="74" stroke="#CBD5E1" stroke-width="5"/>
+  <rect x="44" y="72" width="24" height="32" rx="5" fill="url(#t8-8-o7-slate)" stroke="#332922" stroke-width="1.8"/>
+  <!-- RIGHT: slim muted accelerator gas pedal -->
+  <line x1="146" y1="30" x2="146" y2="74" stroke="#CBD5E1" stroke-width="5"/>
+  <rect x="137" y="64" width="18" height="44" rx="5" fill="url(#t8-8-o7-slate)" stroke="#332922" stroke-width="1.8"/>
+  <!-- Center vividly highlighted WIDE RED BRAKE PEDAL -->
+  <ellipse cx="100" cy="86" rx="30" ry="26" fill="url(#t8-8-o7-glowRed)" opacity="0.72"/>
+  <line x1="100" y1="24" x2="100" y2="68" stroke="#CBD5E1" stroke-width="7"/>
+  <rect x="78" y="66" width="44" height="36" rx="8" fill="url(#t8-8-o7-coral)" stroke="#332922" stroke-width="2.5"/>
+  <!-- rubber grip ribs on brake pedal -->
+  <line x1="86" y1="76" x2="114" y2="76" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+  <line x1="86" y1="84" x2="114" y2="84" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+  <line x1="86" y1="92" x2="114" y2="92" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+</svg>

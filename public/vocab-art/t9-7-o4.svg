@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="80" r="36" fill="#2563EB" stroke="#1E293B" stroke-width="2.6"/>
-  <text x="64" y="90" font-size="24" font-weight="900" fill="#FFFFFF" text-anchor="middle">EN</text>
-  <circle cx="136" cy="80" r="36" fill="#EF4444" stroke="#1E293B" stroke-width="2.6"/>
-  <text x="136" y="90" font-size="24" font-weight="900" fill="#FFFFFF" text-anchor="middle">ZH</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t9-7-o4-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4A3628" stop-opacity="0.24"/><stop offset="68%" stop-color="#4A3628" stop-opacity="0.10"/><stop offset="100%" stop-color="#4A3628" stop-opacity="0"/></radialGradient><linearGradient id="t9-7-o4-co" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFB09B"/><stop offset="100%" stop-color="#E05B45"/></linearGradient><linearGradient id="t9-7-o4-tl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#84E4D4"/><stop offset="100%" stop-color="#1F9183"/></linearGradient><linearGradient id="t9-7-o4-skY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A3D8FF"/><stop offset="100%" stop-color="#3282CF"/></linearGradient></defs>
+<ellipse cx="100" cy="144" rx="76" ry="9" fill="url(#t9-7-o4-sh)"/>
+<circle cx="100" cy="116" r="24" fill="url(#t9-7-o4-skY)" stroke="#332922" stroke-width="2.2"/>
+<ellipse cx="100" cy="116" rx="10" ry="24" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="76" y1="116" x2="124" y2="116" stroke="#FFFFFF" stroke-width="2"/>
+<g><path d="M28 28 H84 Q94 28 94 38 V68 Q94 78 84 78 H36 L22 87 L24 78 H28 Q18 78 18 68 V38 Q18 28 28 28 Z" fill="url(#t9-7-o4-co)" stroke="#332922" stroke-width="2.1"/><text x="56" y="61" font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#FFFFFF" text-anchor="middle">EN</text></g>
+<g><path d="M116 42 H172 Q182 42 182 52 V82 Q182 92 172 92 H156 L178 101 L172 92 H116 Q106 92 106 82 V52 Q106 42 116 42 Z" fill="url(#t9-7-o4-tl)" stroke="#332922" stroke-width="2.1"/><text x="144" y="75" font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#FFFFFF" text-anchor="middle">ZH</text></g>
+<path d="M98 30 Q122 18 140 34" fill="none" stroke="#E09A24" stroke-width="3.6"/>
+<polygon points="143,37 132,35 139,26" fill="#E09A24" stroke="#332922" stroke-width="1.4"/>
+<path d="M100 100 Q72 104 58 92" fill="none" stroke="#2FA39A" stroke-width="3.2"/>
+</svg>

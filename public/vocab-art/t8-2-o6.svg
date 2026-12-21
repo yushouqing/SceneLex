@@ -1,4 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="54" width="44" height="82" rx="6" fill="#94A3B8" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="132" y="54" width="44" height="82" rx="6" fill="#94A3B8" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="68" y="82" width="64" height="16" rx="4" fill="#EF4444" stroke="#1E293B" stroke-width="2.2"/>
-  <circle cx="46" cy="70" r="10" fill="#22C55E"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-2-o6-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-2-o6-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-2-o6-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-2-o6-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-2-o6-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-2-o6-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-2-o6-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <radialGradient id="t8-2-o6-glowGreen" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BBF7D0" stop-opacity="0.95"/><stop offset="55%" stop-color="#22C55E" stop-opacity="0.45"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="100" cy="138" rx="76" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- floor tile aisle -->
+  <polygon points="18,136 182,136 164,96 36,96" fill="url(#t8-2-o6-cream)" stroke="#332922" stroke-width="1.8"/>
+  <!-- left turnstile cabinet -->
+  <path d="M22 68 Q22 52 38 52 H60 Q68 52 68 64 V134 H22 Z" fill="url(#t8-2-o6-metal)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="28" y="60" width="32" height="16" rx="4" fill="url(#t8-2-o6-dark)" stroke="#332922" stroke-width="1.5"/>
+  <!-- green pass arrow glowing -->
+  <polygon points="44,62 36,70 41,70 41,74 47,74 47,70 52,70" fill="#4ADE80"/>
+  <!-- right turnstile cabinet -->
+  <path d="M132 64 Q132 52 140 52 H162 Q178 52 178 68 V134 H132 Z" fill="url(#t8-2-o6-metal)" stroke="#332922" stroke-width="2.2"/>
+  <!-- slanted contactless NFC tap pad on right -->
+  <ellipse cx="155" cy="54" rx="18" ry="8" fill="url(#t8-2-o6-blue)" stroke="#332922" stroke-width="1.8"/>
+  <circle cx="155" cy="54" r="9" fill="url(#t8-2-o6-glowGreen)"/>
+  <!-- translucent coral-edge swing barrier flaps opening -->
+  <path d="M68 78 L96 86 V122 L68 118 Z" fill="url(#t8-2-o6-coral)" stroke="#332922" stroke-width="1.9" opacity="0.88"/>
+  <path d="M132 78 L104 86 V122 L132 118 Z" fill="url(#t8-2-o6-coral)" stroke="#332922" stroke-width="1.9" opacity="0.88"/>
+  <!-- green walkway arrow pointing through open gate -->
+  <g>
+    <path d="M100 128 Q100 92 100 56" fill="none" stroke="#332922" stroke-width="8" stroke-dasharray="8 6"/>
+    <path d="M100 128 Q100 92 100 56" fill="none" stroke="#22C55E" stroke-width="5" stroke-dasharray="8 6"/>
+    <polygon points="100.0,54.0 106.5,64.0 93.5,64.0" fill="#22C55E" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <!-- hovering transit card tapping right pad -->
+  <g transform="translate(152,32) rotate(-14)">
+    <rect x="-20" y="-12" width="40" height="24" rx="4" fill="url(#t8-2-o6-teal)" stroke="#332922" stroke-width="1.8"/>
+    <rect x="-14" y="-4" width="8" height="6" rx="1.5" fill="url(#t8-2-o6-yellow)"/>
+  </g>
+</svg>

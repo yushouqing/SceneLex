@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="66" y="18" width="44" height="16" rx="6" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="66" y="126" width="44" height="16" rx="6" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="72" y="34" width="32" height="92" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
-  <clipPath id="bp"><rect x="73" y="35" width="30" height="90"/></clipPath>
-  <g clip-path="url(#bp)">
-    <path d="M64 46 L112 24 L112 38 L64 60 Z" fill="#EF4444"/>
-    <path d="M64 74 L112 52 L112 66 L64 88 Z" fill="#2563EB"/>
-    <path d="M64 102 L112 80 L112 94 L64 116 Z" fill="#EF4444"/>
-    <path d="M64 130 L112 108 L112 122 L64 144 Z" fill="#2563EB"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t2-3-o8-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFF8F6" stop-opacity="0.94"/><stop offset="66%" stop-color="#F8E7E3" stop-opacity="0.48"/><stop offset="100%" stop-color="#F8E7E3" stop-opacity="0"/></radialGradient><linearGradient id="t2-3-o8-silver" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="52%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#8999AD"/></linearGradient><linearGradient id="t2-3-o8-cream" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FAF6EE"/><stop offset="100%" stop-color="#E0D6C4"/></linearGradient><linearGradient id="t2-3-o8-coral" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFB2A6"/><stop offset="52%" stop-color="#F05B4F"/><stop offset="100%" stop-color="#B82E26"/></linearGradient><linearGradient id="t2-3-o8-blue" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#8FD3FF"/><stop offset="52%" stop-color="#3584E4"/><stop offset="100%" stop-color="#1D4FA8"/></linearGradient><clipPath id="t2-3-o8-bp"><rect x="73" y="35" width="30" height="90"/></clipPath></defs><ellipse cx="100" cy="78" rx="88" ry="62" fill="url(#t2-3-o8-aura)"/><ellipse cx="100" cy="138" rx="58" ry="8.5" fill="#2B2520" opacity="0.14"/><rect x="66" y="18" width="44" height="16" rx="6" fill="url(#t2-3-o8-silver)" stroke="#332922" stroke-width="2.6"/>
+  <rect x="66" y="126" width="44" height="16" rx="6" fill="url(#t2-3-o8-silver)" stroke="#332922" stroke-width="2.6"/>
+  <rect x="72" y="34" width="32" height="92" fill="url(#t2-3-o8-cream)" stroke="#332922" stroke-width="2.6"/>
+  <g clip-path="url(#t2-3-o8-bp)">
+    <path d="M64 46 L112 24 L112 38 L64 60 Z" fill="url(#t2-3-o8-coral)"/>
+    <path d="M64 74 L112 52 L112 66 L64 88 Z" fill="url(#t2-3-o8-blue)"/>
+    <path d="M64 102 L112 80 L112 94 L64 116 Z" fill="url(#t2-3-o8-coral)"/>
+    <path d="M64 130 L112 108 L112 122 L64 144 Z" fill="url(#t2-3-o8-blue)"/>
   </g>
   <circle cx="144" cy="108" r="10" fill="none" stroke="#0F766E" stroke-width="4"/>
   <circle cx="164" cy="96" r="10" fill="none" stroke="#0F766E" stroke-width="4"/>

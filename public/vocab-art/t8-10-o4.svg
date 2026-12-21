@@ -1,3 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="54" width="132" height="80" rx="10" fill="#0EA5E9" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="28" y="38" width="144" height="22" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
-  <text x="100" y="106" font-size="36" fill="#FFFFFF" text-anchor="middle">❄</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-10-o4-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-10-o4-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-10-o4-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-10-o4-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-10-o4-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="136" rx="70" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- propped open white cooler lid showing icy interior -->
+  <path d="M36 58 L46 28 Q50 22 60 22 H144 Q154 22 158 28 L164 58 Z" fill="url(#t8-10-o4-cream)" stroke="#332922" stroke-width="2.3"/>
+  <!-- dark cool inside rim with ice cubes & chilled drink cans -->
+  <rect x="42" y="52" width="116" height="26" rx="6" fill="#0EA5E9" stroke="#332922" stroke-width="1.9"/>
+  <!-- frosty ice cubes -->
+  <rect x="52" y="48" width="16" height="14" rx="3" fill="#E0F2FE" stroke="#332922" stroke-width="1.4"/>
+  <rect x="116" y="46" width="16" height="15" rx="3" fill="#E0F2FE" stroke="#332922" stroke-width="1.4"/>
+  <rect x="132" y="50" width="14" height="12" rx="3" fill="#BAE6FD" stroke="#332922" stroke-width="1.4"/>
+  <!-- cute red & yellow chilled drink cans peeking out -->
+  <rect x="74" y="42" width="14" height="22" rx="3" fill="url(#t8-10-o4-coral)" stroke="#332922" stroke-width="1.5"/>
+  <rect x="94" y="40" width="14" height="24" rx="3" fill="url(#t8-10-o4-yellow)" stroke="#332922" stroke-width="1.5"/>
+  <!-- chunky turquoise insulated cooler body -->
+  <rect x="34" y="64" width="132" height="68" rx="12" fill="url(#t8-10-o4-teal)" stroke="#332922" stroke-width="2.4"/>
+  <!-- side grab handles & latch clips -->
+  <rect x="24" y="78" width="12" height="22" rx="4" fill="url(#t8-10-o4-cream)" stroke="#332922" stroke-width="1.8"/>
+  <rect x="164" y="78" width="12" height="22" rx="4" fill="url(#t8-10-o4-cream)" stroke="#332922" stroke-width="1.8"/>
+  <rect x="64" y="62" width="12" height="16" rx="3" fill="url(#t8-10-o4-dark)" stroke="#332922" stroke-width="1.5"/>
+  <rect x="124" y="62" width="12" height="16" rx="3" fill="url(#t8-10-o4-dark)" stroke="#332922" stroke-width="1.5"/>
+  <!-- crisp geometric snowflake emblem (no font glitch risk!) -->
+  <path d="M100 84 V114 M87 91 L113 107 M113 91 L87 107" stroke="#FFFFFF" stroke-width="3.2"/>
+  <circle cx="100" cy="99" r="5" fill="url(#t8-10-o4-cream)"/>
+</svg>

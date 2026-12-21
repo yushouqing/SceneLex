@@ -1,3 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="20" width="184" height="34" fill="#475569"/>
-  <path d="M40 84 Q112 38 174 38" fill="none" stroke="#16A34A" stroke-width="7"/>
-  <polygon points="186,38 166,24 166,52" fill="#16A34A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-3-a1-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-3-a1-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-3-a1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-3-a1-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-3-a1-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-3-a1-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <radialGradient id="t8-3-a1-glowAmber" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.95"/><stop offset="50%" stop-color="#F97316" stop-opacity="0.5"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <!-- grass border -->
+  <ellipse cx="112" cy="96" rx="98" ry="5" fill="#2B2520" opacity="0.14"/>
+  <rect x="6" y="6" width="212" height="92" rx="14" fill="url(#t8-3-a1-grass)" stroke="#332922" stroke-width="1.6"/>
+  <!-- wide main highway top -->
+  <rect x="6" y="16" width="212" height="44" fill="url(#t8-3-a1-asphalt)" stroke="#332922" stroke-width="1.9"/>
+  <line x1="14" y1="38" x2="210" y2="38" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="9 7" opacity="0.7"/>
+  <!-- diagonal acceleration ramp joining from bottom-left -->
+  <path d="M12 94 Q68 82 118 48" fill="none" stroke="#475569" stroke-width="24"/>
+  <!-- traffic cars already in main highway -->
+  <g transform="translate(52,28) rotate(0) scale(0.72)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-3-a1-slate)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-3-a1-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-3-a1-slate)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+  <g transform="translate(176,28) rotate(0) scale(0.72)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-3-a1-blue)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-3-a1-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-3-a1-blue)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+  <!-- merging trajectory arrow -->
+  <g>
+    <path d="M62 74 Q116 48 170 48" fill="none" stroke="#332922" stroke-width="7.2" stroke-dasharray="8 6"/>
+    <path d="M62 74 Q116 48 170 48" fill="none" stroke="#4ADE80" stroke-width="4.2" stroke-dasharray="8 6"/>
+    <polygon points="172.0,48.0 162.0,54.5 162.0,41.5" fill="#4ADE80" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <!-- bright coral car actively merging ONTO main lane + blinker -->
+  <circle cx="80" cy="61" r="8" fill="url(#t8-3-a1-glowAmber)"/>
+  <g transform="translate(66,70) rotate(-26) scale(0.8)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-3-a1-coral)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-3-a1-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-3-a1-coral)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+</svg>

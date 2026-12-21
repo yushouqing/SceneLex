@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="14" width="184" height="76" rx="10" fill="#0F172A"/>
-  <circle cx="72" cy="48" r="16" fill="#C084FC"/>
-  <circle cx="156" cy="36" r="10" fill="#FACC15"/>
-  <path d="M112,58 L114.24,63.76 L120,66 L114.24,68.24 L112,74 L109.76,68.24 L104,66 L109.76,63.76 Z" fill="#38BDF8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><radialGradient id="t1110a4_bg" cx="55%" cy="50%" r="68%"><stop offset="0%" stop-color="#312E81"/><stop offset="58%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#090D1A"/></radialGradient><linearGradient id="t1110a4_panel" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient><radialGradient id="t1110a4_ion" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7" stop-opacity="0"/></radialGradient></defs>
+  <rect x="6" y="4" width="212" height="96" rx="14" fill="url(#t1110a4_bg)" stroke="#332922" stroke-width="1.8"/>
+   <path d="M28 18.2 Q28 20.708 31.8 22 Q28 23.292 28 25.8 Q28 23.292 24.2 22 Q28 20.708 28 18.2 Z" fill="#FEF08A" opacity="1"/><path d="M110 14.8 Q110 16.912 113.2 18 Q110 19.088 110 21.2 Q110 19.088 106.8 18 Q110 16.912 110 14.8 Z" fill="#BAE6FD" opacity="1"/><path d="M198 21.6 Q198 24.504 202.4 26 Q198 27.496 198 30.4 Q198 27.496 193.6 26 Q198 24.504 198 21.6 Z" fill="#FEF08A" opacity="1"/><path d="M190 76.4 Q190 78.776 193.6 80 Q190 81.224 190 83.6 Q190 81.224 186.4 80 Q190 78.776 190 76.4 Z" fill="#FBCFE8" opacity="1"/><path d="M42 78.8 Q42 80.912 45.2 82 Q42 83.088 42 85.2 Q42 83.088 38.8 82 Q42 80.912 42 78.8 Z" fill="#FEF08A" opacity="1"/>
+   <ellipse cx="176" cy="48" rx="28" ry="12" transform="rotate(-18 176 48)" fill="#A855F7" opacity="0.34"/>
+   <ellipse cx="176" cy="48" rx="14" ry="6" transform="rotate(-18 176 48)" fill="#FDE68A" opacity="0.72"/>
+   <circle cx="152" cy="74" r="11" fill="#FB923C" stroke="#332922" stroke-width="1.4"/>
+   <ellipse cx="152" cy="74" rx="18" ry="4" transform="rotate(-15 152 74)" fill="none" stroke="#FED7AA" stroke-width="2"/>
+   <ellipse cx="46" cy="54" rx="20" ry="9" fill="url(#t1110a4_ion)"/>
+   <path d="M22 54 H58 M30 48 H56 M30 60 H56" stroke="#7DD3FC" stroke-width="1.8" opacity="0.75"/>
+   <g transform="translate(88 52) rotate(-8)">
+     <rect x="-12" y="-28" width="24" height="18" rx="2" fill="url(#t1110a4_panel)" stroke="#332922" stroke-width="1.4"/>
+     <line x1="0" y1="-28" x2="0" y2="-10" stroke="#BAE6FD" stroke-width="1"/>
+     <rect x="-12" y="10" width="24" height="18" rx="2" fill="url(#t1110a4_panel)" stroke="#332922" stroke-width="1.4"/>
+     <line x1="0" y1="10" x2="0" y2="28" stroke="#BAE6FD" stroke-width="1"/>
+     <polygon points="-14,-10 10,-10 16,0 10,10 -14,10" fill="#FBBF24" stroke="#332922" stroke-width="1.7"/>
+     <path d="M16 -12 Q29 0 16 12 Z" fill="#F1F5F9" stroke="#332922" stroke-width="1.6"/>
+     <line x1="22" y1="0" x2="36" y2="0" stroke="#E2E8F0" stroke-width="2"/>
+     <circle cx="36" cy="0" r="2.2" fill="#38BDF8"/>
+   </g>
+</svg>

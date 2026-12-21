@@ -1,3 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="48" width="152" height="62" rx="8" fill="#1E293B" stroke="#FFFFFF" stroke-width="4"/>
-  <path d="M52 79 H138" stroke="#FFFFFF" stroke-width="10"/>
-  <polygon points="154,79 126,56 126,102" fill="#FFFFFF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-4-o2-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-4-o2-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-4-o2-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-4-o2-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-4-o2-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-4-o2-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-4-o2-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-4-o2-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="138" rx="84" ry="7" fill="#2B2520" opacity="0.14"/>
+  <!-- upper sidewalk & signpost -->
+  <rect x="10" y="64" width="180" height="16" rx="5" fill="url(#t8-4-o2-cream)" stroke="#332922" stroke-width="1.7"/>
+  <rect x="95" y="42" width="10" height="32" rx="2" fill="url(#t8-4-o2-slate)" stroke="#332922" stroke-width="1.8"/>
+  <!-- bold black/white one-way arrow sign plaque -->
+  <rect x="44" y="18" width="112" height="30" rx="8" fill="url(#t8-4-o2-dark)" stroke="#332922" stroke-width="2.2"/>
+  <polygon points="58,28 118,28 118,21 142,33 118,45 118,38 58,38" fill="#FFFFFF" stroke="#332922" stroke-width="1.2"/>
+  <!-- asphalt one-way street -->
+  <rect x="10" y="80" width="180" height="54" rx="8" fill="url(#t8-4-o2-asphalt)" stroke="#332922" stroke-width="2"/>
+  <!-- painted pavement arrows ALL pointing right -->
+  <polygon points="34,114 70,114 70,108 86,118 70,128 70,122 34,122" fill="#FFFFFF" opacity="0.72"/>
+  <polygon points="116,114 152,114 152,108 168,118 152,128 152,122 116,122" fill="#FFFFFF" opacity="0.72"/>
+  <!-- both cars traveling strictly RIGHT -->
+  <g transform="translate(64,92) rotate(0) scale(0.78,0.78)">
+    <ellipse cx="0" cy="11" rx="22" ry="5" fill="#2B2520" opacity="0.22"/>
+    <path d="M-20 4 L-19 -2 Q-18 -5 -13 -6 L-9 -14 Q-6 -17 4 -17 Q10 -17 14 -10 L19 -5 Q22 -3 22 2 L22 7 Q22 9 19 9 L-19 9 Q-22 9 -22 6 Z" fill="url(#t8-4-o2-coral)" stroke="#332922" stroke-width="2"/>
+    <path d="M-8 -13 Q-6 -15 3 -15 Q8 -15 11 -9 L12 -6 H-10 Z" fill="url(#t8-4-o2-glass)" stroke="#332922" stroke-width="1.5"/>
+    <line x1="1" y1="-15" x2="1" y2="-6" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-18" y="0" width="6" height="3.5" rx="1.5" fill="#EF4444" stroke="#332922" stroke-width="1"/>
+    <rect x="15" y="-1" width="6" height="4" rx="1.5" fill="#FEF08A" stroke="#332922" stroke-width="1"/>
+    <path d="M-15 -2 Q-4 -3.5 14 -2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.45"/>
+    <g>
+    <circle cx="-11" cy="9" r="5.8" fill="url(#t8-4-o2-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="-11" cy="9" r="3.6" fill="url(#t8-4-o2-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="-11" cy="9" r="1.4" fill="#332922"/>
+    <path d="M-14.2 6.0 A4.2 4.2 0 0 1 -9.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+    <g>
+    <circle cx="12" cy="9" r="5.8" fill="url(#t8-4-o2-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="12" cy="9" r="3.6" fill="url(#t8-4-o2-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="12" cy="9" r="1.4" fill="#332922"/>
+    <path d="M8.8 6.0 A4.2 4.2 0 0 1 14.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  </g>
+  <g transform="translate(146,92) rotate(0) scale(0.78,0.78)">
+    <ellipse cx="0" cy="11" rx="22" ry="5" fill="#2B2520" opacity="0.22"/>
+    <path d="M-20 4 L-19 -2 Q-18 -5 -13 -6 L-9 -14 Q-6 -17 4 -17 Q10 -17 14 -10 L19 -5 Q22 -3 22 2 L22 7 Q22 9 19 9 L-19 9 Q-22 9 -22 6 Z" fill="url(#t8-4-o2-teal)" stroke="#332922" stroke-width="2"/>
+    <path d="M-8 -13 Q-6 -15 3 -15 Q8 -15 11 -9 L12 -6 H-10 Z" fill="url(#t8-4-o2-glass)" stroke="#332922" stroke-width="1.5"/>
+    <line x1="1" y1="-15" x2="1" y2="-6" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-18" y="0" width="6" height="3.5" rx="1.5" fill="#EF4444" stroke="#332922" stroke-width="1"/>
+    <rect x="15" y="-1" width="6" height="4" rx="1.5" fill="#FEF08A" stroke="#332922" stroke-width="1"/>
+    <path d="M-15 -2 Q-4 -3.5 14 -2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.45"/>
+    <g>
+    <circle cx="-11" cy="9" r="5.8" fill="url(#t8-4-o2-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="-11" cy="9" r="3.6" fill="url(#t8-4-o2-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="-11" cy="9" r="1.4" fill="#332922"/>
+    <path d="M-14.2 6.0 A4.2 4.2 0 0 1 -9.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+    <g>
+    <circle cx="12" cy="9" r="5.8" fill="url(#t8-4-o2-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="12" cy="9" r="3.6" fill="url(#t8-4-o2-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="12" cy="9" r="1.4" fill="#332922"/>
+    <path d="M8.8 6.0 A4.2 4.2 0 0 1 14.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  </g>
+</svg>

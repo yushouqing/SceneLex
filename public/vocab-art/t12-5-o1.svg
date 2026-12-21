@@ -1,2 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><line x1="34" y1="126" x2="148" y2="34" stroke="#EF4444" stroke-width="12" stroke-linecap="round"/>
-  <line x1="60" y1="136" x2="174" y2="44" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-5-o1-sk-ski" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="t12-5-o1-sk-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0F9FF"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient>
+    <linearGradient id="t12-5-o1-sk-lift" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="62" cy="136" rx="40" ry="8" fill="#2B2520" opacity="0.14"/>
+    <path d="M88 134 L144 44 L188 134 Z" fill="url(#t12-5-o1-sk-snow)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M126 73 L144 44 L162 73 L152 67 L144 76 L136 67 Z" fill="#FFFFFF"/>
+    <line x1="94" y1="22" x2="188" y2="54" stroke="#334155" stroke-width="3"/>
+    <line x1="142" y1="38" x2="142" y2="62" stroke="#334155" stroke-width="3"/>
+    <rect x="122" y="62" width="40" height="30" rx="8" fill="url(#t12-5-o1-sk-lift)" stroke="#332922" stroke-width="2"/>
+    <rect x="128" y="68" width="28" height="14" rx="4" fill="#BAE6FD" stroke="#332922" stroke-width="1.5"/>
+    <path d="M16 132 Q60 112 104 132 L104 140 L16 140 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.8"/>
+    <g transform="rotate(-14 52 76)">
+      <path d="M40 20 Q46 12 52 20 V132 H40 Z" fill="url(#t12-5-o1-sk-ski)" stroke="#332922" stroke-width="2"/>
+      <rect x="38" y="76" width="16" height="14" rx="3" fill="#1E293B" stroke="#332922" stroke-width="1.5"/>
+    </g>
+    <g transform="rotate(14 70 76)">
+      <path d="M64 20 Q70 12 76 20 V132 H64 Z" fill="#38BDF8" stroke="#332922" stroke-width="2"/>
+      <rect x="62" y="76" width="16" height="14" rx="3" fill="#1E293B" stroke="#332922" stroke-width="1.5"/>
+    </g>
+    <line x1="28" y1="42" x2="28" y2="128" stroke="#475569" stroke-width="2.6"/>
+    <rect x="24" y="34" width="8" height="12" rx="3" fill="#1E293B"/>
+    <ellipse cx="28" cy="118" rx="7" ry="2.5" fill="#FDE047" stroke="#332922" stroke-width="1.3"/>
+  
+  </g>
+</svg>

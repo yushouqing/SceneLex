@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><path d="M24 68 Q68 20 112 68 T196 34" fill="none" stroke="#2563EB" stroke-width="6" stroke-dasharray="8 6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-1-a2-wa-path" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#D6B98C"/></linearGradient>
+    <linearGradient id="t12-1-a2-wa-jacket" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6EE7B7"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+    <linearGradient id="t12-1-a2-wa-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+    <linearGradient id="t12-1-a2-wa-tree" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#16A34A"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="92" rx="96" ry="8" fill="#2B2520" opacity="0.14"/>
+    <path d="M14 90 Q60 66 106 80 Q158 94 210 62" stroke="#332922" stroke-width="18" opacity="0.16" fill="none"/>
+    <path d="M14 88 Q62 64 108 78 Q156 92 210 60" stroke="#D6B98C" stroke-width="14" fill="none"/>
+    <path d="M16 86 Q62 62 108 76 Q156 90 206 58" stroke="#D97706" stroke-width="2" stroke-dasharray="6 5" fill="none" opacity="0.7"/>
+    <rect x="34" y="42" width="7" height="32" rx="2" fill="#92400E" stroke="#332922" stroke-width="1.6"/>
+    <circle cx="38" cy="30" r="18" fill="url(#t12-1-a2-wa-tree)" stroke="#332922" stroke-width="1.8"/>
+    <rect x="180" y="34" width="5" height="40" rx="2" fill="#475569" stroke="#332922" stroke-width="1.6"/>
+    <polygon points="174,34 191,34 188,22 177,22" fill="#FEF08A" stroke="#332922" stroke-width="1.6"/>
+    <path d="M62 46 Q74 22 92 38" stroke="#0EA5E9" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+    <line x1="106" y1="68" x2="96" y2="86" stroke="#334155" stroke-width="5"/>
+    <line x1="112" y1="68" x2="122" y2="85" stroke="#1E293B" stroke-width="5"/>
+    <rect x="92" y="42" width="14" height="22" rx="5" fill="#F59E0B" stroke="#332922" stroke-width="1.8"/>
+    <path d="M100 42 Q112 38 122 44 L120 70 L98 70 Z" fill="url(#t12-1-a2-wa-jacket)" stroke="#332922" stroke-width="1.9"/>
+    <circle cx="111" cy="28" r="10" fill="url(#t12-1-a2-wa-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M101 26 Q111 14 122 25" fill="#7C3AED" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="115" cy="28" r="1.4" fill="#332922"/>
+    <path d="M120 50 L132 46" stroke="#E09152" stroke-width="4.5"/>
+    <polygon points="130,38 140,42 148,37 148,54 140,58 130,53" fill="#FFFBEB" stroke="#332922" stroke-width="1.6"/>
+    <path d="M134 48 Q138 44 144 48" stroke="#EF4444" stroke-width="1.5" fill="none"/>
+  
+  </g>
+</svg>

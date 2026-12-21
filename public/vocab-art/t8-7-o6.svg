@@ -1,3 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="48" width="152" height="64" rx="12" fill="#1E293B" stroke="#1E293B" stroke-width="3"/>
-  <rect x="38" y="62" width="124" height="36" rx="5" fill="#0F172A"/>
-  <text x="100" y="90" font-size="24" font-weight="900" fill="#22C55E" text-anchor="middle">42580</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-7-o6-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-7-o6-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-7-o6-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="74" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- instrument gauge cluster arch -->
+  <path d="M22 122 A78 78 0 0 1 178 122 Z" fill="url(#t8-7-o6-dark)" stroke="#332922" stroke-width="2.5"/>
+  <path d="M36 116 A64 64 0 0 1 164 116" fill="none" stroke="#CBD5E1" stroke-width="4" opacity="0.5"/>
+  <!-- speedometer ticks -->
+  <path d="M54 90 L61 95 M74 68 L79 75 M100 58 V66 M126 68 L121 75 M146 90 L139 95" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- needle sweeping right -->
+  <line x1="100" y1="112" x2="132" y2="78" stroke="#EF5A47" stroke-width="4.5"/>
+  <circle cx="100" cy="112" r="7" fill="url(#t8-7-o6-metal)" stroke="#332922" stroke-width="1.8"/>
+  <!-- crisp recessed rolling odometer mileage window -->
+  <rect x="44" y="102" width="112" height="32" rx="7" fill="url(#t8-7-o6-cream)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="50" y="107" width="100" height="22" rx="4" fill="#1E293B"/>
+  <!-- rolling digit drum dividers -->
+  <line x1="70" y1="107" x2="70" y2="129" stroke="#475569" stroke-width="1.2"/>
+  <line x1="90" y1="107" x2="90" y2="129" stroke="#475569" stroke-width="1.2"/>
+  <line x1="110" y1="107" x2="110" y2="129" stroke="#475569" stroke-width="1.2"/>
+  <line x1="130" y1="107" x2="130" y2="129" stroke="#475569" stroke-width="1.2"/>
+  <text x="100" y="123" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" letter-spacing="8" fill="#FEF08A">42580</text>
+  <!-- highlight -->
+  <path d="M52 106 H148" stroke="#FFFFFF" stroke-width="1.5" opacity="0.35"/>
+</svg>

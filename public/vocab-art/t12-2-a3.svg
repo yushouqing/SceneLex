@@ -1,2 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><polygon points="34,82 190,82 164,48 60,48" fill="#EF4444" stroke="#1E293B" stroke-width="2.2"/>
-  <circle cx="112" cy="40" r="14" fill="#FACC15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-2-a3-hp-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#22C55E"/></linearGradient>
+    <linearGradient id="t12-2-a3-hp-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="t12-2-a3-hp-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="84" rx="102" ry="15" fill="url(#t12-2-a3-hp-grass)" stroke="#332922" stroke-width="1.8"/>
+    <polygon points="48,68 176,68 198,92 26,92" fill="#FFFDF8" stroke="#332922" stroke-width="1.9"/>
+    <polygon points="48,68 92,68 82,92 26,92" fill="url(#t12-2-a3-hp-red)" opacity="0.78"/>
+    <polygon points="134,68 176,68 198,92 146,92" fill="url(#t12-2-a3-hp-red)" opacity="0.78"/>
+    <path d="M98 60 A14 14 0 0 1 126 60" stroke="#92400E" stroke-width="3" fill="none"/>
+    <rect x="96" y="60" width="32" height="18" rx="4" fill="#FDE68A" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="142" cy="76" r="5" fill="#EF4444" stroke="#332922" stroke-width="1.4"/>
+    <rect x="78" y="68" width="9" height="11" rx="2" fill="#38BDF8" stroke="#332922" stroke-width="1.4"/>
+    <circle cx="62" cy="36" r="9" fill="url(#t12-2-a3-hp-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M53 34 Q62 22 71 34" fill="#78350F"/>
+    <path d="M48 48 L74 48 L78 78 L46 78 Z" fill="#FDE047" stroke="#332922" stroke-width="1.8"/>
+    <path d="M72 56 L86 58" stroke="#E09152" stroke-width="4.5"/>
+    <polygon points="84,50 94,58 84,60" fill="#FEF3C7" stroke="#332922" stroke-width="1.3"/>
+    <circle cx="162" cy="36" r="9" fill="url(#t12-2-a3-hp-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M153 34 Q162 22 171 34" fill="#1E293B"/>
+    <path d="M148 48 L174 48 L178 78 L146 78 Z" fill="#60A5FA" stroke="#332922" stroke-width="1.8"/>
+    <path d="M150 56 L136 52" stroke="#E09152" stroke-width="4.5"/>
+    <rect x="131" y="44" width="8" height="10" rx="2" fill="#FDE68A" stroke="#332922" stroke-width="1.4"/>
+  
+  </g>
+</svg>

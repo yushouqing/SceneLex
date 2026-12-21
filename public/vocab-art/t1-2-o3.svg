@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="34" width="152" height="94" rx="10" fill="#FFFBEB" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M24 38 L100 90 L176 38" fill="none" stroke="#1E293B" stroke-width="2.4"/>
-  <rect x="142" y="48" width="22" height="26" rx="3" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
-  <line x1="42" y1="90" x2="96" y2="90" stroke="#94A3B8" stroke-width="3.2"/>
-  <rect x="42" y="100" width="84" height="18" rx="4" fill="#FEF08A" stroke="#D97706" stroke-width="2.2"/>
-  <text x="84" y="113" text-anchor="middle" font-size="11" font-weight="800" fill="#78350F" font-family="monospace">10001</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="t1-2-o3-cream" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FBF5EA"/><stop offset="100%" stop-color="#E4D7C3"/></linearGradient><linearGradient id="t1-2-o3-coral" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFB2A6"/><stop offset="52%" stop-color="#F05B4F"/><stop offset="100%" stop-color="#B82E26"/></linearGradient><linearGradient id="t1-2-o3-gold" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFF2AC"/><stop offset="52%" stop-color="#F8B928"/><stop offset="100%" stop-color="#C67B05"/></linearGradient><radialGradient id="t1-2-o3-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#F2FAFF" stop-opacity="0.94"/><stop offset="66%" stop-color="#E5F0FA" stop-opacity="0.48"/><stop offset="100%" stop-color="#E5F0FA" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="78" rx="88" ry="60" fill="url(#t1-2-o3-aura)"/><ellipse cx="100" cy="134" rx="72" ry="9" fill="#2B2520" opacity="0.14"/><g transform="translate(100,82) rotate(-3)">
+      <rect x="-74" y="-44" width="148" height="88" rx="9" fill="#2B2520" opacity="0.14"/>
+      <rect x="-74" y="-46" width="148" height="88" rx="9" fill="url(#t1-2-o3-cream)" stroke="#332922" stroke-width="2.4"/>
+      <line x1="-64" y1="-39" x2="64" y2="-39" stroke="#3584E4" stroke-width="4" stroke-dasharray="10 10"/>
+      <line x1="-54" y1="-39" x2="64" y2="-39" stroke="#E13D3D" stroke-width="4" stroke-dasharray="10 10"/>
+      <line x1="-64" y1="35" x2="64" y2="35" stroke="#3584E4" stroke-width="4" stroke-dasharray="10 10"/>
+      <rect x="42" y="-30" width="24" height="28" rx="3" fill="url(#t1-2-o3-coral)" stroke="#332922" stroke-width="1.7"/>
+      <circle cx="54" cy="-16" r="6" fill="url(#t1-2-o3-gold)" stroke="#332922" stroke-width="1.2"/>
+      <path d="M22 -22 Q29 -27 36 -22 M22 -14 Q29 -19 36 -14" fill="none" stroke="#64748B" stroke-width="1.6"/>
+      <line x1="-60" y1="-10" x2="6" y2="-10" stroke="#94A3B8" stroke-width="3.4"/>
+      <line x1="-60" y1="3" x2="-4" y2="3" stroke="#94A3B8" stroke-width="3.4"/>
+      <rect x="-6" y="7" width="72" height="22" rx="5" fill="url(#t1-2-o3-gold)" stroke="#332922" stroke-width="2.1"/>
+      <text x="30" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#332922">10001</text>
+    </g><path d="M164,116.5 L165.87,120.13 L169.5,122 L165.87,123.87 L164,127.5 L162.13,123.87 L158.5,122 L162.13,120.13 Z" fill="#FDE047" stroke="#332922" stroke-width="1.2"/><path d="M36,25 L37.7,28.3 L41,30 L37.7,31.7 L36,35 L34.3,31.7 L31,30 L34.3,28.3 Z" fill="#8FD3FF" stroke="#332922" stroke-width="1.2"/></svg>

@@ -1,3 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="96" rx="70" ry="34" fill="#38BDF8" stroke="#16A34A" stroke-width="5"/>
-  <circle cx="100" cy="74" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="2.2"/>
-  <polygon points="114,74 128,78 114,82" fill="#F97316"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-2-o6-dp-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+    <linearGradient id="t12-2-o6-dp-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E7E5E4"/><stop offset="100%" stop-color="#A8A29E"/></linearGradient>
+    <linearGradient id="t12-2-o6-dp-duck" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="100" cy="128" rx="82" ry="12" fill="#2B2520" opacity="0.14"/>
+    <ellipse cx="100" cy="112" rx="80" ry="28" fill="#86EFAC" stroke="#332922" stroke-width="2"/>
+    <ellipse cx="100" cy="110" rx="68" ry="21" fill="url(#t12-2-o6-dp-water)" stroke="#332922" stroke-width="2"/>
+    <rect x="128" y="84" width="12" height="28" rx="2" fill="url(#t12-2-o6-dp-stone)" stroke="#332922" stroke-width="1.9"/>
+    <ellipse cx="134" cy="84" rx="24" ry="8" fill="url(#t12-2-o6-dp-stone)" stroke="#332922" stroke-width="2"/>
+    <rect x="130" y="60" width="8" height="24" rx="2" fill="url(#t12-2-o6-dp-stone)" stroke="#332922" stroke-width="1.8"/>
+    <ellipse cx="134" cy="60" rx="13" ry="5" fill="#F5F5F4" stroke="#332922" stroke-width="1.8"/>
+    <path d="M134 55 Q116 32 108 82" stroke="#E0F2FE" stroke-width="3.6" fill="none"/>
+    <path d="M134 55 Q152 32 160 82" stroke="#E0F2FE" stroke-width="3.6" fill="none"/>
+    <path d="M134 55 Q134 22 134 55" stroke="#BAE6FD" stroke-width="4" fill="none"/>
+    <circle cx="118" cy="40" r="2.5" fill="#FFFFFF"/>
+    <circle cx="150" cy="40" r="2.5" fill="#FFFFFF"/>
+    <circle cx="134" cy="28" r="2.8" fill="#FFFFFF"/>
+    <ellipse cx="68" cy="116" rx="22" ry="6" stroke="#E0F2FE" stroke-width="1.6" fill="none"/>
+    <path d="M96 112 A10 4.5 0 1 1 90 109 L94 112 Z" fill="#22C55E" stroke="#332922" stroke-width="1.4"/>
+    <ellipse cx="64" cy="108" rx="14" ry="8" fill="url(#t12-2-o6-dp-duck)" stroke="#332922" stroke-width="1.9"/>
+    <circle cx="76" cy="96" r="8" fill="url(#t12-2-o6-dp-duck)" stroke="#332922" stroke-width="1.9"/>
+    <polygon points="84,96 92,99 84,102" fill="#F97316" stroke="#332922" stroke-width="1.4"/>
+    <circle cx="78" cy="94" r="1.4" fill="#332922"/>
+    <path d="M56 106 Q64 114 71 106" fill="#FDE047" stroke="#332922" stroke-width="1.5"/>
+    <ellipse cx="42" cy="112" rx="7" ry="4.5" fill="url(#t12-2-o6-dp-duck)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="48" cy="106" r="4.5" fill="url(#t12-2-o6-dp-duck)" stroke="#332922" stroke-width="1.5"/>
+    <polygon points="52,106 56,107.5 52,109" fill="#F97316"/>
+    <line x1="28" y1="112" x2="26" y2="78" stroke="#15803D" stroke-width="2.2"/>
+    <rect x="23" y="70" width="6" height="12" rx="3" fill="#78350F" stroke="#332922" stroke-width="1.3"/>
+  
+  </g>
+</svg>

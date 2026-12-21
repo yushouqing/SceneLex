@@ -1,3 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="54" width="136" height="52" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="34" y="62" width="120" height="36" rx="6" fill="#22C55E"/>
-  <rect x="162" y="68" width="12" height="24" rx="3" fill="#475569"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-6-o8-sf-heart" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+    <linearGradient id="t12-6-o8-sf-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#15803D"/></linearGradient>
+    <linearGradient id="t12-6-o8-sf-fig" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="58" cy="134" rx="38" ry="8" fill="#2B2520" opacity="0.14"/>
+    <ellipse cx="144" cy="134" rx="38" ry="8" fill="#2B2520" opacity="0.14"/>
+    <rect x="24" y="34" width="66" height="86" rx="14" fill="#FFFDF8" stroke="#332922" stroke-width="2.2"/>
+    <path d="M57 82 C36 68 34 46 50 46 C55 46 57 52 57 52 C57 52 59 46 64 46 C80 46 78 68 57 82 Z" fill="url(#t12-6-o8-sf-heart)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M36 64 H46 L51 56 L57 72 L62 60 L66 64 H78" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+    <rect x="34" y="96" width="46" height="12" rx="4" fill="#E2E8F0" stroke="#332922" stroke-width="1.5"/>
+    <rect x="36" y="98" width="40" height="8" rx="3" fill="url(#t12-6-o8-sf-bar)"/>
+    <circle cx="144" cy="78" r="42" stroke="#5EEAD4" stroke-width="3.5" stroke-dasharray="6 4" fill="none"/>
+    <line x1="126" y1="126" x2="136" y2="86" stroke="#1E293B" stroke-width="6"/>
+    <line x1="162" y1="126" x2="152" y2="86" stroke="#1E293B" stroke-width="6"/>
+    <path d="M132 88 Q144 50 166 54" stroke="#1D4ED8" stroke-width="13" fill="none"/>
+    <path d="M164 54 Q174 72 168 96" stroke="#FDBA74" stroke-width="5.5" fill="none"/>
+    <circle cx="164" cy="40" r="8.5" fill="#FDBA74" stroke="#332922" stroke-width="1.8"/>
+  
+  </g>
+</svg>

@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="16" width="46" height="72" rx="8" fill="#1E293B" stroke="#1E293B" stroke-width="2.4"/>
-  <rect x="34" y="24" width="34" height="54" rx="3" fill="#FEF3C7"/>
-  <line x1="42" y1="62" x2="60" y2="42" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
-  <path d="M84 52 H122" stroke="#2563EB" stroke-width="4"/>
-  <polygon points="130,52 118,44 118,60" fill="#2563EB"/>
-  <g transform="translate(170,52) scale(0.72)">
-    <path d="M-24 44 Q-24 14 0 14 Q24 14 24 44 Z" fill="#2563EB" stroke="#1E293B" stroke-width="2.4"/>
-    <circle cx="0" cy="0" r="16" fill="#FDBA74" stroke="#1E293B" stroke-width="2.4"/>
-    <path d="M-16 -4 Q-16 -22 0 -22 Q16 -22 16 -4 Q12 -12 0 -13 Q-12 -12 -16 -4 Z" fill="#334155" stroke="#1E293B" stroke-width="2"/>
-    <circle cx="-5.5" cy="-2" r="2" fill="#1E293B"/>
-    <circle cx="5.5" cy="-2" r="2" fill="#1E293B"/>
-    <path d="M-5 5 Q0 10 5 5" fill="none" stroke="#1E293B" stroke-width="2"/>
-  </g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><radialGradient id="t314a4_skin" cx="35%" cy="28%" r="75%"><stop offset="0%" stop-color="#FEE3C6"/><stop offset="62%" stop-color="#F5BA8C"/><stop offset="100%" stop-color="#DE915D"/></radialGradient><linearGradient id="t314a4_bubble" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient></defs>
+  <ellipse cx="112" cy="95" rx="76" ry="6.5" fill="#2B2520" opacity="0.14"/>
+  <g transform="translate(74.0,58.0) scale(0.92)"><path d="M -21 30 Q -21 4 0 4 Q 21 4 21 30 Z" fill="#4F46E5" stroke="#332922" stroke-width="2.2"/><path d="M -13 24 Q -13 10 -2 8" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.38"/><rect x="-5.5" y="-1" width="11" height="9" rx="3" fill="url(#t314a4_skin)" stroke="#332922" stroke-width="1.8"/><path d="M -8 5 Q 0 11 8 5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/><circle cx="-15.5" cy="-14" r="3.8" fill="url(#t314a4_skin)" stroke="#332922" stroke-width="1.8"/><circle cx="15.5" cy="-14" r="3.8" fill="url(#t314a4_skin)" stroke="#332922" stroke-width="1.8"/><circle cx="0" cy="-14" r="15.5" fill="url(#t314a4_skin)" stroke="#332922" stroke-width="2.2"/><path d="M -15.5 -16 Q -16 -32 2 -32 Q 16 -31 15.5 -15 Q 9 -23 -2 -20 Q -10 -19 -15.5 -16 Z" fill="#451A03" stroke="#332922" stroke-width="2.0"/><path d="M -7 -26 Q 2 -28 8 -25" fill="none" stroke="#78350F" stroke-width="1.8" opacity="0.65"/><ellipse cx="-9" cy="-9.5" rx="3" ry="1.8" fill="#F87171" opacity="0.34"/><ellipse cx="9" cy="-9.5" rx="3" ry="1.8" fill="#F87171" opacity="0.34"/><circle cx="-5.5" cy="-14" r="2.1" fill="#332922"/><circle cx="5.5" cy="-14" r="2.1" fill="#332922"/><circle cx="-6.1" cy="-14.7" r="0.7" fill="#FFFFFF"/><circle cx="4.9" cy="-14.7" r="0.7" fill="#FFFFFF"/><ellipse cx="0" cy="-6.8" rx="3.2" ry="2.6" fill="#E11D48" stroke="#332922" stroke-width="1.6"/></g>
+  <rect x="92" y="42" width="12" height="22" rx="3" transform="rotate(14 98 53)" fill="#1E293B" stroke="#332922" stroke-width="1.6"/>
+  <circle cx="98" cy="56" r="5" fill="#F5BA8C" stroke="#332922" stroke-width="1.5"/>
+  <path d="M 118 20 Q 118 12 130 12 L 180 12 Q 194 12 194 26 L 194 56 Q 194 68 180 68 L 136 68 L 118 76 L 122 62 Q 118 58 118 52 Z" fill="url(#t314a4_bubble)" stroke="#332922" stroke-width="2.3"/>
+  <g transform="translate(154,40) rotate(-38)"><rect x="-4" y="-8" width="8" height="24" rx="3" fill="#64748B" stroke="#332922" stroke-width="1.5"/><path d="M -8 -18 A 9 9 0 1 1 8 -18 L 4 -10 L -4 -10 Z" fill="#94A3B8" stroke="#332922" stroke-width="1.5"/><rect x="-3" y="-20" width="6" height="8" fill="#E0F2FE"/></g>
+  <path d="M 174.0 43.3 C 177.0 46.9 177.5 51.2 174.0 52.3 C 170.5 51.2 171.0 46.9 174.0 43.3 Z" fill="#38BDF8" stroke="#332922" stroke-width="1.2"/><ellipse cx="173.1" cy="48.6" rx="0.7" ry="1.2" fill="#FFFFFF" opacity="0.72"/>
+  <path d="M 36.0 23.2 L 37.4 26.6 L 40.8 28.0 L 37.4 29.4 L 36.0 32.8 L 34.6 29.4 L 31.2 28.0 L 34.6 26.6 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.9"/>
+</svg>

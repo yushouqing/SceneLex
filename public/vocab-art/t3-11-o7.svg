@@ -1,10 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="20" width="108" height="122" rx="4" fill="#1E293B" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="40" y="16" width="24" height="10" fill="#FDE68A" transform="rotate(-24 52 21)"/>
-  <rect x="136" y="16" width="24" height="10" fill="#FDE68A" transform="rotate(24 148 21)"/>
-  <path d="M100 38 Q122 66 116 102 H84 Q78 66 100 38 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
-  <circle cx="100" cy="68" r="8" fill="#38BDF8"/>
-  <polygon points="84,88 70,108 86,104" fill="#EF4444"/>
-  <polygon points="116,88 130,108 114,104" fill="#EF4444"/>
-  <polygon points="92,104 100,126 108,104" fill="#F97316"/>
-  <path d="M66,42 L67.68,46.32 L72,48 L67.68,49.68 L66,54 L64.32,49.68 L60,48 L64.32,46.32 Z" fill="#FACC15"/>
-  <path d="M136,39 L137.4,42.6 L141,44 L137.4,45.4 L136,49 L134.6,45.4 L131,44 L134.6,42.6 Z" fill="#FACC15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t311o7_space" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E1B4B"/><stop offset="60%" stop-color="#312E81"/><stop offset="100%" stop-color="#4338CA"/></linearGradient><linearGradient id="t311o7_planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#EA580C"/></linearGradient><linearGradient id="t311o7_tape" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="100%" stop-color="#FDE047"/></linearGradient></defs>
+  <ellipse cx="100" cy="144" rx="56" ry="7" fill="#2B2520" opacity="0.14"/>
+  <path d="M 48 20 L 152 20 L 152 122 L 136 138 L 48 138 Z" fill="url(#t311o7_space)" stroke="#332922" stroke-width="2.6"/>
+  <path d="M 55 27 L 145 27 L 145 120 L 134 131 L 55 131 Z" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.45"/>
+  <polygon points="152,122 136,122 136,138" fill="#E2E8F0" stroke="#332922" stroke-width="2"/>
+  <circle cx="122" cy="54" r="14" fill="url(#t311o7_planet)" stroke="#FFF7ED" stroke-width="1.3"/>
+  <ellipse cx="122" cy="54" rx="22" ry="5.5" transform="rotate(-18 122 54)" fill="none" stroke="#FDE047" stroke-width="3"/>
+  <g transform="translate(88,80) rotate(-32)"><path d="M -9 18 L 0 36 L 9 18 Z" fill="#FACC15"/><path d="M -5 18 L 0 28 L 5 18 Z" fill="#EF4444"/><polygon points="-9,10 -17,22 -9,20" fill="#EF4444" stroke="#332922" stroke-width="1.4"/><polygon points="9,10 17,22 9,20" fill="#EF4444" stroke="#332922" stroke-width="1.4"/><path d="M -9 18 L -9 -6 Q 0 -28 9 -6 L 9 18 Z" fill="#F8FAFC" stroke="#332922" stroke-width="1.9"/><path d="M -6 -10 Q 0 -22 6 -10 Z" fill="#EF4444"/><circle cx="0" cy="2" r="4.5" fill="#38BDF8" stroke="#332922" stroke-width="1.4"/></g>
+  <path d="M 68.0 39.0 L 69.5 42.5 L 73.0 44.0 L 69.5 45.5 L 68.0 49.0 L 66.5 45.5 L 63.0 44.0 L 66.5 42.5 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="0.5"/>
+  <path d="M 130.0 91.5 L 131.3 94.7 L 134.5 96.0 L 131.3 97.3 L 130.0 100.5 L 128.7 97.3 L 125.5 96.0 L 128.7 94.7 Z" fill="#E0F2FE" stroke="#38BDF8" stroke-width="0.5"/>
+  <path d="M 72.0 110.4 L 73.1 112.9 L 75.6 114.0 L 73.1 115.1 L 72.0 117.6 L 70.9 115.1 L 68.4 114.0 L 70.9 112.9 Z" fill="#FFFFFF" stroke="#FDE047" stroke-width="0.4"/>
+  <rect x="38" y="16" width="24" height="9" rx="1.5" transform="rotate(-24 50 20)" fill="url(#t311o7_tape)" opacity="0.88" stroke="#332922" stroke-width="1.3"/>
+  <rect x="138" y="16" width="24" height="9" rx="1.5" transform="rotate(24 150 20)" fill="url(#t311o7_tape)" opacity="0.88" stroke="#332922" stroke-width="1.3"/>
+  <rect x="38" y="130" width="24" height="9" rx="1.5" transform="rotate(20 50 134)" fill="url(#t311o7_tape)" opacity="0.88" stroke="#332922" stroke-width="1.3"/>
+</svg>

@@ -1,3 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M72 48 L44 18 M62 34 L40 34 M128 48 L156 18 M138 34 L160 34" fill="none" stroke="#78350F" stroke-width="8" stroke-linecap="round"/>
-  <ellipse cx="100" cy="92" rx="34" ry="42" fill="#B45309" stroke="#1E293B" stroke-width="3"/>
-  <circle cx="100" cy="118" r="8" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1116o5_deer" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E6B88A"/><stop offset="52%" stop-color="#C48A52"/><stop offset="100%" stop-color="#8B5A2B"/></linearGradient><linearGradient id="t1116o5_moose" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#6B442A"/><stop offset="55%" stop-color="#4A2C1A"/><stop offset="100%" stop-color="#2B180E"/></linearGradient><linearGradient id="t1116o5_antler" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#B45309"/></linearGradient></defs>
+  <ellipse cx="54" cy="146" rx="36" ry="6" fill="#2B2520" opacity="0.15"/><ellipse cx="142" cy="146" rx="46" ry="7" fill="#2B2520" opacity="0.17"/>
+   <!-- Left: Graceful Stag / Deer (real anatomy + branched antlers) -->
+   <path d="M30 96 C20 96 14 90 16 82 C22 84 26 90 30 94 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.5"/>
+   <path d="M36 106 L32 126 L30 142" fill="none" stroke="#9A6B3C" stroke-width="5.2"/>
+   <path d="M46 106 L48 126 L46 142" fill="none" stroke="#8B5A2B" stroke-width="4.6"/>
+   <path d="M64 106 L62 126 L60 142" fill="none" stroke="#8B5A2B" stroke-width="4.6"/>
+   <path d="M74 106 L78 126 L80 142" fill="none" stroke="#9A6B3C" stroke-width="5.2"/>
+   <path d="M28 142 H33 M44 142 H49 M58 142 H63 M77 142 H83" stroke="#332922" stroke-width="3.2"/>
+   <path d="M26 96 C28 84 56 80 78 88 C86 92 84 108 72 110 C56 112 36 112 26 96 Z" fill="url(#t1116o5_deer)" stroke="#332922" stroke-width="1.9"/>
+   <path d="M44 108 Q60 112 72 106" fill="none" stroke="#FFFBEB" stroke-width="4.2"/>
+   <circle cx="42" cy="92" r="2.2" fill="#FEF3C7" opacity="0.85"/>
+   <circle cx="51" cy="96" r="2" fill="#FEF3C7" opacity="0.85"/>
+   <circle cx="56" cy="90" r="1.8" fill="#FEF3C7" opacity="0.85"/>
+   <path d="M66 90 L70 58 L82 62 L78 96 Z" fill="url(#t1116o5_deer)" stroke="#332922" stroke-width="1.9"/>
+   <path d="M68 58 C64 46 58 46 56 54 C60 58 64 58 68 58 Z" fill="#C48A52" stroke="#332922" stroke-width="1.5"/>
+   <path d="M66 58 C68 48 80 48 86 56 L95 62 Q94 68 86 68 L72 68 Z" fill="url(#t1116o5_deer)" stroke="#332922" stroke-width="1.9"/>
+   <circle cx="94" cy="63" r="2.4" fill="#332922"/>
+   <circle cx="77" cy="57" r="2" fill="#332922"/>
+   <path d="M68 49 Q62 34 50 26 M60 40 L58 28 M55 32 L46 32" fill="none" stroke="#92400E" stroke-width="3.2"/>
+   <path d="M74 49 Q80 32 90 22 M78 38 L80 25 M84 30 L94 31" fill="none" stroke="#78350F" stroke-width="3.2"/>
+   <!-- Right: Massive Bull Moose (shoulder hump + bell dewlap + bulbous snout + palmate flat antlers) -->
+   <path d="M116 106 L112 128 L112 142" fill="none" stroke="#4A2C1A" stroke-width="7.2"/>
+   <path d="M129 106 L128 128 L128 142" fill="none" stroke="#D6B08A" stroke-width="6.2"/>
+   <path d="M150 106 L152 128 L152 142" fill="none" stroke="#D6B08A" stroke-width="6.2"/>
+   <path d="M162 106 L166 128 L166 142" fill="none" stroke="#4A2C1A" stroke-width="7.2"/>
+   <path d="M108 142 H116 M124 142 H132 M148 142 H156 M162 142 H170" stroke="#332922" stroke-width="3.8"/>
+   <path d="M108 92 C110 72 136 60 158 66 C174 70 176 98 164 110 C148 114 122 114 108 92 Z" fill="url(#t1116o5_moose)" stroke="#332922" stroke-width="2.1"/>
+   <path d="M158 76 Q168 62 178 62 L174 88 Z" fill="#4A2C1A" stroke="#332922" stroke-width="1.9"/>
+   <path d="M168 84 Q166 98 160 102 Q158 92 162 82 Z" fill="#2B180E" stroke="#332922" stroke-width="1.5"/>
+   <path d="M166 60 C176 58 190 66 190 78 C188 86 176 86 168 80 L164 68 Z" fill="url(#t1116o5_moose)" stroke="#332922" stroke-width="2"/>
+   <circle cx="174" cy="67" r="2.2" fill="#FEF3C7"/><circle cx="174" cy="67" r="1.2" fill="#332922"/>
+   <circle cx="186" cy="76" r="1.8" fill="#1C1917"/>
+   <!-- Broad palmate flat moose antlers -->
+   <path d="M162 56 C146 52 130 38 124 22 C130 22 134 28 138 20 C142 26 146 18 150 26 C154 22 160 32 164 46 Z" fill="url(#t1116o5_antler)" stroke="#332922" stroke-width="1.8"/>
+   <path d="M170 54 C178 38 188 22 194 28 C190 36 198 36 192 44 C186 48 180 54 174 58 Z" fill="url(#t1116o5_antler)" stroke="#332922" stroke-width="1.8"/>
+</svg>

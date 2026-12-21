@@ -1,3 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="112" cy="82" rx="64" ry="12" fill="#78350F"/>
-  <line x1="112" y1="82" x2="112" y2="34" stroke="#16A34A" stroke-width="6"/>
-  <path d="M112 52 Q82 28 74 44 Z M112 46 Q142 22 150 38 Z" fill="#22C55E"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1111a1_soil" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#92400E"/><stop offset="100%" stop-color="#451A03"/></linearGradient><radialGradient id="t1111a1_sun" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/></radialGradient></defs>
+  <rect x="10" y="64" width="204" height="32" rx="10" fill="url(#t1111a1_soil)" stroke="#332922" stroke-width="1.8"/>
+   <circle cx="192" cy="24" r="12" fill="url(#t1111a1_sun)" stroke="#332922" stroke-width="1.6"/>
+   <path d="M44 74 C36 78 36 88 46 88 C56 88 56 78 44 74 Z" fill="#F59E0B" stroke="#332922" stroke-width="1.5"/>
+   <path d="M46 88 Q44 92 48 94" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
+   <path d="M108 74 C100 78 100 88 110 88 C120 88 120 78 108 74 Z" fill="#F59E0B" stroke="#332922" stroke-width="1.5"/>
+   <path d="M108 74 Q108 56 118 52" fill="none" stroke="#22C55E" stroke-width="4"/>
+   <path d="M110 88 Q106 94 114 95" fill="none" stroke="#FDE68A" stroke-width="1.8"/>
+   <path d="M168 74 V38" stroke="#16A34A" stroke-width="4.8"/>
+   <path d="M168 48 C150 48 144 30 160 28 C166 36 168 44 168 48 Z" fill="#4ADE80" stroke="#332922" stroke-width="1.5"/>
+   <path d="M168 44 C186 44 192 26 176 24 C170 32 168 40 168 44 Z" fill="#22C55E" stroke="#332922" stroke-width="1.5"/>
+   <path d="M168 74 Q160 88 152 92 M168 74 Q176 86 184 92" fill="none" stroke="#F5DEB3" stroke-width="2"/>
+   <path d="M68 44 H88 M82 39 L90 44 L82 49" fill="none" stroke="#16A34A" stroke-width="2.2"/>
+   <path d="M128 44 H144 M138 39 L146 44 L138 49" fill="none" stroke="#16A34A" stroke-width="2.2"/>
+</svg>

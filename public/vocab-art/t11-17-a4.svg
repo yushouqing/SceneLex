@@ -1,4 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="52" r="24" fill="#64748B"/>
-  <path d="M88 52 H128" stroke="#16A34A" stroke-width="6"/>
-  <polygon points="136,52 122,40 122,64" fill="#16A34A"/>
-  <circle cx="172" cy="52" r="24" fill="#22C55E"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1117a4_old" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#475569"/><stop offset="55%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/></linearGradient><linearGradient id="t1117a4_new" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#0D9488"/></linearGradient></defs>
+  <ellipse cx="44" cy="92" rx="26" ry="5" fill="#2B2520" opacity="0.14"/><ellipse cx="186" cy="92" rx="28" ry="5" fill="#2B2520" opacity="0.14"/>
+   <rect x="24" y="34" width="38" height="54" rx="5" fill="url(#t1117a4_old)" stroke="#332922" stroke-width="1.8"/>
+   <ellipse cx="43" cy="34" rx="19" ry="5" fill="#64748B" stroke="#332922" stroke-width="1.5"/>
+   <line x1="24" y1="52" x2="62" y2="52" stroke="#94A3B8" stroke-width="2.2"/>
+   <line x1="24" y1="70" x2="62" y2="70" stroke="#94A3B8" stroke-width="2.2"/>
+   <path d="M43 56 C38 62 38 68 43 68 C48 68 48 62 43 56 Z" fill="#FDE047"/>
+   <rect x="80" y="36" width="64" height="30" rx="15" fill="url(#t1117a4_new)" stroke="#332922" stroke-width="2"/>
+   <circle cx="128" cy="51" r="11" fill="#FFFFFF" stroke="#332922" stroke-width="1.7"/>
+   <path d="M90 51 H110" stroke="#DCFCE7" stroke-width="3"/>
+   <polygon points="164,84 176,56 206,56 196,84" fill="#2563EB" stroke="#332922" stroke-width="1.7"/>
+   <line x1="184" y1="56" x2="184" y2="84" stroke="#93C5FD" stroke-width="1.2"/>
+   <line x1="170" y1="70" x2="201" y2="70" stroke="#93C5FD" stroke-width="1.2"/>
+   <circle cx="188" cy="24" r="12" fill="#FDE047" stroke="#332922" stroke-width="1.6"/>
+</svg>

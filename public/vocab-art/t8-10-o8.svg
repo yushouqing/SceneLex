@@ -1,3 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="24,106 58,42 142,42 176,106" fill="#2563EB" stroke="#1E293B" stroke-width="2.8"/>
-  <polygon points="64,52 136,52 152,86 48,86" fill="#BAE6FD" stroke="#FFFFFF" stroke-width="3"/>
-  <circle cx="100" cy="68" r="11" fill="#FDE047"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-10-o8-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+  <linearGradient id="t8-10-o8-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-10-o8-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-10-o8-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-10-o8-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-10-o8-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-10-o8-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0C2"/><stop offset="100%" stop-color="#F0B68A"/></linearGradient>
+  <radialGradient id="t8-10-o8-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+  <linearGradient id="t8-10-o8-beam" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.88"/><stop offset="65%" stop-color="#FDE68A" stop-opacity="0.32"/><stop offset="100%" stop-color="#FEF9C3" stop-opacity="0"/></linearGradient>
+</defs>
+
+  <!-- warm glowing sun pouring rays straight into the open sunroof -->
+  <circle cx="144" cy="28" r="20" fill="url(#t8-10-o8-glowYellow)"/>
+  <circle cx="144" cy="28" r="10" fill="url(#t8-10-o8-yellow)" stroke="#332922" stroke-width="1.6"/>
+  <polygon points="136,36 74,78 118,78" fill="url(#t8-10-o8-beam)" opacity="0.65"/>
+  <ellipse cx="100" cy="134" rx="82" ry="9" fill="#2B2520" opacity="0.14"/>
+  <!-- high 3/4 side view of coral road-trip SUV -->
+  <path d="M20 112 L24 88 Q28 80 44 76 L62 56 Q72 48 118 48 Q138 48 150 66 L172 78 Q182 82 182 96 V112 Q182 118 174 118 H28 Q20 118 20 112 Z" fill="url(#t8-10-o8-coral)" stroke="#332922" stroke-width="2.3"/>
+  <path d="M62 66 Q72 56 116 56 Q130 56 140 70 L142 78 H54 Z" fill="url(#t8-10-o8-glass)" stroke="#332922" stroke-width="1.7"/>
+  <!-- vividly highlighted WIDE PANORAMIC SUNROOF opening + tilted glass lid -->
+  <ellipse cx="98" cy="50" rx="34" ry="8" fill="url(#t8-10-o8-sky)" stroke="#332922" stroke-width="2.2"/>
+  <path d="M66 49 L92 38 H134 L126 50 Z" fill="url(#t8-10-o8-glass)" stroke="#332922" stroke-width="2" opacity="0.86"/>
+  <!-- happy waving passenger hand popping right out the open sunroof -->
+  <path d="M98 52 L98 34" stroke="#F5B223" stroke-width="7"/>
+  <circle cx="98" cy="30" r="4.5" fill="url(#t8-10-o8-skin)" stroke="#332922" stroke-width="1.5"/>
+  <g>
+    <circle cx="54" cy="118" r="16" fill="url(#t8-10-o8-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="54" cy="118" r="9.9" fill="url(#t8-10-o8-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="54" cy="118" r="4.0" fill="#332922"/>
+    <path d="M45.2 109.7 A11.5 11.5 0 0 1 59.6 107.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="148" cy="118" r="16" fill="url(#t8-10-o8-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="148" cy="118" r="9.9" fill="url(#t8-10-o8-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="148" cy="118" r="4.0" fill="#332922"/>
+    <path d="M139.2 109.7 A11.5 11.5 0 0 1 153.6 107.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+</svg>

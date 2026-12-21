@@ -1,3 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="100,18 164,80 100,142 36,80" fill="#F97316" stroke="#1E293B" stroke-width="3"/>
-  <path d="M72 90 Q100 50 128 84" fill="none" stroke="#1E293B" stroke-width="7"/>
-  <polygon points="136,92 118,86 132,72" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-4-o3-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-4-o3-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-4-o3-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-4-o3-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-4-o3-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="55%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="138" rx="84" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- ground meadow -->
+  <rect x="10" y="20" width="180" height="118" rx="16" fill="url(#t8-4-o3-grass)" stroke="#332922" stroke-width="1.8"/>
+  <!-- straight blocked road -->
+  <rect x="10" y="72" width="180" height="28" fill="url(#t8-4-o3-asphalt)" stroke="#332922" stroke-width="1.9"/>
+  <!-- curved orange-highlighted detour bypass loop below -->
+  <path d="M28 86 Q100 154 172 86" fill="none" stroke="#475569" stroke-width="24"/>
+  <!-- orange/white construction barricade blocking middle road -->
+  <rect x="74" y="66" width="52" height="18" rx="3" fill="url(#t8-4-o3-orange)" stroke="#332922" stroke-width="1.9"/>
+  <path d="M84 66 L76 84 M102 66 L94 84 M120 66 L112 84" stroke="#FFFFFF" stroke-width="5"/>
+  <!-- warning cone -->
+  <polygon points="100,48 90,68 110,68" fill="url(#t8-4-o3-orange)" stroke="#332922" stroke-width="1.7"/>
+  <line x1="94" y1="60" x2="106" y2="60" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- orange diamond detour arrow sign at left -->
+  <g transform="translate(100,32)">
+    <polygon points="0,-16 18,0 0,16 -18,0" fill="url(#t8-4-o3-orange)" stroke="#332922" stroke-width="2"/>
+    <path d="M-8 0 H4 M1 -5 L7 0 L1 5" fill="none" stroke="#332922" stroke-width="2.5"/>
+  </g>
+  <!-- rerouting curve arrow & car taking detour -->
+  <g>
+    <path d="M26 86 Q100 146 174 86" fill="none" stroke="#332922" stroke-width="7.2" stroke-dasharray="8 6"/>
+    <path d="M26 86 Q100 146 174 86" fill="none" stroke="#FACC15" stroke-width="4.2" stroke-dasharray="8 6"/>
+    <polygon points="175.6,84.7 171.9,96.1 163.7,86.0" fill="#FACC15" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(100,118) rotate(0) scale(0.72)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-4-o3-teal)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-4-o3-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-4-o3-teal)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+</svg>

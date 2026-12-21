@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M26 112 A74 74 0 0 1 174 112" fill="none" stroke="#EF4444" stroke-width="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t2-8-o8-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFFBF5" stop-opacity="0.94"/><stop offset="66%" stop-color="#F8E8E2" stop-opacity="0.48"/><stop offset="100%" stop-color="#F8E8E2" stop-opacity="0"/></radialGradient><linearGradient id="t2-8-o8-lemon" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFAD1"/><stop offset="52%" stop-color="#FDE047"/><stop offset="100%" stop-color="#D6A40A"/></linearGradient><linearGradient id="t2-8-o8-sage" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#D9FDE5"/><stop offset="52%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#4CB872"/></linearGradient><linearGradient id="t2-8-o8-mint" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#A6F4C0"/><stop offset="52%" stop-color="#26C961"/><stop offset="100%" stop-color="#14843D"/></linearGradient></defs><ellipse cx="100" cy="78" rx="88" ry="62" fill="url(#t2-8-o8-aura)"/><ellipse cx="100" cy="138" rx="58" ry="8.5" fill="#2B2520" opacity="0.14"/><path d="M26 112 A74 74 0 0 1 174 112" fill="none" stroke="#EF4444" stroke-width="8"/>
   <path d="M40 112 A60 60 0 0 1 160 112" fill="none" stroke="#FACC15" stroke-width="8"/>
   <path d="M54 112 A46 46 0 0 1 146 112" fill="none" stroke="#22C55E" stroke-width="8"/>
-  <circle cx="100" cy="112" r="28" fill="#FDE047" stroke="#F59E0B" stroke-width="3"/>
-  <rect x="20" y="112" width="160" height="24" rx="8" fill="#86EFAC" stroke="#1E293B" stroke-width="2.4"/>
+  <circle cx="100" cy="112" r="28" fill="url(#t2-8-o8-lemon)" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="20" y="112" width="160" height="24" rx="8" fill="url(#t2-8-o8-sage)" stroke="#332922" stroke-width="2.4"/>
   <line x1="100" y1="112" x2="100" y2="86" stroke="#15803D" stroke-width="4"/>
-  <path d="M100 94 Q84 82 80 94 Q92 102 100 94 Z" fill="#22C55E" stroke="#1E293B" stroke-width="1.8"/>
-  <path d="M100 90 Q116 78 120 90 Q108 98 100 90 Z" fill="#22C55E" stroke="#1E293B" stroke-width="1.8"/></svg>
+  <path d="M100 94 Q84 82 80 94 Q92 102 100 94 Z" fill="url(#t2-8-o8-mint)" stroke="#332922" stroke-width="1.8"/>
+  <path d="M100 90 Q116 78 120 90 Q108 98 100 90 Z" fill="url(#t2-8-o8-mint)" stroke="#332922" stroke-width="1.8"/></svg>

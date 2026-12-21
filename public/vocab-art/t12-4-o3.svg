@@ -1,3 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="94" y="24" width="12" height="114" fill="#78350F"/>
-  <polygon points="56,34 148,34 166,52 148,70 56,70" fill="#16A34A" stroke="#1E293B" stroke-width="2.6"/>
-  <polygon points="144,78 52,78 34,96 52,114 144,114" fill="#F59E0B" stroke="#1E293B" stroke-width="2.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-4-o3-tm-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E9C496"/><stop offset="100%" stop-color="#9A6B3E"/></linearGradient>
+    <linearGradient id="t12-4-o3-tm-tree" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#166534"/></linearGradient>
+    <linearGradient id="t12-4-o3-tm-blaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="64" cy="136" rx="46" ry="8" fill="#2B2520" opacity="0.14"/>
+    <ellipse cx="150" cy="136" rx="30" ry="7" fill="#2B2520" opacity="0.14"/>
+    <polygon points="32,88 52,42 72,88" fill="url(#t12-4-o3-tm-tree)" stroke="#332922" stroke-width="1.8"/>
+    <polygon points="26,112 52,66 78,112" fill="#15803D" stroke="#332922" stroke-width="1.8"/>
+    <rect x="30" y="52" width="10" height="82" rx="2" fill="#78350F" stroke="#332922" stroke-width="1.9"/>
+    <rect x="92" y="52" width="10" height="82" rx="2" fill="#78350F" stroke="#332922" stroke-width="1.9"/>
+    <polygon points="20,56 66,34 112,56" fill="#A47148" stroke="#332922" stroke-width="2.1"/>
+    <rect x="38" y="64" width="56" height="44" rx="4" fill="#FEF3C7" stroke="#332922" stroke-width="2"/>
+    <path d="M44 98 Q56 76 68 86 Q80 94 88 72" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+    <circle cx="44" cy="98" r="3" fill="#16A34A"/>
+    <circle cx="88" cy="72" r="3" fill="#DC2626"/>
+    <rect x="142" y="56" width="18" height="78" rx="4" fill="url(#t12-4-o3-tm-wood)" stroke="#332922" stroke-width="2.1"/>
+    <polygon points="130,68 172,68 184,78 172,88 130,88" fill="url(#t12-4-o3-tm-blaze)" stroke="#332922" stroke-width="2"/>
+    <polygon points="144,96 151,106 158,96 151,116" fill="#FDE047" stroke="#332922" stroke-width="1.5"/>
+    <line x1="142" y1="78" x2="168" y2="78" stroke="#332922" stroke-width="2"/>
+    <polyline points="162,73 169,78 162,83" stroke="#332922" stroke-width="2" fill="none"/>
+  
+  </g>
+</svg>

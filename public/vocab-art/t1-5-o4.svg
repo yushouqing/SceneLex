@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="20" width="124" height="122" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
-  <circle cx="62" cy="48" r="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
-  <path d="M57 48 L61 52 L68 43" fill="none" stroke="#16A34A" stroke-width="2.6"/>
-  <line x1="82" y1="48" x2="142" y2="48" stroke="#CBD5E1" stroke-width="4"/>
-  <circle cx="62" cy="80" r="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
-  <path d="M58 76 L66 84 M66 76 L58 84" stroke="#DC2626" stroke-width="2.6"/>
-  <line x1="82" y1="80" x2="136" y2="80" stroke="#CBD5E1" stroke-width="4"/>
-  <circle cx="62" cy="112" r="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
-  <text x="62" y="117" text-anchor="middle" font-size="14" font-weight="800" fill="#D97706">?</text>
-  <line x1="82" y1="112" x2="144" y2="112" stroke="#CBD5E1" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="t1-5-o4-wood" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#F2D2A9"/><stop offset="52%" stop-color="#C98A4B"/><stop offset="100%" stop-color="#875120"/></linearGradient><linearGradient id="t1-5-o4-paper" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FCF8F1"/><stop offset="100%" stop-color="#E7DEC9"/></linearGradient><linearGradient id="t1-5-o4-steel" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="52%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#8293A8"/></linearGradient><linearGradient id="t1-5-o4-green" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#9AF5B6"/><stop offset="52%" stop-color="#28B86A"/><stop offset="100%" stop-color="#137A44"/></linearGradient><linearGradient id="t1-5-o4-gold" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFF2AC"/><stop offset="52%" stop-color="#F8B928"/><stop offset="100%" stop-color="#C67B05"/></linearGradient><linearGradient id="t1-5-o4-coral" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFB2A6"/><stop offset="52%" stop-color="#F05B4F"/><stop offset="100%" stop-color="#B82E26"/></linearGradient><linearGradient id="t1-5-o4-cream" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FBF5EA"/><stop offset="100%" stop-color="#E4D7C3"/></linearGradient><linearGradient id="t1-5-o4-pink" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFD0E4"/><stop offset="52%" stop-color="#F472B6"/><stop offset="100%" stop-color="#BE185D"/></linearGradient><radialGradient id="t1-5-o4-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.94"/><stop offset="66%" stop-color="#F6ECE2" stop-opacity="0.48"/><stop offset="100%" stop-color="#F6ECE2" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="78" rx="88" ry="60" fill="url(#t1-5-o4-aura)"/><ellipse cx="100" cy="142" rx="62" ry="9" fill="#2B2520" opacity="0.14"/><g transform="translate(94,84) rotate(-4)">
+      <rect x="-50" y="-56" width="100" height="114" rx="10" fill="url(#t1-5-o4-wood)" stroke="#332922" stroke-width="2.4"/>
+      <rect x="-42" y="-44" width="84" height="94" rx="5" fill="url(#t1-5-o4-paper)" stroke="#332922" stroke-width="1.8"/>
+      <rect x="-20" y="-64" width="40" height="16" rx="5" fill="url(#t1-5-o4-steel)" stroke="#332922" stroke-width="2"/>
+      <circle cx="-24" cy="-22" r="9" fill="url(#t1-5-o4-green)" stroke="#332922" stroke-width="1.6"/>
+      <path d="M-28 -22 L-25 -19 L-20 -26" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+      <line x1="-8" y1="-22" x2="30" y2="-22" stroke="#64748B" stroke-width="3.4"/>
+      <circle cx="-24" cy="4" r="9" fill="url(#t1-5-o4-gold)" stroke="#332922" stroke-width="1.6"/>
+      <text x="-24" y="9" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#332922">?</text>
+      <line x1="-8" y1="4" x2="26" y2="4" stroke="#64748B" stroke-width="3.4"/>
+      <circle cx="-24" cy="30" r="9" fill="#FFFFFF" stroke="#332922" stroke-width="1.6"/>
+      <line x1="-8" y1="30" x2="30" y2="30" stroke="#CBD5E1" stroke-width="3.4"/>
+    </g><circle cx="152" cy="46" r="19" fill="url(#t1-5-o4-coral)" stroke="#332922" stroke-width="2.2"/><circle cx="152" cy="46" r="14" fill="url(#t1-5-o4-cream)" stroke="#332922" stroke-width="1.5"/><line x1="152" y1="46" x2="152" y2="36" stroke="#332922" stroke-width="2"/><line x1="152" y1="46" x2="160" y2="49" stroke="#E13D3D" stroke-width="2"/><rect x="148" y="22" width="8" height="6" rx="2" fill="url(#t1-5-o4-steel)" stroke="#332922" stroke-width="1.5"/><g transform="translate(154,108) rotate(18)">
+      <rect x="-6" y="-26" width="12" height="40" rx="2" fill="url(#t1-5-o4-gold)" stroke="#332922" stroke-width="1.9"/>
+      <polygon points="-6,14 0,26 6,14" fill="url(#t1-5-o4-cream)" stroke="#332922" stroke-width="1.6"/>
+      <rect x="-6" y="-32" width="12" height="7" rx="2" fill="url(#t1-5-o4-pink)" stroke="#332922" stroke-width="1.5"/>
+    </g></svg>

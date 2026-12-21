@@ -1,4 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M36 90 L58 58 H138 L162 90 Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="26" y="88" width="148" height="32" rx="10" fill="#FACC15" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="88" y="44" width="26" height="14" rx="3" fill="#1E293B"/>
-  <circle cx="58" cy="122" r="14" fill="#1E293B"/><circle cx="142" cy="122" r="14" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-1-o4-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-1-o4-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-1-o4-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-1-o4-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-1-o4-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-1-o4-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-1-o4-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C4B5FD"/><stop offset="55%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#6D28D9"/></linearGradient>
+  <radialGradient id="t8-1-o4-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="56" cy="128" rx="42" ry="7" fill="#2B2520" opacity="0.14"/>
+  <ellipse cx="146" cy="128" rx="42" ry="7" fill="#2B2520" opacity="0.14"/>
+  <!-- LEFT: rideshare car with location pin badge -->
+  <path d="M48 36 Q48 25 58 25 Q68 25 68 36 Q68 45 58 55 Q48 45 48 36 Z" fill="url(#t8-1-o4-purple)" stroke="#332922" stroke-width="1.9"/>
+  <circle cx="58" cy="35" r="4" fill="#FFFFFF"/>
+  <path d="M16 108 L18 93 Q20 88 26 87 L34 73 Q39 67 56 67 Q71 67 78 79 L89 87 Q95 90 95 98 V108 Q95 113 90 113 H22 Q16 113 16 108 Z" fill="url(#t8-1-o4-mint)" stroke="#332922" stroke-width="2"/>
+  <path d="M35 76 Q41 71 56 71 Q68 71 74 82 L75 86 H31 Z" fill="url(#t8-1-o4-glass)" stroke="#332922" stroke-width="1.6"/>
+  <line x1="53" y1="71" x2="53" y2="86" stroke="#332922" stroke-width="1.5"/>
+  <!-- small glowing windshield beacon -->
+  <rect x="66" y="79" width="7" height="5" rx="2" fill="#E879F9" stroke="#332922" stroke-width="1.1"/>
+  <rect x="86" y="92" width="8" height="6" rx="2" fill="#FEF08A" stroke="#332922" stroke-width="1.3"/>
+  <rect x="18" y="92" width="7" height="5" rx="2" fill="#EF4444" stroke="#332922" stroke-width="1.2"/>
+  <g>
+    <circle cx="35" cy="114" r="10.5" fill="url(#t8-1-o4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="35" cy="114" r="6.5" fill="url(#t8-1-o4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="35" cy="114" r="2.6" fill="#332922"/>
+    <path d="M29.2 108.5 A7.6 7.6 0 0 1 38.7 107.1" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="78" cy="114" r="10.5" fill="url(#t8-1-o4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="78" cy="114" r="6.5" fill="url(#t8-1-o4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="78" cy="114" r="2.6" fill="#332922"/>
+    <path d="M72.2 108.5 A7.6 7.6 0 0 1 81.7 107.1" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <line x1="101" y1="42" x2="101" y2="128" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 5"/>
+  <!-- RIGHT: classic yellow taxi -->
+  <rect x="136" y="56" width="22" height="11" rx="3.5" fill="url(#t8-1-o4-cream)" stroke="#332922" stroke-width="1.8"/>
+  <circle cx="147" cy="61" r="7" fill="url(#t8-1-o4-glowYellow)"/>
+  <path d="M106 108 L108 93 Q110 88 116 87 L124 73 Q129 67 146 67 Q161 67 168 79 L179 87 Q185 90 185 98 V108 Q185 113 180 113 H112 Q106 113 106 108 Z" fill="url(#t8-1-o4-yellow)" stroke="#332922" stroke-width="2"/>
+  <path d="M125 76 Q131 71 146 71 Q158 71 164 82 L165 86 H121 Z" fill="url(#t8-1-o4-glass)" stroke="#332922" stroke-width="1.6"/>
+  <line x1="143" y1="71" x2="143" y2="86" stroke="#332922" stroke-width="1.5"/>
+  <!-- checkered taxi band -->
+  <path d="M116 97 H176" stroke="#332922" stroke-width="4.5" stroke-dasharray="6 6"/>
+  <rect x="176" y="92" width="8" height="6" rx="2" fill="#FEF08A" stroke="#332922" stroke-width="1.3"/>
+  <rect x="108" y="92" width="7" height="5" rx="2" fill="#EF4444" stroke="#332922" stroke-width="1.2"/>
+  <g>
+    <circle cx="125" cy="114" r="10.5" fill="url(#t8-1-o4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="125" cy="114" r="6.5" fill="url(#t8-1-o4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="125" cy="114" r="2.6" fill="#332922"/>
+    <path d="M119.2 108.5 A7.6 7.6 0 0 1 128.7 107.1" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="168" cy="114" r="10.5" fill="url(#t8-1-o4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="168" cy="114" r="6.5" fill="url(#t8-1-o4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="168" cy="114" r="2.6" fill="#332922"/>
+    <path d="M162.2 108.5 A7.6 7.6 0 0 1 171.7 107.1" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+</svg>

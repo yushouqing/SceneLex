@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="136" cy="96" r="34" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
-  <circle cx="136" cy="96" r="22" fill="none" stroke="#CBD5E1" stroke-width="2"/>
-  <path d="M160,49 L162.52,55.48 L169,58 L162.52,60.52 L160,67 L157.48,60.52 L151,58 L157.48,55.48 Z" fill="#38BDF8"/>
-  <path d="M36 42 H98 L90 128 H28 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="36" y="56" width="58" height="12" fill="#EF4444" opacity="0.8"/>
-  <rect x="34" y="84" width="58" height="12" fill="#EF4444" opacity="0.8"/>
-  <rect x="48" y="42" width="12" height="86" fill="#EF4444" opacity="0.5"/>
-  <rect x="74" y="42" width="12" height="86" fill="#EF4444" opacity="0.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t312o6_cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient><linearGradient id="t312o6_wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F3C997"/><stop offset="100%" stop-color="#9E6230"/></linearGradient></defs>
+  <ellipse cx="100" cy="144" rx="52" ry="7" fill="#2B2520" opacity="0.14"/>
+  <circle cx="100" cy="24" r="10" fill="url(#t312o6_wood)" stroke="#332922" stroke-width="2.3"/>
+  <path d="M 94 26 Q 100 42 106 26" fill="none" stroke="#EF4444" stroke-width="4"/>
+  <path d="M 94 38 L 106 38 L 146 128 Q 124 138 100 130 Q 76 138 54 128 Z" fill="url(#t312o6_cloth)" stroke="#332922" stroke-width="2.5"/>
+  <path d="M 74 86 L 126 86 M 64 108 L 136 108" stroke="#EF4444" stroke-width="5" opacity="0.78"/>
+  <path d="M 60 118 L 140 118" stroke="#2563EB" stroke-width="3.2" opacity="0.65"/>
+  <path d="M 96 42 L 82 132" stroke="#EF4444" stroke-width="3.5" opacity="0.5"/>
+  <path d="M 104 42 L 118 132" stroke="#EF4444" stroke-width="3.5" opacity="0.5"/>
+  <path d="M 100 40 L 100 128" stroke="#9E6230" stroke-width="2.2" opacity="0.22"/>
+  <path d="M 91 52 L 72 118" stroke="#FFFFFF" stroke-width="3.6" opacity="0.55"/>
+  <path d="M 146.0 31.0 L 147.5 34.5 L 151.0 36.0 L 147.5 37.5 L 146.0 41.0 L 144.5 37.5 L 141.0 36.0 L 144.5 34.5 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.9"/>
+  <path d="M 56.0 43.8 L 57.3 46.7 L 60.2 48.0 L 57.3 49.3 L 56.0 52.2 L 54.7 49.3 L 51.8 48.0 L 54.7 46.7 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9"/>
+</svg>

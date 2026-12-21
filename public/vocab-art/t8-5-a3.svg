@@ -1,2 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><path d="M90 88 V46 L142 20" fill="none" stroke="#2563EB" stroke-width="10"/>
-  <polygon points="158,12 130,12 142,36" fill="#2563EB"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-5-a3-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-5-a3-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-5-a3-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+</defs>
+
+  <rect x="6" y="6" width="212" height="92" rx="14" fill="url(#t8-5-a3-grass)" stroke="#332922" stroke-width="1.6"/>
+  <!-- asphalt Y-fork road splitting ahead -->
+  <ellipse cx="112" cy="96" rx="98" ry="5" fill="#2B2520" opacity="0.14"/>
+  <path d="M18 68 Q94 64 152 14" fill="none" stroke="#475569" stroke-width="24"/>
+  <path d="M18 68 Q112 72 206 58" fill="none" stroke="#475569" stroke-width="28"/>
+  <!-- green island divider & amber chevron sign -->
+  <polygon points="154,32 162,40 154,48" fill="none" stroke="#FACC15" stroke-width="3.2"/>
+  <!-- glowing amber guide ribbon bearing smoothly RIGHT -->
+  <g>
+    <path d="M26 70 Q118 72 196 58" fill="none" stroke="#332922" stroke-width="7.6" stroke-dasharray="8 6"/>
+    <path d="M26 70 Q118 72 196 58" fill="none" stroke="#FACC15" stroke-width="4.6" stroke-dasharray="8 6"/>
+    <polygon points="198.0,57.6 189.3,65.8 187.0,53.0" fill="#FACC15" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <!-- toy car smoothly bearing right down the right branch -->
+  <g transform="translate(134,66) rotate(-6) scale(0.82)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-5-a3-coral)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-5-a3-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-5-a3-coral)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+</svg>

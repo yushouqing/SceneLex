@@ -1,4 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="50" width="128" height="36" rx="10" fill="#818CF8" stroke="#1E293B" stroke-width="2.4"/>
-  <circle cx="54" cy="40" r="14" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
-  <text x="108" y="34" font-size="18" font-weight="900" fill="#4F46E5">Zzz</text>
-  <g><circle cx="184" cy="52" r="14" fill="#16A34A" stroke="#1E293B" stroke-width="2.2"/><path d="M177.7,52.28 L182.6,57.04 L190.72,47.519999999999996" fill="none" stroke="#FFFFFF" stroke-width="3.4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="t6-8-a4_g1" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#7370A6"/><stop offset="54%" stop-color="#312E81"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient>
+    <linearGradient id="t6-8-a4_g2" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#BA8F6B"/><stop offset="54%" stop-color="#9A5B2A"/><stop offset="100%" stop-color="#78441E"/></linearGradient>
+    <linearGradient id="t6-8-a4_g3" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#CCA482"/><stop offset="54%" stop-color="#B47A4C"/><stop offset="100%" stop-color="#8C5B37"/></linearGradient>
+    <linearGradient id="t6-8-a4_g4" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#FFFEFC"/><stop offset="54%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient>
+    <radialGradient id="t6-8-a4_r5" cx="0.36" cy="0.3" r="0.72"><stop offset="0%" stop-color="#FBE3D1"/><stop offset="58%" stop-color="#F8D5BC"/><stop offset="100%" stop-color="#BC9B85"/></radialGradient>
+    <linearGradient id="t6-8-a4_g6" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#9A7E6C"/><stop offset="54%" stop-color="#6B422B"/><stop offset="100%" stop-color="#53311F"/></linearGradient>
+    <linearGradient id="t6-8-a4_g7" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="54%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  </defs>
+  <ellipse cx="112" cy="52" rx="94" ry="44" fill="#EEF2FF" opacity="0.8"/>
+  <ellipse cx="112" cy="92" rx="82" ry="6" fill="#2B2520" opacity="0.14"/>
+  <rect x="16" y="12" width="38" height="36" rx="5" fill="url(#t6-8-a4_g1)" stroke="#332922" stroke-width="2.1"/>
+  <path d="M31,19 A9,9 0 1,0 43,31 A6.5,6.5 0 1,1 31,19 Z" fill="#FDE047"/>
+  <path d="M46,17.4 Q46.4,19.6 48.6,20 Q46.4,20.4 46,22.6 Q45.6,20.4 43.4,20 Q45.6,19.6 46,17.4Z" fill="#FEF08A"/>
+  <path d="M25,35.8 Q25.4,37.6 27.2,38 Q25.4,38.4 25,40.2 Q24.6,38.4 22.8,38 Q24.6,37.6 25,35.8Z" fill="#FFFFFF"/>
+  <rect x="58" y="36" width="12" height="52" rx="4" fill="url(#t6-8-a4_g2)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="188" y="52" width="10" height="36" rx="4" fill="url(#t6-8-a4_g2)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="68" y="70" width="122" height="16" rx="3" fill="url(#t6-8-a4_g3)" stroke="#332922" stroke-width="2.2"/>
+  <ellipse cx="90" cy="58" rx="22" ry="12" fill="url(#t6-8-a4_g4)" stroke="#332922" stroke-width="2" transform="rotate(-6 90 58)"/>
+  <g transform="translate(92,50) rotate(-14)">
+  <circle cx="0" cy="0" r="13.5" fill="url(#t6-8-a4_r5)" stroke="#332922" stroke-width="2.1"/>
+  <path d="M-13.5,-2 Q-13,-14 0,-14 Q13,-14 13.5,-2 Q4,-8 -13.5,-2 Z" fill="url(#t6-8-a4_g6)" stroke="#332922" stroke-width="1.9"/>
+  <path d="M-7,1 Q-4,4 -1,1" fill="none" stroke="#332922" stroke-width="1.8"/>
+  <path d="M3,1 Q6,4 9,1" fill="none" stroke="#332922" stroke-width="1.8"/>
+  <path d="M-1,6.5 Q2.5,9 6,6" fill="none" stroke="#332922" stroke-width="1.6"/>
+  <ellipse cx="-7" cy="4.5" rx="2.5" ry="1.5" fill="#F472B6" opacity="0.3"/>
+  </g>
+  <path d="M96,49 Q138,40 190,56 L190,74 L96,74 Z" fill="url(#t6-8-a4_g7)" stroke="#332922" stroke-width="2.2"/>
+  <path d="M96,49 L106,50 L106,74 L96,74 Z" fill="#CCFBF1" stroke="#332922" stroke-width="1.8"/>
+  <path d="M126,48 L126,73 M150,50 L150,73 M172,53 L172,73" fill="none" stroke="#0F766E" stroke-width="1.4" opacity="0.5"/>
+  <text x="132" y="32" font-family="ui-rounded, system-ui, -apple-system, sans-serif" font-size="14" font-weight="900" fill="#4F46E5" text-anchor="middle" transform="rotate(-8 132 32)">Zzz</text>
+  <path d="M174,19.4 Q174.7,23.3 178.6,24 Q174.7,24.7 174,28.6 Q173.3,24.7 169.4,24 Q173.3,23.3 174,19.4Z" fill="#FDE047" stroke="#332922" stroke-width="1.2"/>
+</svg>

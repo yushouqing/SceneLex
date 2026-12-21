@@ -1,3 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="28" width="132" height="106" rx="16" fill="#334155" stroke="#1E293B" stroke-width="3"/>
-  <path d="M64 50 V110 M100 50 V110 M136 50 V110 M64 80 H136" stroke="#FFFFFF" stroke-width="7"/>
-  <circle cx="100" cy="80" r="10" fill="#EF4444"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-6-o8-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-6-o8-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-6-o8-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-6-o8-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-6-o8-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <radialGradient id="t8-6-o8-glowGreen" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#BBF7D0" stop-opacity="0.95"/><stop offset="55%" stop-color="#22C55E" stop-opacity="0.45"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="54" cy="136" rx="40" ry="7" fill="#2B2520" opacity="0.14"/>
+  <ellipse cx="146" cy="136" rx="40" ry="7" fill="#2B2520" opacity="0.14"/>
+  <!-- LEFT: Automatic selector console (P R N D) -->
+  <rect x="20" y="24" width="68" height="110" rx="14" fill="url(#t8-6-o8-metal)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="30" y="34" width="22" height="90" rx="8" fill="url(#t8-6-o8-dark)" stroke="#332922" stroke-width="1.6"/>
+  <text x="64" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#332922">P</text>
+  <text x="64" y="70" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#332922">R</text>
+  <text x="64" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#332922">N</text>
+  <circle cx="64" cy="107" r="9" fill="url(#t8-6-o8-glowGreen)"/>
+  <text x="64" y="111" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12" fill="#059669">D</text>
+  <!-- automatic T-bar handle -->
+  <rect x="24" y="98" width="32" height="16" rx="5" fill="url(#t8-6-o8-coral)" stroke="#332922" stroke-width="1.9"/>
+  <line x1="100" y1="30" x2="100" y2="128" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 5"/>
+  <!-- RIGHT: Manual H-pattern stick shift -->
+  <rect x="112" y="24" width="68" height="110" rx="14" fill="url(#t8-6-o8-dark)" stroke="#332922" stroke-width="2.2"/>
+  <!-- carved H-pattern gate lines -->
+  <path d="M128 46 V98 M146 46 V98 M164 46 V98 M128 72 H164" fill="none" stroke="#FFFFFF" stroke-width="4.5" opacity="0.85"/>
+  <circle cx="128" cy="44" r="6" fill="url(#t8-6-o8-amber)" stroke="#332922" stroke-width="1.2"/>
+  <circle cx="146" cy="44" r="6" fill="url(#t8-6-o8-amber)" stroke="#332922" stroke-width="1.2"/>
+  <circle cx="164" cy="44" r="6" fill="url(#t8-6-o8-amber)" stroke="#332922" stroke-width="1.2"/>
+  <!-- leather boot & shift knob -->
+  <ellipse cx="146" cy="112" rx="22" ry="12" fill="url(#t8-6-o8-slate)" stroke="#332922" stroke-width="1.9"/>
+  <line x1="146" y1="110" x2="132" y2="76" stroke="#CBD5E1" stroke-width="7"/>
+  <circle cx="130" cy="70" r="11" fill="url(#t8-6-o8-coral)" stroke="#332922" stroke-width="2"/>
+  <circle cx="127" cy="66" r="3" fill="#FFFFFF" opacity="0.5"/>
+</svg>

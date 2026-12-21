@@ -1,3 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><line x1="100" y1="20" x2="100" y2="142" stroke="#16A34A" stroke-width="12"/>
-  <polygon points="100,52 134,64 100,76" fill="#15803D" stroke="#1E293B" stroke-width="2.2"/>
-  <polygon points="100,96 66,108 100,120" fill="#15803D" stroke="#1E293B" stroke-width="2.2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1112o2_stem" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4ADE80"/><stop offset="55%" stop-color="#16A34A"/><stop offset="100%" stop-color="#14532D"/></linearGradient><linearGradient id="t1112o2_thorn" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#7F1D1D"/></linearGradient></defs>
+  <ellipse cx="96" cy="144" rx="52" ry="7" fill="#2B2520" opacity="0.13"/>
+   <path d="M54 138 Q86 80 128 20" fill="none" stroke="#16A34A" stroke-width="14"/>
+   <path d="M54 138 Q86 80 128 20" fill="none" stroke="#332922" stroke-width="2"/>
+   <path d="M74 102 C48 92 40 72 64 68 C74 78 76 92 74 102 Z" fill="#22C55E" stroke="#332922" stroke-width="1.8"/>
+   <path d="M108 56 C132 48 148 30 130 22 C118 32 110 44 108 56 Z" fill="#4ADE80" stroke="#332922" stroke-width="1.7"/>
+   <path d="M72 112 L52 120 L78 102 Z" fill="url(#t1112o2_thorn)" stroke="#332922" stroke-width="1.6"/>
+   <path d="M90 82 L114 88 L95 72 Z" fill="url(#t1112o2_thorn)" stroke="#332922" stroke-width="1.6"/>
+   <path d="M106 54 L86 48 L112 44 Z" fill="url(#t1112o2_thorn)" stroke="#332922" stroke-width="1.6"/>
+   <path d="M122 36 L142 40 L126 28 Z" fill="url(#t1112o2_thorn)" stroke="#332922" stroke-width="1.5"/>
+   <circle cx="152" cy="108" r="28" fill="#FFFBEB" stroke="#DC2626" stroke-width="2.4"/>
+   <path d="M138 130 Q140 106 144 82" fill="none" stroke="#16A34A" stroke-width="10"/>
+   <path d="M142 106 L172 114 L144 92 Z" fill="url(#t1112o2_thorn)" stroke="#332922" stroke-width="1.9"/>
+   <path d="M114 88 L130 98" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="3 3"/>
+</svg>

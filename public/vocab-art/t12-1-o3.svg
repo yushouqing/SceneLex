@@ -1,4 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="70" r="46" fill="none" stroke="#EC4899" stroke-width="7"/>
-  <circle cx="100" cy="24" r="9" fill="#FACC15"/><circle cx="146" cy="70" r="9" fill="#38BDF8"/>
-  <circle cx="54" cy="70" r="9" fill="#22C55E"/><circle cx="100" cy="116" r="9" fill="#F97316"/>
-  <polygon points="74,136 100,72 126,136" fill="none" stroke="#475569" stroke-width="6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-1-o3-ap-wheel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="t12-1-o3-ap-track" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+    <linearGradient id="t12-1-o3-ap-car1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="t12-1-o3-ap-car2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="100%" stop-color="#0D9488"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="100" cy="140" rx="82" ry="10" fill="#2B2520" opacity="0.14"/>
+    <path d="M98 130 Q116 128 124 94 Q134 52 154 52 Q174 52 180 96 Q184 126 192 128" stroke="#332922" stroke-width="8" fill="none"/>
+    <path d="M98 130 Q116 128 124 94 Q134 52 154 52 Q174 52 180 96 Q184 126 192 128" stroke="#2563EB" stroke-width="4.5" fill="none"/>
+    <line x1="126" y1="90" x2="126" y2="134" stroke="#64748B" stroke-width="2"/>
+    <line x1="154" y1="54" x2="154" y2="134" stroke="#64748B" stroke-width="2"/>
+    <line x1="178" y1="90" x2="178" y2="134" stroke="#64748B" stroke-width="2"/>
+    <rect x="142" y="42" width="22" height="11" rx="4" fill="#FDE047" stroke="#332922" stroke-width="1.9"/>
+    <circle cx="147" cy="53" r="2.5" fill="#475569"/>
+    <circle cx="159" cy="53" r="2.5" fill="#475569"/>
+    <line x1="36" y1="138" x2="66" y2="72" stroke="#64748B" stroke-width="5"/>
+    <line x1="96" y1="138" x2="66" y2="72" stroke="#64748B" stroke-width="5"/>
+    <line x1="36" y1="138" x2="66" y2="72" stroke="#332922" stroke-width="1.8"/>
+    <line x1="96" y1="138" x2="66" y2="72" stroke="#332922" stroke-width="1.8"/>
+    <rect x="26" y="133" width="80" height="7" rx="3" fill="#CBD5E1" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="66" cy="72" r="46" stroke="#332922" stroke-width="5" fill="none"/>
+    <circle cx="66" cy="72" r="46" stroke="#F59E0B" stroke-width="2.6" fill="none"/>
+    <circle cx="66" cy="72" r="31" stroke="#FBBF24" stroke-width="2" fill="none"/>
+    <line x1="66" y1="26" x2="66" y2="118" stroke="#94A3B8" stroke-width="1.6"/>
+    <line x1="20" y1="72" x2="112" y2="72" stroke="#94A3B8" stroke-width="1.6"/>
+    <line x1="34" y1="40" x2="98" y2="104" stroke="#94A3B8" stroke-width="1.6"/>
+    <line x1="98" y1="40" x2="34" y2="104" stroke="#94A3B8" stroke-width="1.6"/>
+    <circle cx="66" cy="72" r="8" fill="#FDE047" stroke="#332922" stroke-width="2"/>
+    <rect x="59" y="18" width="14" height="12" rx="4" fill="url(#t12-1-o3-ap-car1)" stroke="#332922" stroke-width="1.7"/>
+    <rect x="59" y="114" width="14" height="12" rx="4" fill="url(#t12-1-o3-ap-car2)" stroke="#332922" stroke-width="1.7"/>
+    <rect x="13" y="66" width="14" height="12" rx="4" fill="#FBBF24" stroke="#332922" stroke-width="1.7"/>
+    <rect x="105" y="66" width="14" height="12" rx="4" fill="url(#t12-1-o3-ap-car1)" stroke="#332922" stroke-width="1.7"/>
+    <rect x="27" y="34" width="12" height="11" rx="3" fill="url(#t12-1-o3-ap-car2)" stroke="#332922" stroke-width="1.6"/>
+    <rect x="93" y="34" width="12" height="11" rx="3" fill="#A78BFA" stroke="#332922" stroke-width="1.6"/>
+    <path d="M126 112 Q154 122 184 110" stroke="#332922" stroke-width="1.4" fill="none"/>
+    <polygon points="134,114 140,124 144,116" fill="#F43F5E" stroke="#332922" stroke-width="1.2"/>
+    <polygon points="150,117 155,127 160,117" fill="#FDE047" stroke="#332922" stroke-width="1.2"/>
+    <polygon points="166,115 172,125 176,113" fill="#2DD4BF" stroke="#332922" stroke-width="1.2"/>
+  
+  </g>
+</svg>

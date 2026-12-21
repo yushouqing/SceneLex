@@ -1,3 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M36 98 Q64 40 100 78 Q136 116 164 62" fill="none" stroke="#16A34A" stroke-width="18" stroke-linecap="round"/>
-  <circle cx="164" cy="58" r="11" fill="#16A34A" stroke="#1E293B" stroke-width="2.4"/>
-  <path d="M174 58 L190 54 M174 58 L188 64" stroke="#EF4444" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1113o8_croc" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#84CC16"/><stop offset="58%" stop-color="#4D7C0F"/><stop offset="100%" stop-color="#365314"/></linearGradient><linearGradient id="t1113o8_snk" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FDE047"/><stop offset="52%" stop-color="#65A30D"/><stop offset="100%" stop-color="#365314"/></linearGradient></defs>
+  <ellipse cx="70" cy="128" rx="56" ry="7" fill="#2B2520" opacity="0.14"/><ellipse cx="162" cy="134" rx="28" ry="6" fill="#2B2520" opacity="0.14"/>
+   <path d="M18 112 L50 96 H102 L126 108 Q106 122 50 118 Z" fill="url(#t1113o8_croc)" stroke="#332922" stroke-width="2"/>
+   <path d="M14 108 H52 Q56 100 46 98 H18 Q10 100 14 108 Z" fill="#65A30D" stroke="#332922" stroke-width="1.8"/>
+   <path d="M22 108 L25 113 L29 108 L33 113 L37 108 L41 113" fill="#FFFFFF" stroke="#332922" stroke-width="1"/>
+   <circle cx="48" cy="96" r="5" fill="#A3E635" stroke="#332922" stroke-width="1.5"/><circle cx="48" cy="96" r="2" fill="#332922"/>
+   <path d="M62 96 L66 90 L70 96 L74 90 L78 96 L82 90 L86 96 L90 90 L94 96" fill="#365314" stroke="#332922" stroke-width="1.1"/>
+   <line x1="60" y1="114" x2="58" y2="126" stroke="#365314" stroke-width="7"/>
+   <line x1="92" y1="114" x2="94" y2="126" stroke="#365314" stroke-width="7"/>
+   <path d="M140 124 C182 124 186 104 162 102 C140 100 140 84 166 82 C180 80 182 64 164 56" fill="none" stroke="#65A30D" stroke-width="13"/>
+   <path d="M140 124 C182 124 186 104 162 102 C140 100 140 84 166 82 C180 80 182 64 164 56" fill="none" stroke="#332922" stroke-width="1.8"/>
+   <ellipse cx="160" cy="54" rx="12" ry="8" fill="#84CC16" stroke="#332922" stroke-width="1.8"/>
+   <circle cx="155" cy="52" r="2" fill="#332922"/>
+   <path d="M148 56 L138 54 M142 55 L136 58" stroke="#EF4444" stroke-width="1.8"/>
+</svg>

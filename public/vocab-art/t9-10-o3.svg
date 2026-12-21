@@ -1,2 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M52 108 H148 L136 52 L114 78 L100 32 L86 78 L64 52 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
-  <rect x="52" y="108" width="96" height="18" rx="4" fill="#F59E0B" stroke="#1E293B" stroke-width="2.4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t9-10-o3-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4A3628" stop-opacity="0.24"/><stop offset="68%" stop-color="#4A3628" stop-opacity="0.10"/><stop offset="100%" stop-color="#4A3628" stop-opacity="0"/></radialGradient><linearGradient id="t9-10-o3-skY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A3D8FF"/><stop offset="100%" stop-color="#3282CF"/></linearGradient><linearGradient id="t9-10-o3-nv" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6E84C9"/><stop offset="100%" stop-color="#2C3D7A"/></linearGradient></defs>
+<ellipse cx="100" cy="146" rx="68" ry="9" fill="url(#t9-10-o3-sh)"/>
+<path d="M52 132 Q34 102 44 64 M148 132 Q166 102 156 64" fill="none" stroke="#4F9D62" stroke-width="5"/>
+<ellipse cx="42" cy="96" rx="9" ry="5" fill="#7AD484" stroke="#332922" stroke-width="1.6" transform="rotate(-35 42 96)"/>
+<ellipse cx="158" cy="96" rx="9" ry="5" fill="#7AD484" stroke="#332922" stroke-width="1.6" transform="rotate(35 158 96)"/>
+<path d="M100 24 L148 42 V84 C148 114 126 134 100 144 C74 134 52 114 52 84 V42 Z" fill="url(#t9-10-o3-nv)" stroke="#332922" stroke-width="2.6"/>
+<path d="M100 35 L138 49 V82 C138 106 121 123 100 132 C79 123 62 106 62 82 V49 Z" fill="url(#t9-10-o3-skY)" stroke="#332922" stroke-width="2"/>
+<path d="M100.0 56.0 L106.8 72.7 L124.7 74.0 L110.9 85.6 L115.3 103.0 L100.0 93.5 L84.7 103.0 L89.1 85.6 L75.3 74.0 L93.2 72.7 Z" fill="#FFD65A" stroke="#332922" stroke-width="1.8"/>
+<path d="M154 24.6 Q154.99 29.01 159.4 30 Q154.99 30.99 154 35.4 Q153.01 30.99 148.6 30 Q153.01 29.01 154 24.6 Z" fill="#FFE37A" stroke="#332922" stroke-width="1.3"/><path d="M46 31.32 Q46.858 35.142 50.68 36 Q46.858 36.858 46 40.68 Q45.142 36.858 41.32 36 Q45.142 35.142 46 31.32 Z" fill="#84E4D4" stroke="#332922" stroke-width="1.3"/>
+</svg>

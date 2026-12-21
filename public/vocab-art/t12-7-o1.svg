@@ -1,2 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="52" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
-  <polygon points="100,56 122,72 114,98 86,98 78,72" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <radialGradient id="t12-7-o1-sc-ball" cx="0.32" cy="0.28" r="0.72"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CBD5E1"/></radialGradient>
+    <linearGradient id="t12-7-o1-sc-turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="100%" stop-color="#16A34A"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="100" cy="134" rx="72" ry="10" fill="#2B2520" opacity="0.14"/>
+    <rect x="44" y="24" width="128" height="82" rx="4" fill="#F8FAFC" opacity="0.4" stroke="#FFFFFF" stroke-width="6"/>
+    <line x1="68" y1="24" x2="68" y2="106" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="96" y1="24" x2="96" y2="106" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="124" y1="24" x2="124" y2="106" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="152" y1="24" x2="152" y2="106" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="44" y1="50" x2="172" y2="50" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="44" y1="78" x2="172" y2="78" stroke="#94A3B8" stroke-width="1.5"/>
+    <ellipse cx="100" cy="128" rx="82" ry="14" fill="url(#t12-7-o1-sc-turf)" stroke="#332922" stroke-width="2"/>
+    <circle cx="96" cy="94" r="38" fill="url(#t12-7-o1-sc-ball)" stroke="#332922" stroke-width="2.4"/>
+    <polygon points="96,76 110,86 105,103 87,103 82,86" fill="#1E293B"/>
+    <path d="M96 76 V56 M110 86 L128 76 M105 103 L116 122 M87 103 L76 122 M82 86 L64 76" stroke="#332922" stroke-width="2.2"/>
+    <polygon points="96,56 84,60 108,60" fill="#1E293B"/>
+    <polygon points="128,76 132,90 123,82" fill="#1E293B"/>
+    <polygon points="64,76 60,90 69,82" fill="#1E293B"/>
+    <ellipse cx="82" cy="70" rx="9" ry="5" fill="#FFFFFF" opacity="0.7" transform="rotate(-24 82 70)"/>
+  
+  </g>
+</svg>

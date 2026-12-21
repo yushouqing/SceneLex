@@ -1,2 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="26,116 146,116 174,80 56,80" fill="#EF4444" stroke="#1E293B" stroke-width="2.8"/>
-  <polygon points="56,80 120,28 148,80" fill="#DC2626" stroke="#1E293B" stroke-width="2.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-8-o5-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-8-o5-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-8-o5-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-8-o5-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-8-o5-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-8-o5-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <radialGradient id="t8-8-o5-glowAmber" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE047" stop-opacity="0.95"/><stop offset="50%" stop-color="#F97316" stop-opacity="0.5"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="100" cy="134" rx="82" ry="9" fill="#2B2520" opacity="0.14"/>
+  <!-- muted slate-blue main car body (provides context) -->
+  <path d="M16 106 L20 80 Q24 72 44 70 L60 48 Q70 42 104 42 H122 L138 70 L176 76 Q186 80 186 96 V108 Q186 114 178 114 H24 Q16 114 16 106 Z" fill="url(#t8-8-o5-slate)" stroke="#332922" stroke-width="2.2"/>
+  <path d="M62 52 Q70 46 104 46 H118 L130 69 H54 Z" fill="url(#t8-8-o5-glass)" stroke="#332922" stroke-width="1.6"/>
+  <!-- soft highlight glow halo above HOOD -->
+  <ellipse cx="158" cy="72" rx="34" ry="14" fill="url(#t8-8-o5-glowAmber)" opacity="0.5"/>
+  <!-- vividly highlighted bright tangerine-amber FRONT HOOD panel -->
+  <path d="M126 68 L178 76 Q187 79 187 88 H128 Z" fill="url(#t8-8-o5-amber)" stroke="#332922" stroke-width="2.4"/>
+  <path d="M134 73 L176 79" stroke="#FFFFFF" stroke-width="2.6" opacity="0.55"/>
+  <!-- subtle pointer chevron down onto hood -->
+  <polygon points="158,60 150,46 166,46" fill="url(#t8-8-o5-coral)" stroke="#332922" stroke-width="1.5"/>
+  <rect x="174" y="88" width="11" height="7" rx="2.5" fill="#FEF08A" stroke="#332922" stroke-width="1.4"/>
+  <g>
+    <circle cx="54" cy="114" r="16" fill="url(#t8-8-o5-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="54" cy="114" r="9.9" fill="url(#t8-8-o5-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="54" cy="114" r="4.0" fill="#332922"/>
+    <path d="M45.2 105.7 A11.5 11.5 0 0 1 59.6 103.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="150" cy="114" r="16" fill="url(#t8-8-o5-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="150" cy="114" r="9.9" fill="url(#t8-8-o5-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="150" cy="114" r="4.0" fill="#332922"/>
+    <path d="M141.2 105.7 A11.5 11.5 0 0 1 155.6 103.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+</svg>

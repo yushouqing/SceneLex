@@ -1,4 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><line x1="100" y1="54" x2="100" y2="128" stroke="#92400E" stroke-width="6"/>
-  <path d="M34 64 Q100 10 166 64 Z" fill="#EF4444" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M68 64 Q100 16 132 64 Z" fill="#FFFFFF"/>
-  <rect x="44" y="114" width="112" height="22" rx="6" fill="#38BDF8" stroke="#1E293B" stroke-width="2.2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-3-o4-ut-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="t12-3-o4-ut-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="t12-3-o4-ut-towel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="100" cy="134" rx="80" ry="11" fill="#2B2520" opacity="0.14"/>
+    <ellipse cx="100" cy="130" rx="76" ry="12" fill="url(#t12-3-o4-ut-sand)" opacity="0.65"/>
+    <ellipse cx="76" cy="126" rx="44" ry="8" fill="#92400E" opacity="0.22"/>
+    <line x1="88" y1="36" x2="72" y2="128" stroke="#9A6B3E" stroke-width="6"/>
+    <line x1="88" y1="36" x2="72" y2="128" stroke="#332922" stroke-width="1.8"/>
+    <g transform="rotate(-14 88 46)">
+      <path d="M22 68 Q22 22 88 22 Q154 22 154 68 Z" fill="url(#t12-3-o4-ut-red)" stroke="#332922" stroke-width="2.2"/>
+      <path d="M52 68 Q56 26 88 22 Q120 26 124 68 Z" fill="#FFFDF8" stroke="#332922" stroke-width="1.8"/>
+      <path d="M74 68 Q80 28 88 22 Q96 28 102 68 Z" fill="url(#t12-3-o4-ut-red)" stroke="#332922" stroke-width="1.7"/>
+      <circle cx="88" cy="19" r="4" fill="#FDE047" stroke="#332922" stroke-width="1.6"/>
+    </g>
+    <polygon points="108,104 166,100 186,130 100,134" fill="url(#t12-3-o4-ut-towel)" stroke="#332922" stroke-width="2"/>
+    <polygon points="122,103 136,102 148,132 132,133" fill="#FFFFFF" opacity="0.88"/>
+    <polygon points="150,101 160,100 176,130 164,131" fill="#FDE047" opacity="0.9"/>
+    <rect x="128" y="114" width="12" height="7" rx="3" fill="#1E293B" stroke="#332922" stroke-width="1.2"/>
+    <rect x="143" y="113" width="12" height="7" rx="3" fill="#1E293B" stroke="#332922" stroke-width="1.2"/>
+    <line x1="140" y1="116" x2="143" y2="116" stroke="#332922" stroke-width="1.5"/>
+  
+  </g>
+</svg>

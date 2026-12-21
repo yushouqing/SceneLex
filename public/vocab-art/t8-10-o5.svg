@@ -1,6 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="24" width="120" height="114" rx="12" fill="#1E293B" stroke="#1E293B" stroke-width="3"/>
-  <circle cx="80" cy="100" r="14" fill="#FACC15"/>
-  <line x1="94" y1="100" x2="94" y2="48" stroke="#FACC15" stroke-width="7"/>
-  <line x1="94" y1="48" x2="132" y2="38" stroke="#FACC15" stroke-width="7"/>
-  <line x1="132" y1="38" x2="132" y2="88" stroke="#FACC15" stroke-width="7"/>
-  <circle cx="118" cy="90" r="14" fill="#FACC15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-10-o5-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-10-o5-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-10-o5-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-10-o5-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-10-o5-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-10-o5-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-10-o5-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-10-o5-purple" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C4B5FD"/><stop offset="55%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#6D28D9"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="68" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- car dashboard media tablet frame -->
+  <rect x="28" y="34" width="144" height="96" rx="16" fill="url(#t8-10-o5-dark)" stroke="#332922" stroke-width="2.4"/>
+  <rect x="37" y="43" width="126" height="78" rx="10" fill="url(#t8-10-o5-cream)" stroke="#332922" stroke-width="1.6"/>
+  <!-- colorful square album art cover -->
+  <rect x="46" y="52" width="44" height="44" rx="8" fill="url(#t8-10-o5-coral)" stroke="#332922" stroke-width="1.8"/>
+  <circle cx="68" cy="70" r="10" fill="url(#t8-10-o5-yellow)"/>
+  <path d="M46 86 Q68 72 90 86 V96 H46 Z" fill="url(#t8-10-o5-teal)"/>
+  <!-- stacked song list bars beside album -->
+  <rect x="100" y="54" width="54" height="7" rx="3.5" fill="url(#t8-10-o5-blue)"/>
+  <rect x="100" y="67" width="44" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="100" y="79" width="48" height="6" rx="3" fill="#CBD5E1"/>
+  <!-- progress bar & play triangle button -->
+  <rect x="46" y="106" width="84" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="46" y="106" width="52" height="6" rx="3" fill="url(#t8-10-o5-coral)"/>
+  <circle cx="144" cy="109" r="9" fill="url(#t8-10-o5-teal)" stroke="#332922" stroke-width="1.5"/>
+  <polygon points="142,105 149,109 142,113" fill="#FFFFFF"/>
+  <!-- cheerful floating music notes -->
+  <g transform="translate(56,22)">
+    <circle cx="-6" cy="10" r="5" fill="url(#t8-10-o5-purple)" stroke="#332922" stroke-width="1.3"/>
+    <circle cx="10" cy="6" r="5" fill="url(#t8-10-o5-purple)" stroke="#332922" stroke-width="1.3"/>
+    <path d="M-1 10 V-6 L15 -10 V6" fill="none" stroke="#8B5CF6" stroke-width="3.2"/>
+  </g>
+  <g transform="translate(148,22)">
+    <circle cx="0" cy="8" r="5" fill="url(#t8-10-o5-amber)" stroke="#332922" stroke-width="1.3"/>
+    <path d="M5 8 V-8 L15 -4" fill="none" stroke="#F5B223" stroke-width="3.2"/>
+  </g>
+</svg>

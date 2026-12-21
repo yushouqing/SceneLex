@@ -54,12 +54,37 @@ describe('Full-Library Bespoke Vocab Art Audit (156 Non-Flagship Scenes × 12 = 
         expect(fs.existsSync(filePath), `Missing bespoke SVG ${id}.svg for "${word}" (${scene.slug})`).toBe(true);
 
         const svg = fs.readFileSync(filePath, 'utf8');
-        expect(svg.length, `${id}.svg too sparse`).toBeGreaterThanOrEqual(140);
+        expect(svg.length, `${id}.svg too sparse`).toBeGreaterThanOrEqual(500);
         expect(svg.includes('<svg'), `${id}.svg missing <svg>`).toBe(true);
         expect(svg.includes('</svg>'), `${id}.svg missing </svg>`).toBe(true);
         expect(svg.includes(`viewBox="${expectedViewBox}"`), `${id}.svg wrong viewBox`).toBe(true);
         expect(/[\u4e00-\u9fff]/.test(svg), `${id}.svg contains Chinese characters`).toBe(false);
         expect(/\bundefined\b|\bNaN\b/.test(svg), `${id}.svg contains undefined/NaN`).toBe(false);
+
+        // Mimetic modeling quality gates: volumetric gradient shading, >= 8 geometric primitives, valid coords
+        expect(
+          /<(linearGradient|radialGradient)\b/.test(svg),
+          `${id}.svg ("${word}") missing volumetric gradient shading`
+        ).toBe(true);
+        const primCount = (svg.match(/<(path|circle|ellipse|rect|polygon|polyline|line)\b/g) ?? []).length;
+        expect(
+          primCount,
+          `${id}.svg ("${word}") too few primitives (${primCount} < 8)`
+        ).toBeGreaterThanOrEqual(8);
+        const coordAttrs = [...svg.matchAll(/\b(?:x|y|x1|y1|x2|y2|cx|cy)="(-?\d+(?:\.\d+)?)"/g)].map((m) =>
+          Number(m[1])
+        );
+        const pathCoords = [...svg.matchAll(/\bd="([^"]+)"/g)].flatMap((m) =>
+          [...m[1].matchAll(/-?\d+(?:\.\d+)?/g)].map((n) => Number(n[0]))
+        );
+        expect(
+          coordAttrs.every((n) => n >= -80 && n <= 300) && pathCoords.every((n) => n >= -80 && n <= 300),
+          `${id}.svg ("${word}") has out-of-bounds coordinate`
+        ).toBe(true);
+        expect(
+          /stroke="url\(/.test(svg),
+          `${id}.svg ("${word}") uses stroke="url(#...)" which collapses on axis-aligned lines`
+        ).toBe(false);
 
         const textMatches = svg.match(/<text[^>]*>([^<]+)<\/text>/g) ?? [];
         for (const tag of textMatches) {

@@ -1,4 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="64" r="18" fill="none" stroke="#1E293B" stroke-width="5"/>
-  <circle cx="150" cy="64" r="18" fill="none" stroke="#1E293B" stroke-width="5"/>
-  <path d="M74 64 L106 38 H134 L150 64" fill="none" stroke="#EF4444" stroke-width="5"/>
-  <circle cx="106" cy="20" r="10" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-1-a3-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-1-a3-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-1-a3-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-1-a3-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-1-a3-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-1-a3-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-1-a3-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D99B66"/><stop offset="100%" stop-color="#9C6034"/></linearGradient>
+  <linearGradient id="t8-1-a3-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0C2"/><stop offset="100%" stop-color="#F0B68A"/></linearGradient>
+</defs>
+
+  <g transform="translate(34,62) scale(0.85)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-1-a3-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-1-a3-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <g transform="translate(192,64) scale(0.75)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-1-a3-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-1-a3-grass)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <ellipse cx="112" cy="92" rx="68" ry="6" fill="#2B2520" opacity="0.14"/>
+  <rect x="8" y="84" width="208" height="8" rx="4" fill="url(#t8-1-a3-slate)" stroke="#332922" stroke-width="1.4"/>
+  <!-- motion dashes -->
+  <path d="M22 48 H44 M14 60 H36 M28 72 H46" stroke="#38BDF8" stroke-width="2.6" opacity="0.7"/>
+  <!-- bright teal bike -->
+  <g>
+    <circle cx="84" cy="72" r="16" fill="url(#t8-1-a3-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="84" cy="72" r="9.9" fill="url(#t8-1-a3-cream)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="84" cy="72" r="4.0" fill="#332922"/>
+    <path d="M75.2 63.7 A11.5 11.5 0 0 1 89.6 61.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="142" cy="72" r="16" fill="url(#t8-1-a3-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="142" cy="72" r="9.9" fill="url(#t8-1-a3-cream)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="142" cy="72" r="4.0" fill="#332922"/>
+    <path d="M133.2 63.7 A11.5 11.5 0 0 1 147.6 61.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <path d="M84 72 L106 48 H134 L142 72 M106 48 L112 72 H84" fill="none" stroke="#14B8A6" stroke-width="4.5"/>
+  <path d="M84 72 L106 48 H134 L142 72 M106 48 L112 72 H84" fill="none" stroke="#332922" stroke-width="1.5"/>
+  <!-- handlebars & seat -->
+  <path d="M134 48 L131 36 H142" fill="none" stroke="#332922" stroke-width="2.6"/>
+  <rect x="96" y="42" width="14" height="5" rx="2.5" fill="url(#t8-1-a3-dark)" stroke="#332922" stroke-width="1.4"/>
+  <!-- happy helmeted cyclist leaning forward -->
+  <path d="M104 44 L116 26" stroke="#EF5A47" stroke-width="11"/>
+  <path d="M104 44 L116 26" stroke="#332922" stroke-width="1.8" opacity="0.4"/>
+  <path d="M115 31 L134 38" stroke="#EF5A47" stroke-width="5.5"/>
+  <circle cx="136" cy="38" r="3" fill="url(#t8-1-a3-skin)" stroke="#332922" stroke-width="1.3"/>
+  <path d="M103 45 L112 58 L110 70" fill="none" stroke="#3B322C" stroke-width="5.5"/>
+  <!-- scarf fluttering back -->
+  <path d="M112 24 Q94 20 82 28" fill="none" stroke="#FACC15" stroke-width="4.2"/>
+  <circle cx="122" cy="18" r="9.5" fill="url(#t8-1-a3-skin)" stroke="#332922" stroke-width="1.7"/>
+  <path d="M112 16 Q116 6 128 8 Q134 11 132 18 Z" fill="url(#t8-1-a3-amber)" stroke="#332922" stroke-width="1.6"/>
+  <circle cx="126" cy="18" r="1.3" fill="#332922"/>
+  <path d="M124 22 Q127 24 129 22" fill="none" stroke="#332922" stroke-width="1.3"/>
+</svg>

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M58 58 Q40 74 52 94 Q38 112 54 134 L72 134 Q62 114 72 96 Q64 78 74 62 Z" fill="#92400E" stroke="#1E293B" stroke-width="2.6"/>
-  <path d="M142 58 Q160 74 148 94 Q162 112 146 134 L128 134 Q138 114 128 96 Q136 78 126 62 Z" fill="#92400E" stroke="#1E293B" stroke-width="2.6"/>
-  <circle cx="100" cy="78" r="38" fill="#FED7AA" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M58 68 Q62 22 100 22 Q138 22 142 68 Q120 42 100 44 Q80 42 58 68 Z" fill="#92400E" stroke="#1E293B" stroke-width="2.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t2-3-o2-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFF8F6" stop-opacity="0.94"/><stop offset="66%" stop-color="#F8E7E3" stop-opacity="0.48"/><stop offset="100%" stop-color="#F8E7E3" stop-opacity="0"/></radialGradient><linearGradient id="t2-3-o2-hairBrn" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#B97843"/><stop offset="52%" stop-color="#8E4918"/><stop offset="100%" stop-color="#58290A"/></linearGradient><linearGradient id="t2-3-o2-skinLt" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FFF2E2"/><stop offset="52%" stop-color="#F8CCA4"/><stop offset="100%" stop-color="#D79E70"/></linearGradient></defs><ellipse cx="100" cy="78" rx="88" ry="62" fill="url(#t2-3-o2-aura)"/><ellipse cx="100" cy="138" rx="58" ry="8.5" fill="#2B2520" opacity="0.14"/><path d="M58 58 Q40 74 52 94 Q38 112 54 134 L72 134 Q62 114 72 96 Q64 78 74 62 Z" fill="url(#t2-3-o2-hairBrn)" stroke="#332922" stroke-width="2.6"/>
+  <path d="M142 58 Q160 74 148 94 Q162 112 146 134 L128 134 Q138 114 128 96 Q136 78 126 62 Z" fill="url(#t2-3-o2-hairBrn)" stroke="#332922" stroke-width="2.6"/>
+  <circle cx="100" cy="78" r="38" fill="url(#t2-3-o2-skinLt)" stroke="#332922" stroke-width="2.8"/>
+  <path d="M58 68 Q62 22 100 22 Q138 22 142 68 Q120 42 100 44 Q80 42 58 68 Z" fill="url(#t2-3-o2-hairBrn)" stroke="#332922" stroke-width="2.8"/>
   <path d="M62 72 Q52 86 62 100 Q52 114 62 128" fill="none" stroke="#F59E0B" stroke-width="2.4"/>
   <path d="M138 72 Q148 86 138 100 Q148 114 138 128" fill="none" stroke="#F59E0B" stroke-width="2.4"/>
-  <circle cx="86" cy="78" r="3.8" fill="#1E293B"/>
-  <circle cx="114" cy="78" r="3.8" fill="#1E293B"/>
-  <path d="M90 94 Q100 102 110 94" fill="none" stroke="#1E293B" stroke-width="2.6"/></svg>
+  <circle cx="86" cy="78" r="3.8" fill="#332922"/>
+  <circle cx="114" cy="78" r="3.8" fill="#332922"/>
+  <path d="M90 94 Q100 102 110 94" fill="none" stroke="#332922" stroke-width="2.6"/></svg>

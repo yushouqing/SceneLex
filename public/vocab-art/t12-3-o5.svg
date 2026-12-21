@@ -1,2 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M18 118 Q64 26 118 68 Q138 82 122 100 Q154 78 182 118 V136 H18 Z" fill="#0284C7" stroke="#1E293B" stroke-width="3"/>
-  <path d="M98 46 Q116 56 120 74" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-3-o5-wr-wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
+    <linearGradient id="t12-3-o5-wr-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#0C4A6E"/></linearGradient>
+    <linearGradient id="t12-3-o5-wr-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="58" cy="134" rx="42" ry="8" fill="#2B2520" opacity="0.14"/>
+    <ellipse cx="144" cy="134" rx="40" ry="8" fill="#2B2520" opacity="0.14"/>
+    <path d="M18 128 Q16 56 68 38 Q92 30 98 56 Q80 48 70 64 Q62 82 94 100 L102 128 Z" fill="url(#t12-3-o5-wr-wave)" stroke="#332922" stroke-width="2.2"/>
+    <path d="M72 37 Q94 28 100 56 Q86 60 80 48 Q70 46 66 56 Q56 42 72 37 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.8"/>
+    <path d="M26 112 Q30 74 60 56" stroke="#BAE6FD" stroke-width="3.5" opacity="0.7" fill="none"/>
+    <circle cx="98" cy="40" r="3" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1"/>
+    <circle cx="104" cy="48" r="2.2" fill="#FFFFFF"/>
+    <rect x="110" y="34" width="72" height="94" rx="14" fill="url(#t12-3-o5-wr-deep)" stroke="#332922" stroke-width="2"/>
+    <path d="M110 86 Q128 84 134 128 L110 128 Z" fill="url(#t12-3-o5-wr-sand)" stroke="#332922" stroke-width="1.6"/>
+    <path d="M182 86 Q164 84 158 128 L182 128 Z" fill="url(#t12-3-o5-wr-sand)" stroke="#332922" stroke-width="1.6"/>
+    <path d="M146 122 V48" stroke="#FFFFFF" stroke-width="7" opacity="0.35"/>
+    <path d="M146 114 V48" stroke="#FDE047" stroke-width="3.2" stroke-dasharray="6 4"/>
+    <polygon points="146,42 138,54 154,54" fill="#FDE047" stroke="#332922" stroke-width="1.4"/>
+    <path d="M122 68 Q132 62 136 68 M156 68 Q166 62 170 68" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+  
+  </g>
+</svg>

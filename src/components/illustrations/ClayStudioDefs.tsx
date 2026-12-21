@@ -55,28 +55,28 @@ export function ClayDioramaStage({
           <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#2B1F16" floodOpacity="0.16" />
         </filter>
 
-        {/* 3D Sculpted Polymer Clay Lighting Filter for Miniature Objects & Action Vignettes */}
+        {/* 3D Sculpted Polymer Clay Lighting Filter tuned for volumetric gradient SVGs */}
         <filter id={objFilterId} x="-14%" y="-14%" width="128%" height="134%" colorInterpolationFilters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="alphaBlur" />
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.0" result="alphaBlur" />
           <feSpecularLighting
             in="alphaBlur"
-            surfaceScale="3.2"
-            specularConstant="0.42"
-            specularExponent="18"
-            lightingColor="#FFF7E8"
+            surfaceScale="2.2"
+            specularConstant="0.24"
+            specularExponent="22"
+            lightingColor="#FFF8EB"
             result="specRaw"
           >
-            <fePointLight x="-180" y="-260" z="220" />
+            <fePointLight x="-180" y="-260" z="240" />
           </feSpecularLighting>
           <feComposite in="specRaw" in2="SourceAlpha" operator="in" result="specClipped" />
           <feBlend in="SourceGraphic" in2="specClipped" mode="screen" result="clayLit" />
           <feDropShadow
             in="clayLit"
             dx="0"
-            dy="5"
-            stdDeviation="3.8"
+            dy="4"
+            stdDeviation="3.6"
             floodColor="#2B1F16"
-            floodOpacity="0.22"
+            floodOpacity="0.24"
           />
         </filter>
 

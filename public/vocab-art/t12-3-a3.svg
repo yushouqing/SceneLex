@@ -1,2 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><path d="M36 72 Q100 18 164 44" fill="none" stroke="#0EA5E9" stroke-width="10"/>
-  <ellipse cx="112" cy="36" rx="28" ry="8" fill="#FACC15" stroke="#1E293B" stroke-width="2.2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-3-a3-cw-wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
+    <linearGradient id="t12-3-a3-cw-board" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F97316"/></linearGradient>
+    <linearGradient id="t12-3-a3-cw-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M16 92 Q42 14 148 16 Q190 18 208 42 Q170 28 144 48 Q128 62 192 92 Z" fill="url(#t12-3-a3-cw-wave)" stroke="#332922" stroke-width="2"/>
+    <path d="M150 16 Q188 18 206 42 Q188 48 176 34 Q158 32 152 40 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.5"/>
+    <path d="M40 76 Q70 42 114 34" stroke="#E0F2FE" stroke-width="3" opacity="0.7" fill="none"/>
+    <g transform="rotate(14 114 66)">
+      <path d="M62 66 Q114 54 166 66 Q114 78 62 66 Z" fill="url(#t12-3-a3-cw-board)" stroke="#332922" stroke-width="2"/>
+    </g>
+    <path d="M64 62 Q46 56 38 44 Q58 50 70 58 Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.3"/>
+    <path d="M104 46 L94 60 L108 62" stroke="#1E293B" stroke-width="5.5" fill="none"/>
+    <path d="M114 46 L128 58 L134 68" stroke="#1E293B" stroke-width="5.5" fill="none"/>
+    <path d="M100 32 L120 30 L118 48 L100 48 Z" fill="#FB7185" stroke="#332922" stroke-width="1.8"/>
+    <path d="M102 34 L84 26" stroke="#E09152" stroke-width="4.5"/>
+    <path d="M118 32 L138 26" stroke="#E09152" stroke-width="4.5"/>
+    <circle cx="112" cy="19" r="8" fill="url(#t12-3-a3-cw-skin)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M104 17 Q112 7 120 17" fill="#451A03"/>
+  
+  </g>
+</svg>

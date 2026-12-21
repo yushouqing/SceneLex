@@ -1,4 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="38" width="60" height="28" rx="6" fill="#334155"/>
-  <rect x="128" y="38" width="60" height="28" rx="6" fill="#EF4444"/>
-  <path d="M98 52 H122" stroke="#16A34A" stroke-width="5"/>
-  <polygon points="128,52 116,42 116,62" fill="#16A34A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-8-a1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-8-a1-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-8-a1-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-8-a1-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-8-a1-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0C2"/><stop offset="100%" stop-color="#F0B68A"/></linearGradient>
+  <radialGradient id="t8-8-a1-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="112" cy="92" rx="86" ry="6" fill="#2B2520" opacity="0.14"/>
+  <!-- cozy gray car seat backrest & headrest context -->
+  <rect x="52" y="8" width="54" height="22" rx="9" fill="url(#t8-8-a1-slate)" stroke="#332922" stroke-width="2"/>
+  <rect x="44" y="28" width="70" height="62" rx="14" fill="url(#t8-8-a1-slate)" stroke="#332922" stroke-width="2.1"/>
+  <!-- happy driver seated inside -->
+  <g transform="translate(84,46) scale(0.92,0.92)">
+    
+    
+      <rect x="-9" y="23" width="7.5" height="19" rx="3.5" fill="url(#t8-8-a1-slate)" stroke="#332922" stroke-width="1.8"/>
+      <rect x="1.5" y="23" width="7.5" height="19" rx="3.5" fill="url(#t8-8-a1-slate)" stroke="#332922" stroke-width="1.8"/>
+      <ellipse cx="-5.5" cy="43" rx="5.5" ry="3.2" fill="url(#t8-8-a1-dark)" stroke="#332922" stroke-width="1.6"/>
+      <ellipse cx="5.5" cy="43" rx="5.5" ry="3.2" fill="url(#t8-8-a1-dark)" stroke="#332922" stroke-width="1.6"/>
+    
+      <path d="M-11 6 L-14 20" stroke="#3B82F6" stroke-width="6.2"/>
+      <path d="M11 6 L14 20" stroke="#3B82F6" stroke-width="6.2"/>
+      <circle cx="-14" cy="21.5" r="3.4" fill="url(#t8-8-a1-skin)" stroke="#332922" stroke-width="1.4"/>
+      <circle cx="14" cy="21.5" r="3.4" fill="url(#t8-8-a1-skin)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-11.5" y="1" width="23" height="24" rx="8" fill="url(#t8-8-a1-blue)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M-7 5 Q0 3 7 5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+    <circle cx="0" cy="-11" r="11.5" fill="url(#t8-8-a1-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M-11.5 -13 Q-12 -24 0 -24 Q12 -24 11.5 -13 Q7 -18 0 -17.5 Q-7 -18 -11.5 -13 Z" fill="#4A3728" stroke="#332922" stroke-width="1.6"/>
+    <circle cx="-4" cy="-11" r="1.7" fill="#332922"/><circle cx="4" cy="-11" r="1.7" fill="#332922"/><circle cx="-6.8" cy="-8.5" r="2" fill="#F97360" opacity="0.45"/><circle cx="6.8" cy="-8.5" r="2" fill="#F97360" opacity="0.45"/>
+      <path d="M-4 -6.8 Q0 -2.5 4 -6.8" fill="none" stroke="#332922" stroke-width="1.7"/>
+  </g>
+  <!-- vivid diagonal coral/amber shoulder seatbelt strapping across chest -->
+  <path d="M56 26 L124 72" stroke="#332922" stroke-width="11"/>
+  <path d="M56 26 L124 72" stroke="#EF5A47" stroke-width="7"/>
+  <!-- shiny chrome tongue clicking into glowing buckle slot -->
+  <rect x="122" y="64" width="22" height="16" rx="4" fill="url(#t8-8-a1-dark)" stroke="#332922" stroke-width="1.8"/>
+  <rect x="126" y="62" width="14" height="6" rx="2" fill="url(#t8-8-a1-coral)"/>
+  <!-- click sparkle starburst -->
+  <circle cx="128" cy="68" r="14" fill="url(#t8-8-a1-glowYellow)"/>
+  <path d="M128 50 V58 M142 54 L136 60 M148 68 H140" stroke="#F59E0B" stroke-width="2.6"/>
+  <g>
+    <path d="M166 44 Q152 58 138 66" fill="none" stroke="#332922" stroke-width="6.4" stroke-dasharray="8 6"/>
+    <path d="M166 44 Q152 58 138 66" fill="none" stroke="#22C55E" stroke-width="3.4" stroke-dasharray="8 6"/>
+    <polygon points="136.3,67.0 141.7,56.4 148.2,67.7" fill="#22C55E" stroke="#332922" stroke-width="1.6"/>
+  </g>
+</svg>

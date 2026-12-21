@@ -1,3 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="44" width="90" height="34" rx="8" fill="#2563EB" stroke="#1E293B" stroke-width="2.4"/>
-  <path d="M130 60 H188" stroke="#16A34A" stroke-width="6"/>
-  <polygon points="200,60 182,46 182,74" fill="#16A34A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-10-a1-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient>
+  <linearGradient id="t8-10-a1-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-10-a1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-10-a1-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-10-a1-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-10-a1-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-10-a1-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-10-a1-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-10-a1-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <radialGradient id="t8-10-a1-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <!-- sunlit open horizon road trip background -->
+  <ellipse cx="112" cy="96" rx="98" ry="5" fill="#2B2520" opacity="0.14"/>
+  <rect x="6" y="6" width="212" height="92" rx="14" fill="url(#t8-10-a1-sky)" stroke="#332922" stroke-width="1.6"/>
+  <circle cx="178" cy="28" r="18" fill="url(#t8-10-a1-glowYellow)"/>
+  <circle cx="178" cy="28" r="9" fill="url(#t8-10-a1-yellow)" stroke="#332922" stroke-width="1.4"/>
+  <polygon points="108,68 152,32 196,68" fill="url(#t8-10-a1-teal)" opacity="0.7"/>
+  <!-- curving highway launching ahead -->
+  <path d="M6 68 H218 V96 H6 Z" fill="url(#t8-10-a1-asphalt)" stroke="#332922" stroke-width="1.6"/>
+  <line x1="18" y1="82" x2="206" y2="82" stroke="#FEF08A" stroke-width="2.2" stroke-dasharray="10 8"/>
+  <!-- dust puffs & zoom lines behind car -->
+  <circle cx="38" cy="70" r="7" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="24" cy="72" r="5" fill="#FFFFFF" opacity="0.7"/>
+  <path d="M18 46 H48 M12 58 H42" stroke="#38BDF8" stroke-width="2.6" opacity="0.75"/>
+  <!-- suitcase strapped onto roof rack of road-trip car launching rightward -->
+  <rect x="92" y="28" width="28" height="12" rx="3" fill="url(#t8-10-a1-amber)" stroke="#332922" stroke-width="1.6"/>
+  <rect x="100" y="24" width="12" height="4" rx="1.5" fill="url(#t8-10-a1-dark)"/>
+  <g transform="translate(114,58) rotate(0) scale(1.55,1.55)">
+    <ellipse cx="0" cy="11" rx="22" ry="5" fill="#2B2520" opacity="0.22"/>
+    <path d="M-20 4 L-19 -2 Q-18 -5 -13 -6 L-9 -14 Q-6 -17 4 -17 Q10 -17 14 -10 L19 -5 Q22 -3 22 2 L22 7 Q22 9 19 9 L-19 9 Q-22 9 -22 6 Z" fill="url(#t8-10-a1-coral)" stroke="#332922" stroke-width="2"/>
+    <path d="M-8 -13 Q-6 -15 3 -15 Q8 -15 11 -9 L12 -6 H-10 Z" fill="url(#t8-10-a1-glass)" stroke="#332922" stroke-width="1.5"/>
+    <line x1="1" y1="-15" x2="1" y2="-6" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-18" y="0" width="6" height="3.5" rx="1.5" fill="#EF4444" stroke="#332922" stroke-width="1"/>
+    <rect x="15" y="-1" width="6" height="4" rx="1.5" fill="#FEF08A" stroke="#332922" stroke-width="1"/>
+    <path d="M-15 -2 Q-4 -3.5 14 -2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.45"/>
+    <g>
+    <circle cx="-11" cy="9" r="5.8" fill="url(#t8-10-a1-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="-11" cy="9" r="3.6" fill="url(#t8-10-a1-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="-11" cy="9" r="1.4" fill="#332922"/>
+    <path d="M-14.2 6.0 A4.2 4.2 0 0 1 -9.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+    <g>
+    <circle cx="12" cy="9" r="5.8" fill="url(#t8-10-a1-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="12" cy="9" r="3.6" fill="url(#t8-10-a1-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="12" cy="9" r="1.4" fill="#332922"/>
+    <path d="M8.8 6.0 A4.2 4.2 0 0 1 14.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  </g>
+</svg>

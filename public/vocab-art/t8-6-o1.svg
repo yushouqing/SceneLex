@@ -1,3 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M40 88 L64 56 H134 L158 88 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="20" y="86" width="160" height="32" rx="10" fill="#2563EB" stroke="#1E293B" stroke-width="2.8"/>
-  <circle cx="58" cy="120" r="14" fill="#1E293B"/><circle cx="142" cy="120" r="14" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-6-o1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-6-o1-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-6-o1-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-6-o1-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-6-o1-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+</defs>
+
+  <g transform="translate(40,30) scale(0.58)">
+    <path d="M-20 6 Q-25 6 -25 0 Q-25 -6 -17 -6 Q-14 -14 -4 -13 Q4 -18 13 -11 Q23 -10 23 -2 Q25 6 17 6 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.5" opacity="0.9"/>
+  </g>
+  <ellipse cx="100" cy="128" rx="82" ry="9" fill="#2B2520" opacity="0.14"/>
+  <!-- classic 3-box sedan: low trunk + sloped cabin + long hood -->
+  <path d="M18 106 L20 88 Q22 80 34 79 L52 78 L66 56 Q72 49 88 49 H120 Q134 49 144 64 L156 79 L174 82 Q184 85 184 96 V106 Q184 112 176 112 H26 Q18 112 18 106 Z" fill="url(#t8-6-o1-coral)" stroke="#332922" stroke-width="2.3"/>
+  <path d="M68 58 Q74 53 88 53 H118 Q130 53 139 66 L146 77 H58 Z" fill="url(#t8-6-o1-glass)" stroke="#332922" stroke-width="1.8"/>
+  <line x1="102" y1="53" x2="102" y2="77" stroke="#332922" stroke-width="3"/>
+  <line x1="102" y1="77" x2="102" y2="109" stroke="#332922" stroke-width="1.5" opacity="0.5"/>
+  <!-- door handles & highlight -->
+  <rect x="78" y="85" width="12" height="3.5" rx="1.8" fill="url(#t8-6-o1-cream)" stroke="#332922" stroke-width="1"/>
+  <rect x="112" y="85" width="12" height="3.5" rx="1.8" fill="url(#t8-6-o1-cream)" stroke="#332922" stroke-width="1"/>
+  <path d="M36 90 H164" stroke="#FFFFFF" stroke-width="2.2" opacity="0.4"/>
+  <rect x="171" y="88" width="12" height="8" rx="3" fill="#FEF08A" stroke="#332922" stroke-width="1.5"/>
+  <rect x="19" y="86" width="10" height="7" rx="2.5" fill="#991B1B" stroke="#332922" stroke-width="1.3"/>
+  <g>
+    <circle cx="54" cy="112" r="16" fill="url(#t8-6-o1-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="54" cy="112" r="9.9" fill="url(#t8-6-o1-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="54" cy="112" r="4.0" fill="#332922"/>
+    <path d="M45.2 103.7 A11.5 11.5 0 0 1 59.6 101.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="148" cy="112" r="16" fill="url(#t8-6-o1-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="148" cy="112" r="9.9" fill="url(#t8-6-o1-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="148" cy="112" r="4.0" fill="#332922"/>
+    <path d="M139.2 103.7 A11.5 11.5 0 0 1 153.6 101.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+</svg>

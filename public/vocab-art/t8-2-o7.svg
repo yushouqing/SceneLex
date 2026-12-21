@@ -1,3 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="36" y="42" width="128" height="76" rx="16" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
-  <path d="M100,98.7 C73.6,81.1 75.8,59.1 100,74.5 C124.2,59.1 126.4,81.1 100,98.7 Z" fill="#2563EB" stroke="#1E293B" stroke-width="2.2"/>
-  <rect x="36" y="118" width="12" height="22" fill="#334155"/><rect x="152" y="118" width="12" height="22" fill="#334155"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-2-o7-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-2-o7-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-2-o7-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-2-o7-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-2-o7-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-2-o7-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="55%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+  <radialGradient id="t8-2-o7-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="100" cy="138" rx="72" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- subway interior wall & window -->
+  <rect x="20" y="18" width="160" height="58" rx="12" fill="url(#t8-2-o7-glass)" stroke="#332922" stroke-width="2.1"/>
+  <path d="M32 26 H92 M32 36 H66" stroke="#FFFFFF" stroke-width="3" opacity="0.45"/>
+  <!-- vertical stainless handrail pole -->
+  <line x1="166" y1="14" x2="166" y2="138" stroke="#CBD5E1" stroke-width="7"/>
+  <line x1="166" y1="14" x2="166" y2="138" stroke="#332922" stroke-width="1.8"/>
+  <!-- highlighted warm golden priority seat -->
+  <rect x="36" y="48" width="106" height="54" rx="14" fill="url(#t8-2-o7-amber)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="30" y="92" width="118" height="24" rx="10" fill="url(#t8-2-o7-orange)" stroke="#332922" stroke-width="2.2"/>
+  <rect x="42" y="116" width="12" height="20" rx="4" fill="url(#t8-2-o7-slate)" stroke="#332922" stroke-width="1.8"/>
+  <rect x="124" y="116" width="12" height="20" rx="4" fill="url(#t8-2-o7-slate)" stroke="#332922" stroke-width="1.8"/>
+  <!-- big glossy heart emblem on backrest -->
+  <path d="M89 89 C66 72 68 54 80 54 C85 54 89 58 89 61 C89 58 93 54 98 54 C110 54 112 72 89 89 Z" fill="url(#t8-2-o7-coral)" stroke="#332922" stroke-width="2"/>
+  <!-- soft glowing priority halo -->
+  <circle cx="89" cy="70" r="30" fill="url(#t8-2-o7-glowYellow)" opacity="0.35"/>
+  <!-- priority wall placard icon (cane / heart badge) -->
+  <circle cx="152" cy="38" r="14" fill="url(#t8-2-o7-blue)" stroke="#332922" stroke-width="1.9"/>
+  <circle cx="152" cy="34" r="3.5" fill="#FFFFFF"/>
+  <path d="M148 45 L152 38 L156 45 M156 38 V48" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+</svg>

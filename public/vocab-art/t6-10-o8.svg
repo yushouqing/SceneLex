@@ -1,3 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="72" width="114" height="42" rx="20" fill="#FED7AA" stroke="#1E293B" stroke-width="2.8"/>
-  <line x1="116" y1="84" x2="162" y2="34" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="116" cy="84" r="7" fill="#EF4444" opacity="0.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="t6-10-o8_r1" cx="0.36" cy="0.3" r="0.72"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="58%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#BAE6FD"/></radialGradient>
+    <linearGradient id="t6-10-o8_g2" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#FAFBFA"/><stop offset="54%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient>
+    <linearGradient id="t6-10-o8_g3" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#F8D5BC"/><stop offset="54%" stop-color="#F0BF96"/><stop offset="100%" stop-color="#CE9263"/></linearGradient>
+    <linearGradient id="t6-10-o8_g4" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#B45309"/><stop offset="54%" stop-color="#92400E"/><stop offset="100%" stop-color="#451A03"/></linearGradient>
+  </defs>
+  <ellipse cx="100" cy="82" rx="82" ry="58" fill="#FFFBEB" opacity="0.8"/>
+  <ellipse cx="100" cy="138" rx="66" ry="9" fill="#2B2520" opacity="0.14"/>
+  <line x1="134" y1="108" x2="166" y2="138" stroke="#332922" stroke-width="14"/>
+  <line x1="134" y1="108" x2="166" y2="138" stroke="#475569" stroke-width="8.4"/>
+  <circle cx="94" cy="72" r="48" fill="url(#t6-10-o8_r1)" stroke="#332922" stroke-width="4"/>
+  <circle cx="94" cy="72" r="42" fill="url(#t6-10-o8_g2)" stroke="#64748B" stroke-width="1.4"/>
+  <path d="M53,82 Q94,68 135,82 A42,42 0 0,1 53,82 Z" fill="url(#t6-10-o8_g3)" stroke="#332922" stroke-width="2.2"/>
+  <ellipse cx="94" cy="78" rx="13" ry="5.2" fill="#FB7185" stroke="#BE123C" stroke-width="1.3" opacity="0.7"/>
+  <polygon points="92,86 118,42 125,45 96,88" fill="url(#t6-10-o8_g4)" stroke="#332922" stroke-width="2.1"/>
+  <line x1="98" y1="76" x2="118" y2="47" stroke="#FDE68A" stroke-width="1.2" opacity="0.7"/>
+  <line x1="74" y1="62" x2="80" y2="68" stroke="#EF4444" stroke-width="2.2"/>
+  <line x1="82" y1="52" x2="86" y2="61" stroke="#EF4444" stroke-width="2.2"/>
+  <path d="M62,56 A36,36 0 0,1 86,38" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.7"/>
+</svg>

@@ -1,2 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M100 18 Q138 66 120 138 H80 Q62 66 100 18 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
-  <line x1="100" y1="24" x2="100" y2="136" stroke="#FACC15" stroke-width="9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-3-o7-sb-tall" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="50%" stop-color="#BAE6FD"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient>
+    <linearGradient id="t12-3-o7-sb-stripe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#F97316"/></linearGradient>
+    <linearGradient id="t12-3-o7-sb-boog" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#0D9488"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="64" cy="138" rx="30" ry="8" fill="#2B2520" opacity="0.14"/>
+    <ellipse cx="138" cy="136" rx="36" ry="8" fill="#2B2520" opacity="0.14"/>
+    <g transform="rotate(-12 62 78)">
+      <path d="M62 16 Q88 52 80 132 Q62 140 44 132 Q36 52 62 16 Z" fill="url(#t12-3-o7-sb-tall)" stroke="#332922" stroke-width="2.2"/>
+      <rect x="58" y="24" width="8" height="106" rx="3" fill="url(#t12-3-o7-sb-stripe)"/>
+      <path d="M48 64 Q62 72 76 64" stroke="#FFFFFF" stroke-width="2.5" opacity="0.8"/>
+      <polygon points="44,124 34,132 45,134" fill="#0F766E" stroke="#332922" stroke-width="1.5"/>
+    </g>
+    <g transform="rotate(10 138 92)">
+      <path d="M108 66 Q138 46 168 66 L172 118 Q138 128 104 118 Z" fill="url(#t12-3-o7-sb-boog)" stroke="#332922" stroke-width="2.2"/>
+      <path d="M114 74 Q138 60 162 74 L164 96 Q138 88 112 96 Z" fill="#FFFFFF" opacity="0.35"/>
+      <circle cx="138" cy="64" r="2.8" fill="#332922"/>
+    </g>
+    <path d="M144 58 Q166 44 172 60 Q176 74 162 80" stroke="#332922" stroke-width="2.4" fill="none"/>
+    <ellipse cx="164" cy="81" rx="6" ry="3.5" fill="#FB7185" stroke="#332922" stroke-width="1.4"/>
+  
+  </g>
+</svg>

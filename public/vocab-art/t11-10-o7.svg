@@ -1,2 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="46" fill="#FACC15" stroke="#F59E0B" stroke-width="6"/>
-  <circle cx="100" cy="80" r="38" fill="#0F172A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><radialGradient id="t1110o7_bg" cx="50%" cy="48%" r="64%"><stop offset="0%" stop-color="#312E81"/><stop offset="60%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#0F172A"/></radialGradient><radialGradient id="t1110o7_corona" cx="50%" cy="46%" r="50%"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="38%" stop-color="#FDE047"/><stop offset="65%" stop-color="#F97316" stop-opacity="0.65"/><stop offset="100%" stop-color="#7C2D12" stop-opacity="0"/></radialGradient><radialGradient id="t1110o7_moon" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#475569"/><stop offset="70%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/></radialGradient></defs>
+  <rect x="12" y="14" width="176" height="132" rx="22" fill="url(#t1110o7_bg)" stroke="#332922" stroke-width="2"/>
+   <path d="M32 30 Q32 32.64 36 34 Q32 35.36 32 38 Q32 35.36 28 34 Q32 32.64 32 30 Z" fill="#FEF08A" opacity="1"/><path d="M168 32.2 Q168 34.708 171.8 36 Q168 37.292 168 39.8 Q168 37.292 164.2 36 Q168 34.708 168 32.2 Z" fill="#BAE6FD" opacity="1"/><path d="M34 110.6 Q34 112.844 37.4 114 Q34 115.156 34 117.4 Q34 115.156 30.6 114 Q34 112.844 34 110.6 Z" fill="#E2E8F0" opacity="1"/><path d="M164 104.2 Q164 106.708 167.8 108 Q164 109.292 164 111.8 Q164 109.292 160.2 108 Q164 106.708 164 104.2 Z" fill="#FEF08A" opacity="1"/>
+   <circle cx="100" cy="70" r="54" fill="url(#t1110o7_corona)"/>
+   <path d="M100 18 L104 42 L126 24 L114 48 L144 42 L122 60 L152 70 L122 80 L144 98 L114 92 L126 116 L104 98 L100 122 L96 98 L74 116 L86 92 L56 98 L78 80 L48 70 L78 60 L56 42 L86 48 L74 24 L96 42 Z" fill="#FDE047" opacity="0.38"/>
+   <circle cx="100" cy="70" r="30" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>
+   <circle cx="98" cy="70" r="28" fill="url(#t1110o7_moon)" stroke="#FDE68A" stroke-width="1.6"/>
+   <path d="M122 41 Q122 48.92 134 53 Q122 57.08 122 65 Q122 57.08 110 53 Q122 48.92 122 41 Z" fill="#FFFFFF" opacity="0.95"/>
+   <circle cx="122" cy="53" r="5" fill="#FFFBEB"/>
+   <line x1="48" y1="128" x2="152" y2="128" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 4"/>
+   <circle cx="52" cy="128" r="8" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.2"/>
+   <circle cx="100" cy="128" r="4.5" fill="#475569" stroke="#E2E8F0" stroke-width="1.2"/>
+   <circle cx="148" cy="128" r="7" fill="#3B82F6" stroke="#BAE6FD" stroke-width="1.2"/>
+</svg>

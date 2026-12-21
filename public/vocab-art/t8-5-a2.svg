@@ -1,2 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><path d="M112 88 V26" stroke="#16A34A" stroke-width="12"/>
-  <polygon points="112,8 90,36 134,36" fill="#16A34A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-5-a2-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-5-a2-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-5-a2-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-5-a2-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-5-a2-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-5-a2-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-5-a2-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D99B66"/><stop offset="100%" stop-color="#9C6034"/></linearGradient>
+</defs>
+
+  <rect x="6" y="6" width="212" height="92" rx="14" fill="url(#t8-5-a2-grass)" stroke="#332922" stroke-width="1.6"/>
+  <!-- side cross streets passing left & right -->
+  <ellipse cx="112" cy="96" rx="98" ry="5" fill="#2B2520" opacity="0.14"/>
+  <rect x="6" y="44" width="212" height="22" fill="url(#t8-5-a2-slate)" stroke="#332922" stroke-width="1.5"/>
+  <!-- perspective straight main avenue heading ahead -->
+  <polygon points="56,96 168,96 132,10 92,10" fill="url(#t8-5-a2-asphalt)" stroke="#332922" stroke-width="2"/>
+  <line x1="112" y1="92" x2="112" y2="18" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="7 6" opacity="0.65"/>
+  <g transform="translate(34,28) scale(0.65)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-5-a2-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-5-a2-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <g transform="translate(190,28) scale(0.65)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-5-a2-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-5-a2-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <!-- glowing green straight guide arrow running past side streets -->
+  <g>
+    <path d="M112 88 Q112 52 112 18" fill="none" stroke="#332922" stroke-width="8.2" stroke-dasharray="8 6"/>
+    <path d="M112 88 Q112 52 112 18" fill="none" stroke="#4ADE80" stroke-width="5.2" stroke-dasharray="8 6"/>
+    <polygon points="112.0,16.0 118.5,26.0 105.5,26.0" fill="#4ADE80" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <!-- car driving straight forward along the lane -->
+  <g transform="translate(112,72) rotate(-90) scale(0.78)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-5-a2-coral)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-5-a2-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-5-a2-coral)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+</svg>

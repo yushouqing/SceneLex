@@ -1,2 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><polygon points="44,82 112,16 180,82" fill="#F59E0B" stroke="#1E293B" stroke-width="2.6"/>
-  <line x1="112" y1="16" x2="112" y2="82" stroke="#1E293B" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-4-a1-pt-tent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB923C"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="t12-4-a1-pt-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="92" rx="96" ry="7" fill="#2B2520" opacity="0.14"/>
+    <path d="M98 86 Q108 26 154 26 Q200 26 208 86 Z" fill="url(#t12-4-a1-pt-tent)" stroke="#332922" stroke-width="2.1"/>
+    <path d="M136 86 L154 48 L172 86 Z" fill="#451A03" stroke="#332922" stroke-width="1.8"/>
+    <path d="M88 84 Q120 18 176 26" stroke="#334155" stroke-width="3.5" fill="none"/>
+    <path d="M40 76 L58 76 L54 88 L36 88 Z" fill="#1E3A8A" stroke="#332922" stroke-width="1.8"/>
+    <path d="M36 48 L56 48 L58 76 L34 76 Z" fill="#6EE7B7" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="48" cy="34" r="9" fill="url(#t12-4-a1-pt-skin)" stroke="#332922" stroke-width="1.8"/>
+    <path d="M39 31 Q48 20 57 31" fill="#78350F"/>
+    <path d="M54 54 L76 62" stroke="#E09152" stroke-width="5"/>
+    <g transform="rotate(-24 80 62)">
+      <line x1="76" y1="68" x2="76" y2="48" stroke="#92400E" stroke-width="3.5"/>
+      <rect x="68" y="42" width="16" height="9" rx="2.5" fill="#FDE047" stroke="#332922" stroke-width="1.6"/>
+    </g>
+    <line x1="86" y1="74" x2="90" y2="88" stroke="#64748B" stroke-width="3"/>
+    <path d="M80 70 Q84 62 92 66" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="3 2" fill="none"/>
+  
+  </g>
+</svg>

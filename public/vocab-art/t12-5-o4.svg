@@ -1,3 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="34" width="156" height="92" rx="12" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
-  <line x1="26" y1="64" x2="174" y2="64" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 6"/>
-  <line x1="26" y1="96" x2="174" y2="96" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-5-o4-sw-pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+    <linearGradient id="t12-5-o4-sw-cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="100" cy="134" rx="80" ry="9" fill="#2B2520" opacity="0.14"/>
+    <polygon points="48,50 184,50 172,128 20,128" fill="#E2E8F0" stroke="#332922" stroke-width="2.2"/>
+    <polygon points="56,58 176,58 164,120 30,120" fill="url(#t12-5-o4-sw-pool)" stroke="#332922" stroke-width="1.8"/>
+    <line x1="78" y1="68" x2="58" y2="112" stroke="#0369A1" stroke-width="3.5" opacity="0.6"/>
+    <line x1="120" y1="68" x2="104" y2="112" stroke="#0369A1" stroke-width="3.5" opacity="0.6"/>
+    <line x1="154" y1="68" x2="146" y2="112" stroke="#0369A1" stroke-width="3.5" opacity="0.6"/>
+    <line x1="98" y1="58" x2="80" y2="120" stroke="#EF4444" stroke-width="5" stroke-dasharray="6 5"/>
+    <line x1="98" y1="58" x2="80" y2="120" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="5 6" stroke-dashoffset="5"/>
+    <line x1="140" y1="58" x2="128" y2="120" stroke="#EF4444" stroke-width="5" stroke-dasharray="6 5"/>
+    <line x1="140" y1="58" x2="128" y2="120" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="5 6" stroke-dashoffset="5"/>
+    <rect x="110" y="34" width="22" height="18" rx="3" fill="#CBD5E1" stroke="#332922" stroke-width="1.9"/>
+    <path d="M24 44 A22 20 0 0 1 68 44 Z" fill="url(#t12-5-o4-sw-cap)" stroke="#332922" stroke-width="2"/>
+    <rect x="30" y="34" width="14" height="9" rx="4" fill="#38BDF8" stroke="#332922" stroke-width="1.6"/>
+    <rect x="48" y="34" width="14" height="9" rx="4" fill="#38BDF8" stroke="#332922" stroke-width="1.6"/>
+    <line x1="44" y1="38" x2="48" y2="38" stroke="#332922" stroke-width="1.6"/>
+  
+  </g>
+</svg>

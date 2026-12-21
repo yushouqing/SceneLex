@@ -1,3 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="42" width="152" height="76" rx="8" fill="#22C55E" stroke="#1E293B" stroke-width="2.8"/>
-  <circle cx="100" cy="80" r="24" fill="#DCFCE7"/>
-  <text x="100" y="90" font-size="28" font-weight="900" fill="#15803D" text-anchor="middle">$</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t9-11-o7-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4A3628" stop-opacity="0.24"/><stop offset="68%" stop-color="#4A3628" stop-opacity="0.10"/><stop offset="100%" stop-color="#4A3628" stop-opacity="0"/></radialGradient><linearGradient id="t9-11-o7-nv" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6E84C9"/><stop offset="100%" stop-color="#2C3D7A"/></linearGradient><linearGradient id="t9-11-o7-sg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A9E2AE"/><stop offset="100%" stop-color="#429150"/></linearGradient></defs>
+<ellipse cx="100" cy="144" rx="78" ry="10" fill="url(#t9-11-o7-sh)"/>
+<g transform="translate(96,86) rotate(-5)">
+<rect x="-56" y="-28" width="112" height="64" rx="9" fill="url(#t9-11-o7-nv)" stroke="#332922" stroke-width="2.4"/>
+<rect x="-44" y="-44" width="88" height="54" rx="7" fill="#E6FAF0" stroke="#332922" stroke-width="2.2"/>
+<circle cx="-18" cy="-18" r="14" fill="url(#t9-11-o7-sg)" stroke="#332922" stroke-width="2"/>
+<text x="-18" y="-12" font-family="Arial,sans-serif" font-weight="800" font-size="16" fill="#FFFFFF" text-anchor="middle">$</text>
+<rect x="4" y="-26" width="30" height="5" rx="2.5" fill="#2A9D8F"/>
+<rect x="4" y="-15" width="22" height="4" rx="2" fill="#84B8A8"/>
+<path d="M-56 -22 L0 10 L56 -22" fill="none" stroke="#332922" stroke-width="2.1"/>
+</g>
+<g transform="translate(152,122)">
+<ellipse cx="0" cy="4" rx="18" ry="6" fill="#D49218" stroke="#332922" stroke-width="1.8"/>
+<ellipse cx="0" cy="-4" rx="18" ry="6" fill="#FFE082" stroke="#332922" stroke-width="1.8"/>
+<ellipse cx="0" cy="-12" rx="18" ry="6" fill="#FFF2B5" stroke="#332922" stroke-width="1.8"/>
+</g>
+</svg>

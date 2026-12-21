@@ -1,4 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><circle cx="88" cy="52" r="32" fill="#FFFFFF" stroke="#DC2626" stroke-width="6"/>
-  <text x="88" y="61" font-size="22" font-weight="900" fill="#1E293B" text-anchor="middle">25</text>
-  <path d="M168 20 V68" stroke="#EF4444" stroke-width="6"/>
-  <polygon points="168,82 154,62 182,62" fill="#EF4444"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-4-a1-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-4-a1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-4-a1-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-4-a1-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-4-a1-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-4-a1-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-4-a1-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <radialGradient id="t8-4-a1-glowRed" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.95"/><stop offset="55%" stop-color="#EF4444" stop-opacity="0.4"/><stop offset="100%" stop-color="#EF4444" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="112" cy="92" rx="98" ry="6" fill="#2B2520" opacity="0.14"/>
+  <!-- road with speed bump hump -->
+  <rect x="6" y="74" width="212" height="18" rx="6" fill="url(#t8-4-a1-asphalt)" stroke="#332922" stroke-width="1.7"/>
+  <path d="M124 76 Q144 62 164 76 Z" fill="url(#t8-4-a1-yellow)" stroke="#332922" stroke-width="1.8"/>
+  <!-- roadside 25 speed warning sign -->
+  <rect x="184" y="42" width="6" height="36" fill="url(#t8-4-a1-slate)" stroke="#332922" stroke-width="1.5"/>
+  <rect x="168" y="14" width="38" height="32" rx="6" fill="url(#t8-4-a1-yellow)" stroke="#332922" stroke-width="2"/>
+  <text x="187" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="18" fill="#332922">25</text>
+  <!-- bright red brake light glow behind car -->
+  <circle cx="44" cy="54" r="14" fill="url(#t8-4-a1-glowRed)"/>
+  <!-- gentle braking wavy skid arcs behind tires -->
+  <path d="M16 58 Q26 52 34 58 M12 68 Q24 62 36 68" fill="none" stroke="#EF4444" stroke-width="2.8" stroke-dasharray="5 4"/>
+  <!-- car nose dipping slightly while slowing down -->
+  <g transform="translate(86,56) rotate(4)">
+    <g transform="translate(0,0) rotate(0) scale(1.55,1.55)">
+    <ellipse cx="0" cy="11" rx="22" ry="5" fill="#2B2520" opacity="0.22"/>
+    <path d="M-20 4 L-19 -2 Q-18 -5 -13 -6 L-9 -14 Q-6 -17 4 -17 Q10 -17 14 -10 L19 -5 Q22 -3 22 2 L22 7 Q22 9 19 9 L-19 9 Q-22 9 -22 6 Z" fill="url(#t8-4-a1-coral)" stroke="#332922" stroke-width="2"/>
+    <path d="M-8 -13 Q-6 -15 3 -15 Q8 -15 11 -9 L12 -6 H-10 Z" fill="url(#t8-4-a1-glass)" stroke="#332922" stroke-width="1.5"/>
+    <line x1="1" y1="-15" x2="1" y2="-6" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-18" y="0" width="6" height="3.5" rx="1.5" fill="#EF4444" stroke="#332922" stroke-width="1"/>
+    <rect x="15" y="-1" width="6" height="4" rx="1.5" fill="#FEF08A" stroke="#332922" stroke-width="1"/>
+    <path d="M-15 -2 Q-4 -3.5 14 -2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.45"/>
+    <g>
+    <circle cx="-11" cy="9" r="5.8" fill="url(#t8-4-a1-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="-11" cy="9" r="3.6" fill="url(#t8-4-a1-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="-11" cy="9" r="1.4" fill="#332922"/>
+    <path d="M-14.2 6.0 A4.2 4.2 0 0 1 -9.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+    <g>
+    <circle cx="12" cy="9" r="5.8" fill="url(#t8-4-a1-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="12" cy="9" r="3.6" fill="url(#t8-4-a1-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="12" cy="9" r="1.4" fill="#332922"/>
+    <path d="M8.8 6.0 A4.2 4.2 0 0 1 14.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  </g>
+  </g>
+</svg>

@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="20,86 70,56 180,56 130,86" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M20 86 H130 V120 H20 Z" fill="#E2E8F0" stroke="#1E293B" stroke-width="2.8"/>
-  <polygon points="130,86 180,56 180,90 130,120" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M52 72 L144 72 M70 64 L162 64" stroke="#93C5FD" stroke-width="2" stroke-dasharray="6 4"/>
-  <path d="M40 94 V112 M70 94 V112 M100 94 V112" stroke="#64748B" stroke-width="2.4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t310o1_top" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="70%" stop-color="#F1F5F9"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient><linearGradient id="t310o1_side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient></defs>
+  <ellipse cx="100" cy="128" rx="78" ry="12" fill="#2B2520" opacity="0.14"/>
+  <polygon points="22,82 126,118 126,134 22,98" fill="url(#t310o1_side)" stroke="#332922" stroke-width="2.4"/>
+  <polygon points="126,118 178,86 178,102 126,134" fill="#94A3B8" stroke="#332922" stroke-width="2.4"/>
+  <polygon points="74,50 178,86 126,118 22,82" fill="url(#t310o1_top)" stroke="#332922" stroke-width="2.5"/>
+  <polyline points="22,82 126,118 178,86" fill="none" stroke="#3B82F6" stroke-width="3.6"/>
+  <path d="M 48 66 L 152 102 M 61 58 L 165 94 M 35 74 L 139 110" stroke="#CBD5E1" stroke-width="1.6"/>
+  <path d="M 56 94 L 108 62 M 80 102 L 132 70 M 104 110 L 156 78" stroke="#CBD5E1" stroke-width="1.6"/>
+  <circle cx="74" cy="83" r="2.2" fill="#94A3B8"/>
+  <circle cx="100" cy="92" r="2.2" fill="#94A3B8"/>
+  <circle cx="100" cy="75" r="2.2" fill="#94A3B8"/>
+  <circle cx="126" cy="84" r="2.2" fill="#94A3B8"/>
+  <rect x="52" y="102" width="22" height="6" rx="3" transform="rotate(19 63 105)" fill="#3B82F6" stroke="#332922" stroke-width="1.4"/>
+  <rect x="92" y="116" width="22" height="6" rx="3" transform="rotate(19 103 119)" fill="#3B82F6" stroke="#332922" stroke-width="1.4"/>
+  <path d="M 146.0 46.0 L 147.8 50.2 L 152.0 52.0 L 147.8 53.8 L 146.0 58.0 L 144.2 53.8 L 140.0 52.0 L 144.2 50.2 Z" fill="#FEF08A" stroke="#D97706" stroke-width="1.0"/>
+  <path d="M 56.0 41.5 L 57.4 44.6 L 60.5 46.0 L 57.4 47.4 L 56.0 50.5 L 54.6 47.4 L 51.5 46.0 L 54.6 44.6 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9"/>
+</svg>

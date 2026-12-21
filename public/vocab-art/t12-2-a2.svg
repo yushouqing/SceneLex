@@ -1,3 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><circle cx="56" cy="52" r="20" fill="#3B82F6"/>
-  <path d="M84 52 H136" stroke="#F59E0B" stroke-width="5"/>
-  <circle cx="164" cy="52" r="20" fill="#EC4899"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-2-a2-tt-chute" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>
+    <linearGradient id="t12-2-a2-tt-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="92" rx="98" ry="7" fill="#2B2520" opacity="0.14"/>
+    <line x1="34" y1="74" x2="31" y2="90" stroke="#334155" stroke-width="4"/>
+    <line x1="41" y1="74" x2="44" y2="90" stroke="#334155" stroke-width="4"/>
+    <rect x="29" y="54" width="16" height="21" rx="5" fill="#60A5FA" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="37" cy="43" r="7.5" fill="url(#t12-2-a2-tt-skin)" stroke="#332922" stroke-width="1.7"/>
+    <line x1="68" y1="74" x2="65" y2="90" stroke="#334155" stroke-width="4"/>
+    <line x1="75" y1="74" x2="78" y2="90" stroke="#334155" stroke-width="4"/>
+    <rect x="63" y="54" width="16" height="21" rx="5" fill="#4ADE80" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="71" cy="43" r="7.5" fill="url(#t12-2-a2-tt-skin)" stroke="#332922" stroke-width="1.7"/>
+    <path d="M40 24 Q96 6 150 26" stroke="#0EA5E9" stroke-width="2.2" stroke-dasharray="4 3" fill="none"/>
+    <polygon points="148,20 156,28 145,29" fill="#0EA5E9"/>
+    <line x1="112" y1="36" x2="112" y2="90" stroke="#E11D48" stroke-width="4.5"/>
+    <line x1="126" y1="36" x2="126" y2="90" stroke="#E11D48" stroke-width="4.5"/>
+    <line x1="112" y1="54" x2="126" y2="54" stroke="#332922" stroke-width="2"/>
+    <line x1="112" y1="72" x2="126" y2="72" stroke="#332922" stroke-width="2"/>
+    <path d="M126 36 Q160 56 202 82 L192 90 Q152 64 118 42 Z" fill="url(#t12-2-a2-tt-chute)" stroke="#332922" stroke-width="2"/>
+    <circle cx="154" cy="42" r="7.5" fill="url(#t12-2-a2-tt-skin)" stroke="#332922" stroke-width="1.7"/>
+    <rect x="148" y="49" width="15" height="17" rx="4" fill="#FB7185" stroke="#332922" stroke-width="1.7" transform="rotate(-32 155 57)"/>
+    <line x1="164" y1="56" x2="178" y2="66" stroke="#1E3A8A" stroke-width="4.5"/>
+  
+  </g>
+</svg>

@@ -1,3 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="44,66 100,26 156,66" fill="#EA580C" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="54" y="66" width="92" height="50" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.4"/>
-  <path d="M16 102 Q44 86 72 102 Q100 118 128 102 Q156 86 184 102 V140 H16 Z" fill="#0EA5E9" stroke="#1E293B" stroke-width="2.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="t7-15-o3_sh1" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#332922" stop-opacity="0.2"/><stop offset="70%" stop-color="#332922" stop-opacity="0.1"/><stop offset="100%" stop-color="#332922" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t7-15-o3_g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a2b0c0"/><stop offset="55%" stop-color="#7E91A8"/><stop offset="100%" stop-color="#627183"/></linearGradient>
+    <linearGradient id="t7-15-o3_g3" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#fff7e6"/><stop offset="55%" stop-color="#FFF4DC"/><stop offset="100%" stop-color="#c7beac"/></linearGradient>
+    <linearGradient id="t7-15-o3_g4" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#e68a7e"/><stop offset="55%" stop-color="#DC5D4C"/><stop offset="100%" stop-color="#ac493b"/></linearGradient>
+    <linearGradient id="t7-15-o3_g5" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#ffecb6"/><stop offset="55%" stop-color="#FFE599"/><stop offset="100%" stop-color="#c7b377"/></linearGradient>
+    <linearGradient id="t7-15-o3_g6" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#6eb2d3"/><stop offset="55%" stop-color="#3694C2"/><stop offset="100%" stop-color="#2a7397"/></linearGradient>
+    <linearGradient id="t7-15-o3_g7" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#87ceee"/><stop offset="55%" stop-color="#58BBE8"/><stop offset="100%" stop-color="#4592b5"/></linearGradient>
+  </defs>
+  <ellipse cx="100" cy="82" rx="76" ry="56" fill="#E0F2FA" opacity="0.8"/>
+  <ellipse cx="100" cy="142" rx="76" ry="8" fill="url(#t7-15-o3_sh1)"/>
+  <g transform="translate(100,32) scale(1.05)">
+    <path d="M-24 10 C-33 10 -34 -4 -22 -5 C-21 -18 -3 -22 4 -11 C13 -16 25 -9 22 2 C31 3 30 12 20 12 L-22 12 Z" fill="url(#t7-15-o3_g2)" stroke="#332922" stroke-width="2.1"/>
+    <ellipse cx="-8" cy="-8" rx="6" ry="2.5" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+  <path d="M76 52 L70 66 M96 54 L90 68 M116 52 L110 66 M132 54 L126 68" fill="none" stroke="#4FA7E8" stroke-width="2.8"/>
+  <rect x="64" y="76" width="72" height="50" rx="5" fill="url(#t7-15-o3_g3)" stroke="#332922" stroke-width="2.3"/>
+  <polygon points="54,80 100,50 146,80" fill="url(#t7-15-o3_g4)" stroke="#332922" stroke-width="2.3"/>
+  <rect x="74" y="86" width="16" height="16" rx="3" fill="url(#t7-15-o3_g5)" stroke="#332922" stroke-width="1.7"/>
+  <rect x="110" y="86" width="16" height="16" rx="3" fill="url(#t7-15-o3_g5)" stroke="#332922" stroke-width="1.7"/>
+  <path d="M18 112 Q44 98 70 112 Q96 98 122 112 Q148 98 182 112 V136 Q100 144 18 136 Z" fill="url(#t7-15-o3_g6)" stroke="#332922" stroke-width="2.3"/>
+  <path d="M18 124 Q48 114 78 124 Q108 114 138 124 Q162 116 182 124 V138 Q100 144 18 138 Z" fill="url(#t7-15-o3_g7)" stroke="#332922" stroke-width="1.8"/>
+  <ellipse cx="64" cy="114" rx="14" ry="2.2" transform="rotate(0 64 114)" fill="#FFFFFF" opacity="0.4"/>
+</svg>

@@ -1,3 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="50" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
-  <rect x="64" y="60" width="72" height="32" rx="6" fill="#1E293B"/>
-  <text x="100" y="83" font-size="22" font-weight="900" fill="#22C55E" text-anchor="middle">CO</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="t7-13-o6_sh1" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#332922" stop-opacity="0.22"/><stop offset="70%" stop-color="#332922" stop-opacity="0.1"/><stop offset="100%" stop-color="#332922" stop-opacity="0"/></radialGradient>
+    <radialGradient id="t7-13-o6_r2" cx="0.35" cy="0.28" r="0.78"><stop offset="0%" stop-color="#f8f6f2"/><stop offset="58%" stop-color="#F4F1EB"/><stop offset="100%" stop-color="#b9b7b3"/></radialGradient>
+    <linearGradient id="t7-13-o6_g3" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0%" stop-color="#e6f0ec"/><stop offset="55%" stop-color="#DCEAE4"/><stop offset="100%" stop-color="#acb7b2"/></linearGradient>
+    <radialGradient id="t7-13-o6_r4" cx="0.35" cy="0.3" r="0.75"><stop offset="0%" stop-color="#86d0aa"/><stop offset="58%" stop-color="#48B87E"/><stop offset="100%" stop-color="#378c60"/></radialGradient>
+    <radialGradient id="t7-13-o6_r5" cx="0.35" cy="0.3" r="0.75"><stop offset="0%" stop-color="#f8bf5e"/><stop offset="58%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#ba7808"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="82" rx="68" ry="58" fill="#EBF3FA" opacity="0.78"/>
+  <ellipse cx="100" cy="141" rx="52" ry="9" fill="url(#t7-13-o6_sh1)"/>
+  <circle cx="36" cy="76" r="11" fill="#CBD5E1" stroke="#8E9BAC" stroke-width="1.8"/>
+  <circle cx="46" cy="62" r="8.5" fill="#DCE4ED" stroke="#8E9BAC" stroke-width="1.6"/>
+  <circle cx="104" cy="80" r="52" fill="url(#t7-13-o6_r2)" stroke="#332922" stroke-width="2.5"/>
+  <circle cx="104" cy="80" r="42" fill="none" stroke="#D0C9BE" stroke-width="1.8"/>
+  <rect x="82" y="64" width="44" height="22" rx="5" fill="url(#t7-13-o6_g3)" stroke="#332922" stroke-width="2"/>
+  <text x="104" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="16" fill="#2A4D3E">CO</text>
+  <path d="M82 99 Q104 108 126 99 M88 106 Q104 113 120 106" fill="none" stroke="#968F86" stroke-width="2.6"/>
+  <circle cx="92" cy="52" r="4" fill="url(#t7-13-o6_r4)" stroke="#332922" stroke-width="1.4"/>
+  <circle cx="116" cy="52" r="4" fill="url(#t7-13-o6_r5)" stroke="#332922" stroke-width="1.4"/>
+  <path d="M162 60 Q174 80 162 100 M170 50 Q186 80 170 110" fill="none" stroke="#DC4A3E" stroke-width="3"/>
+  <ellipse cx="78" cy="52" rx="11" ry="4" transform="rotate(-38 78 52)" fill="#FFFFFF" opacity="0.65"/>
+</svg>

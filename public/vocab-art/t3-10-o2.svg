@@ -1,4 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="20,82 70,50 180,50 130,82" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M20 82 H130 V106 Q104 114 75 106 Q46 114 20 106 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.6"/>
-  <polygon points="130,82 180,50 180,76 130,106" fill="#0284C7" stroke="#1E293B" stroke-width="2.6"/>
-  <path d="M24 102 Q75 110 126 102" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-dasharray="5 3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t310o2_mat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient><linearGradient id="t310o2_sheet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="60%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient></defs>
+  <ellipse cx="100" cy="128" rx="76" ry="12" fill="#2B2520" opacity="0.14"/>
+  <polygon points="74,48 178,84 126,116 22,80" fill="url(#t310o2_mat)" stroke="#332922" stroke-width="2.3"/>
+  <polygon points="22,80 126,116 126,132 22,96" fill="#E2E8F0" stroke="#332922" stroke-width="2.3"/>
+  <polygon points="126,116 178,84 178,100 126,132" fill="#94A3B8" stroke="#332922" stroke-width="2.3"/>
+  <path d="M 74 47 L 178 83 L 126 115 L 22 79 Z" fill="url(#t310o2_sheet)" stroke="#332922" stroke-width="2.4"/>
+  <path d="M 22 79 L 126 115 L 126 126 Q 112 122 100 119 Q 86 112 72 110 Q 58 102 44 100 Q 32 93 22 92 Z" fill="#0284C7" stroke="#332922" stroke-width="2.2"/>
+  <path d="M 126 115 L 178 83 L 178 96 Q 168 100 158 108 Q 146 112 136 121 L 126 126 Z" fill="#0369A1" stroke="#332922" stroke-width="2.2"/>
+  <path d="M 126 115 Q 114 102 104 94" fill="none" stroke="#E0F2FE" stroke-width="2.2" opacity="0.7"/>
+  <path d="M 26 81 Q 44 79 58 72" fill="none" stroke="#E0F2FE" stroke-width="2.2" opacity="0.7"/>
+  <path d="M 48 76 Q 92 64 148 84" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.48"/>
+  <path d="M 148 134 Q 134 138 124 128" fill="none" stroke="#F59E0B" stroke-width="3"/>
+  <polygon points="120,124 129,124 124,133" fill="#F59E0B" stroke="#332922" stroke-width="1.2"/>
+  <path d="M 150.0 46.8 L 151.6 50.4 L 155.2 52.0 L 151.6 53.6 L 150.0 57.2 L 148.4 53.6 L 144.8 52.0 L 148.4 50.4 Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.9"/>
+</svg>

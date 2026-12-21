@@ -1,4 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><path d="M112 86 V42 Q112 24 88 24 H52" fill="none" stroke="#2563EB" stroke-width="9"/>
-  <polygon points="36,24 62,8 62,40" fill="#2563EB"/>
-  <path d="M148 42 H188" stroke="#16A34A" stroke-width="7"/>
-  <polygon points="200,42 180,28 180,56" fill="#16A34A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-5-a1-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-5-a1-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-5-a1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-5-a1-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-5-a1-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-5-a1-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-5-a1-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D99B66"/><stop offset="100%" stop-color="#9C6034"/></linearGradient>
+</defs>
+
+  <rect x="6" y="6" width="212" height="92" rx="14" fill="url(#t8-5-a1-grass)" stroke="#332922" stroke-width="1.6"/>
+  <!-- T-intersection real roads -->
+  <ellipse cx="112" cy="96" rx="98" ry="5" fill="#2B2520" opacity="0.14"/>
+  <rect x="6" y="18" width="212" height="38" fill="url(#t8-5-a1-asphalt)" stroke="#332922" stroke-width="1.9"/>
+  <rect x="82" y="54" width="60" height="44" fill="url(#t8-5-a1-asphalt)" stroke="#332922" stroke-width="1.9"/>
+  <rect x="83" y="42" width="58" height="20" fill="url(#t8-5-a1-asphalt)"/>
+  <!-- white zebra crossing -->
+  <path d="M88 58 H136" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="6 5"/>
+  <g transform="translate(42,74) scale(0.72)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-5-a1-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-5-a1-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <g transform="translate(182,74) scale(0.72)">
+    <rect x="-3.5" y="0" width="7" height="16" rx="2.5" fill="url(#t8-5-a1-wood)" stroke="#332922" stroke-width="1.7"/>
+    <circle cx="0" cy="-9" r="13" fill="url(#t8-5-a1-mint)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="-5" cy="-14" r="4" fill="#FFFFFF" opacity="0.3"/>
+  </g>
+  <!-- LEFT turn arc (green) + car turning left -->
+  <g>
+    <path d="M102 86 Q102 34 24 34" fill="none" stroke="#332922" stroke-width="7.4" stroke-dasharray="8 6"/>
+    <path d="M102 86 Q102 34 24 34" fill="none" stroke="#4ADE80" stroke-width="4.4" stroke-dasharray="8 6"/>
+    <polygon points="22.0,34.0 32.0,27.5 32.0,40.5" fill="#4ADE80" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(60,34) rotate(180) scale(0.7)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-5-a1-teal)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-5-a1-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-5-a1-teal)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+  <!-- RIGHT turn arc (amber) + car turning right -->
+  <g>
+    <path d="M122 86 Q122 34 200 34" fill="none" stroke="#332922" stroke-width="7.4" stroke-dasharray="8 6"/>
+    <path d="M122 86 Q122 34 200 34" fill="none" stroke="#FACC15" stroke-width="4.4" stroke-dasharray="8 6"/>
+    <polygon points="202.0,34.0 192.0,40.5 192.0,27.5" fill="#FACC15" stroke="#332922" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(164,34) rotate(0) scale(0.7)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-5-a1-coral)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-5-a1-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-5-a1-coral)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+</svg>

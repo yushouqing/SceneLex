@@ -1,2 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M56 108 Q30 108 30 82 Q30 56 56 56 Q62 28 96 28 Q130 28 136 56 Q168 56 168 82 Q168 108 142 108 Z" fill="#DBEAFE" stroke="#1E293B" stroke-width="2.8"/>
-  <rect x="78" y="66" width="44" height="32" rx="4" fill="#FACC15" stroke="#1E293B" stroke-width="2.2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t9-8-o6-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4A3628" stop-opacity="0.24"/><stop offset="68%" stop-color="#4A3628" stop-opacity="0.10"/><stop offset="100%" stop-color="#4A3628" stop-opacity="0"/></radialGradient><linearGradient id="t9-8-o6-co" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFB09B"/><stop offset="100%" stop-color="#E05B45"/></linearGradient><linearGradient id="t9-8-o6-tl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#84E4D4"/><stop offset="100%" stop-color="#1F9183"/></linearGradient><linearGradient id="t9-8-o6-skY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A3D8FF"/><stop offset="100%" stop-color="#3282CF"/></linearGradient><linearGradient id="t9-8-o6-am" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE999"/><stop offset="100%" stop-color="#E09A24"/></linearGradient><linearGradient id="t9-8-o6-pl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D2BCFF"/><stop offset="100%" stop-color="#7B54BF"/></linearGradient></defs>
+<ellipse cx="100" cy="146" rx="76" ry="9" fill="url(#t9-8-o6-sh)"/>
+<path d="M56 78 C36 78 30 50 54 46 C58 24 94 20 108 38 C126 24 156 38 150 58 C170 60 166 80 144 80 H56 Z" fill="url(#t9-8-o6-skY)" stroke="#332922" stroke-width="2.4"/>
+<path d="M74 52 H96 L102 60 H126 V88 H74 Z" fill="url(#t9-8-o6-am)" stroke="#332922" stroke-width="2.1"/>
+<line x1="100" y1="90" x2="100" y2="112" stroke="#2FA39A" stroke-width="3.2" stroke-dasharray="4 3"/>
+<line x1="78" y1="94" x2="48" y2="116" stroke="#2FA39A" stroke-width="3.2" stroke-dasharray="4 3"/>
+<line x1="122" y1="94" x2="152" y2="116" stroke="#2FA39A" stroke-width="3.2" stroke-dasharray="4 3"/>
+<circle cx="44" cy="122" r="14" fill="url(#t9-8-o6-co)" stroke="#332922" stroke-width="2.1"/>
+<circle cx="44" cy="118" r="5" fill="#FFE5CA"/>
+<circle cx="100" cy="124" r="14" fill="url(#t9-8-o6-tl)" stroke="#332922" stroke-width="2.1"/>
+<circle cx="100" cy="120" r="5" fill="#F6CE9E"/>
+<circle cx="156" cy="122" r="14" fill="url(#t9-8-o6-pl)" stroke="#332922" stroke-width="2.1"/>
+<circle cx="156" cy="118" r="5" fill="#B87C4F"/>
+</svg>

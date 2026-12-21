@@ -1,4 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="80" r="38" fill="#16A34A" stroke="#1E293B" stroke-width="2.8"/>
-  <text x="62" y="88" font-size="22" font-weight="900" fill="#FFFFFF" text-anchor="middle">8h</text>
-  <circle cx="138" cy="80" r="38" fill="#38BDF8" stroke="#1E293B" stroke-width="2.8"/>
-  <text x="138" y="88" font-size="22" font-weight="900" fill="#FFFFFF" text-anchor="middle">4h</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t9-1-o4-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4A3628" stop-opacity="0.24"/><stop offset="68%" stop-color="#4A3628" stop-opacity="0.10"/><stop offset="100%" stop-color="#4A3628" stop-opacity="0"/></radialGradient><linearGradient id="t9-1-o4-cr" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E6DBC5"/></linearGradient><linearGradient id="t9-1-o4-skY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A3D8FF"/><stop offset="100%" stop-color="#3282CF"/></linearGradient><linearGradient id="t9-1-o4-am" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE999"/><stop offset="100%" stop-color="#E09A24"/></linearGradient></defs>
+<ellipse cx="66" cy="142" rx="46" ry="8" fill="url(#t9-1-o4-sh)"/>
+<ellipse cx="146" cy="142" rx="34" ry="7" fill="url(#t9-1-o4-sh)"/>
+<rect x="44" y="122" width="44" height="19" rx="7" fill="url(#t9-1-o4-am)" stroke="#332922" stroke-width="2.1"/>
+<text x="66" y="136" font-family="Arial,sans-serif" font-weight="800" font-size="11.5" fill="#332922" text-anchor="middle">8h</text>
+<circle cx="66" cy="76" r="46" fill="url(#t9-1-o4-am)" stroke="#332922" stroke-width="2.6"/>
+<circle cx="66" cy="76" r="38" fill="url(#t9-1-o4-cr)" stroke="#332922" stroke-width="2"/>
+<path d="M66 76 L66 43 A33 33 0 1 1 38 93 Z" fill="#FDE084" stroke="#332922" stroke-width="1.4" opacity="0.9"/>
+<line x1="66" y1="41" x2="66" y2="48" stroke="#332922" stroke-width="2.4"/>
+<line x1="101" y1="76" x2="94" y2="76" stroke="#332922" stroke-width="2.4"/>
+<line x1="66" y1="111" x2="66" y2="104" stroke="#332922" stroke-width="2.4"/>
+<line x1="31" y1="76" x2="38" y2="76" stroke="#332922" stroke-width="2.4"/>
+<line x1="66" y1="76" x2="66" y2="51" stroke="#332922" stroke-width="3.2"/>
+<line x1="66" y1="76" x2="49" y2="87" stroke="#DC503F" stroke-width="3.4"/>
+<circle cx="66" cy="76" r="4.5" fill="#332922"/>
+<ellipse cx="52" cy="52" rx="10" ry="4" fill="#FFFFFF" opacity="0.45" transform="rotate(-30 52 52)"/>
+<rect x="126" y="122" width="40" height="19" rx="7" fill="url(#t9-1-o4-skY)" stroke="#332922" stroke-width="2.1"/>
+<text x="146" y="136" font-family="Arial,sans-serif" font-weight="800" font-size="11.5" fill="#FFFFFF" text-anchor="middle">4h</text>
+<circle cx="146" cy="86" r="35" fill="url(#t9-1-o4-skY)" stroke="#332922" stroke-width="2.5"/>
+<circle cx="146" cy="86" r="28" fill="url(#t9-1-o4-cr)" stroke="#332922" stroke-width="1.9"/>
+<path d="M146 86 L146 61 A25 25 0 0 1 171 86 Z" fill="#8CD0FF" stroke="#332922" stroke-width="1.3"/>
+<line x1="146" y1="86" x2="146" y2="66" stroke="#332922" stroke-width="2.8"/>
+<line x1="146" y1="86" x2="164" y2="86" stroke="#266EB8" stroke-width="3"/>
+<circle cx="146" cy="86" r="3.8" fill="#332922"/>
+<ellipse cx="136" cy="68" rx="7" ry="3" fill="#FFFFFF" opacity="0.45" transform="rotate(-28 136 68)"/>
+</svg>

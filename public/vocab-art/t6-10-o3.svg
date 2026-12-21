@@ -1,4 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="42" y="34" width="116" height="92" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
-  <circle cx="100" cy="80" r="26" fill="#FFFFFF"/>
-  <path d="M100 66 V94 M86 80 H114" stroke="#0EA5E9" stroke-width="6"/>
-  <path d="M146,27 L148.52,33.48 L155,36 L148.52,38.52 L146,45 L143.48,38.52 L137,36 L143.48,33.48 Z" fill="#38BDF8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="t6-10-o3_g1" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="54%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <radialGradient id="t6-10-o3_r2" cx="0.35" cy="0.3" r="0.72"><stop offset="0%" stop-color="#F58684"/><stop offset="58%" stop-color="#EF4444"/><stop offset="100%" stop-color="#B63230"/></radialGradient>
+    <linearGradient id="t6-10-o3_g3" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="54%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E0F2FE"/></linearGradient>
+    <radialGradient id="t6-10-o3_r4" cx="0.35" cy="0.58" r="0.72"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="58%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2883A6"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="82" rx="82" ry="58" fill="#ECFDF5" opacity="0.8"/>
+  <ellipse cx="100" cy="138" rx="66" ry="9" fill="#2B2520" opacity="0.14"/>
+  <rect x="34" y="46" width="96" height="86" rx="6" fill="url(#t6-10-o3_g1)" stroke="#332922" stroke-width="2.4"/>
+  <rect x="34" y="46" width="96" height="10" rx="2" fill="#E2E8F0" stroke="#332922" stroke-width="1.6"/>
+  <rect x="34" y="122" width="96" height="10" rx="2" fill="#E2E8F0" stroke="#332922" stroke-width="1.6"/>
+  <rect x="34" y="46" width="10" height="86" rx="2" fill="#E2E8F0" stroke="#332922" stroke-width="1.6"/>
+  <rect x="48" y="66" width="68" height="44" rx="5" fill="#FFFFFF" stroke="#332922" stroke-width="1.7"/>
+  <circle cx="82" cy="88" r="13" fill="url(#t6-10-o3_r2)" stroke="#332922" stroke-width="1.8"/>
+  <rect x="79.8" y="81" width="4.4" height="14" rx="1.1" fill="#FFFFFF"/>
+  <rect x="75" y="85.8" width="14" height="4.4" rx="1.1" fill="#FFFFFF"/>
+  <g transform="translate(132,68) rotate(-18)">
+  <rect x="-34" y="-30" width="68" height="56" rx="10" fill="url(#t6-10-o3_g3)" stroke="#332922" stroke-width="2.3"/>
+  <path d="M-24,-10 Q0,-2 24,-10 M-24,8 Q0,16 24,8" fill="none" stroke="#BAE6FD" stroke-width="2"/>
+  <ellipse cx="-12" cy="-20" rx="14" ry="3.5" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <polygon points="112,46 130,46 126,56 118,50" fill="#FFFFFF" stroke="#332922" stroke-width="1.5"/>
+  <path d="M174,33.7 C178.7,40.6 180.1,44.5 174,48.1 C167.9,44.5 169.3,40.6 174,33.7Z" fill="url(#t6-10-o3_r4)" stroke="#332922" stroke-width="1.8"/>
+  <ellipse cx="172.3" cy="43.2" rx="1.3" ry="2.3" transform="rotate(20 172.3 43.2)" fill="#FFFFFF" opacity="0.7"/>
+  <path d="M162,16 Q163,21 168,22 Q163,23 162,28 Q161,23 156,22 Q161,21 162,16Z" fill="#FDE047" stroke="#332922" stroke-width="1.2"/>
+  <path d="M178,81 Q178.8,85.2 183,86 Q178.8,86.8 178,91 Q177.2,86.8 173,86 Q177.2,85.2 178,81Z" fill="#5EEAD4" stroke="#332922" stroke-width="1.2"/>
+  <path d="M26,59.4 Q26.7,63.3 30.6,64 Q26.7,64.7 26,68.6 Q25.3,64.7 21.4,64 Q25.3,63.3 26,59.4Z" fill="#FDE047" stroke="#332922" stroke-width="1.2"/>
+</svg>

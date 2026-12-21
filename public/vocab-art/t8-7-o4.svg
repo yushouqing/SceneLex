@@ -1,9 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(86,78) scale(1.05)">
-    <path d="M-24 44 Q-24 14 0 14 Q24 14 24 44 Z" fill="#1E3A8A" stroke="#1E293B" stroke-width="2.4"/>
-    <circle cx="0" cy="0" r="16" fill="#FDBA74" stroke="#1E293B" stroke-width="2.4"/>
-    <path d="M-16 -4 Q-16 -22 0 -22 Q16 -22 16 -4 Q12 -12 0 -13 Q-12 -12 -16 -4 Z" fill="#334155" stroke="#1E293B" stroke-width="2"/><path d="M-20 -12 Q0 -30 20 -12 Z" fill="#EF4444" stroke="#1E293B" stroke-width="2"/><rect x="-24" y="-14" width="48" height="6" rx="3" fill="#EF4444" stroke="#1E293B" stroke-width="2"/>
-    <circle cx="-5.5" cy="-2" r="2" fill="#1E293B"/>
-    <circle cx="5.5" cy="-2" r="2" fill="#1E293B"/>
-    <path d="M-5 5 Q0 10 5 5" fill="none" stroke="#1E293B" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-7-o4-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-7-o4-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-7-o4-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-7-o4-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-7-o4-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-7-o4-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-7-o4-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0C2"/><stop offset="100%" stop-color="#F0B68A"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="68" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- red rolling tool chest on right -->
+  <rect x="132" y="78" width="52" height="54" rx="7" fill="url(#t8-7-o4-coral)" stroke="#332922" stroke-width="2.1"/>
+  <rect x="138" y="86" width="40" height="10" rx="2.5" fill="url(#t8-7-o4-cream)" stroke="#332922" stroke-width="1.3"/>
+  <rect x="138" y="101" width="40" height="10" rx="2.5" fill="url(#t8-7-o4-cream)" stroke="#332922" stroke-width="1.3"/>
+  <rect x="138" y="116" width="40" height="10" rx="2.5" fill="url(#t8-7-o4-cream)" stroke="#332922" stroke-width="1.3"/>
+  <g>
+    <circle cx="142" cy="134" r="6" fill="url(#t8-7-o4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="142" cy="134" r="3.7" fill="url(#t8-7-o4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="142" cy="134" r="1.5" fill="#332922"/>
+    <path d="M138.7 130.9 A4.3 4.3 0 0 1 144.1 130.0" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
   </g>
-  <line x1="138" y1="42" x2="164" y2="122" stroke="#94A3B8" stroke-width="10" stroke-linecap="round"/></svg>
+  <g>
+    <circle cx="174" cy="134" r="6" fill="url(#t8-7-o4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="174" cy="134" r="3.7" fill="url(#t8-7-o4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="174" cy="134" r="1.5" fill="#332922"/>
+    <path d="M170.7 130.9 A4.3 4.3 0 0 1 176.1 130.0" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <!-- smiling mechanic wearing cap & teal coveralls -->
+  <g transform="translate(78,80) scale(1.25,1.25)">
+    
+    
+      <rect x="-9" y="23" width="7.5" height="19" rx="3.5" fill="url(#t8-7-o4-blue)" stroke="#332922" stroke-width="1.8"/>
+      <rect x="1.5" y="23" width="7.5" height="19" rx="3.5" fill="url(#t8-7-o4-blue)" stroke="#332922" stroke-width="1.8"/>
+      <ellipse cx="-5.5" cy="43" rx="5.5" ry="3.2" fill="url(#t8-7-o4-dark)" stroke="#332922" stroke-width="1.6"/>
+      <ellipse cx="5.5" cy="43" rx="5.5" ry="3.2" fill="url(#t8-7-o4-dark)" stroke="#332922" stroke-width="1.6"/>
+    
+      <path d="M-10 8 L-15 19" stroke="#14B8A6" stroke-width="6.2"/>
+      <path d="M10 6 L23 0" stroke="#14B8A6" stroke-width="6.2"/>
+      <circle cx="25" cy="-1" r="3.8" fill="url(#t8-7-o4-skin)" stroke="#332922" stroke-width="1.5"/>
+    <rect x="-11.5" y="1" width="23" height="24" rx="8" fill="url(#t8-7-o4-teal)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M-7 5 Q0 3 7 5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+    <circle cx="0" cy="-11" r="11.5" fill="url(#t8-7-o4-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M-12.5 -16 Q-12 -27 0 -27 Q12 -27 12.5 -16 Z" fill="url(#t8-7-o4-coral)" stroke="#332922" stroke-width="1.7"/>
+       <path d="M-12 -16 H17" stroke="#EF5A47" stroke-width="4"/>
+       <path d="M-12 -16 H17" stroke="#332922" stroke-width="1.6"/>
+    <circle cx="-4" cy="-11" r="1.7" fill="#332922"/><circle cx="4" cy="-11" r="1.7" fill="#332922"/><circle cx="-6.8" cy="-8.5" r="2" fill="#F97360" opacity="0.45"/><circle cx="6.8" cy="-8.5" r="2" fill="#F97360" opacity="0.45"/>
+      <path d="M-4 -6.8 Q0 -2.5 4 -6.8" fill="none" stroke="#332922" stroke-width="1.7"/>
+  </g>
+  <!-- oversized gleaming silver wrench held up -->
+  <g transform="translate(114,72) rotate(-32)">
+    <rect x="-5" y="-26" width="10" height="46" rx="4" fill="url(#t8-7-o4-metal)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M-11 -28 A11 11 0 1 1 11 -28 L4 -22 V-30 H-4 V-22 Z" fill="url(#t8-7-o4-metal)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="0" cy="20" r="8" fill="url(#t8-7-o4-metal)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="0" cy="20" r="3.5" fill="#FFFFFF"/>
+  </g>
+</svg>

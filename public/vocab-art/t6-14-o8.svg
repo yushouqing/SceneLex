@@ -1,5 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="82" r="52" fill="#EF4444" stroke="#1E293B" stroke-width="3"/>
-  <circle cx="100" cy="82" r="36" fill="#FFFFFF"/>
-  <circle cx="100" cy="82" r="20" fill="#22C55E"/>
-  <line x1="156" y1="28" x2="104" y2="80" stroke="#1E293B" stroke-width="6"/>
-  <polygon points="100,84 118,80 108,68" fill="#1E293B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="t6-14-o8_r1" cx="0.36" cy="0.3" r="0.72"><stop offset="0%" stop-color="#FB7185"/><stop offset="58%" stop-color="#EF4444"/><stop offset="100%" stop-color="#B91C1C"/></radialGradient>
+    <radialGradient id="t6-14-o8_r2" cx="0.36" cy="0.3" r="0.72"><stop offset="0%" stop-color="#F58684"/><stop offset="58%" stop-color="#EF4444"/><stop offset="100%" stop-color="#B63230"/></radialGradient>
+    <radialGradient id="t6-14-o8_r3" cx="0.36" cy="0.3" r="0.72"><stop offset="0%" stop-color="#FEF08A"/><stop offset="58%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#D97706"/></radialGradient>
+    <linearGradient id="t6-14-o8_g4" x1="0.14" y1="0.06" x2="0.86" y2="0.94"><stop offset="0%" stop-color="#80E7A3"/><stop offset="54%" stop-color="#4ADE80"/><stop offset="100%" stop-color="#359956"/></linearGradient>
+    <radialGradient id="t6-14-o8_r5" cx="0.35" cy="0.58" r="0.72"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="58%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2883A6"/></radialGradient>
+    <radialGradient id="t6-14-o8_r6" cx="0.35" cy="0.28" r="0.72"><stop offset="0%" stop-color="#FDABB4"/><stop offset="58%" stop-color="#FB7185"/><stop offset="100%" stop-color="#B54E59"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="82" rx="82" ry="58" fill="#FFF7ED" opacity="0.8"/>
+  <ellipse cx="100" cy="138" rx="66" ry="9" fill="#2B2520" opacity="0.14"/>
+  <line x1="74" y1="112" x2="58" y2="136" stroke="#332922" stroke-width="7.4"/>
+  <line x1="74" y1="112" x2="58" y2="136" stroke="#B5835A" stroke-width="3.8"/>
+  <line x1="126" y1="112" x2="142" y2="136" stroke="#332922" stroke-width="7.4"/>
+  <line x1="126" y1="112" x2="142" y2="136" stroke="#B5835A" stroke-width="3.8"/>
+  <circle cx="100" cy="82" r="46" fill="url(#t6-14-o8_r1)" stroke="#332922" stroke-width="2.6"/>
+  <circle cx="100" cy="82" r="34" fill="#FFFFFF" stroke="#332922" stroke-width="2"/>
+  <circle cx="100" cy="82" r="22" fill="url(#t6-14-o8_r2)" stroke="#332922" stroke-width="1.9"/>
+  <circle cx="100" cy="82" r="10.5" fill="url(#t6-14-o8_r3)" stroke="#332922" stroke-width="1.8"/>
+  <line x1="100" y1="82" x2="152" y2="36" stroke="#332922" stroke-width="5.6"/>
+  <line x1="100" y1="82" x2="152" y2="36" stroke="#FBBF24" stroke-width="2.8"/>
+  <polygon points="148,39 166,30 159,44" fill="#22C55E" stroke="#332922" stroke-width="1.6"/>
+  <polygon points="148,39 144,22 158,30" fill="#38BDF8" stroke="#332922" stroke-width="1.6"/>
+  <g transform="translate(36,44) rotate(-30) scale(0.7)">
+  <path d="M0,10 C-11,5 -11,-8 0,-13 C11,-8 11,5 0,10 Z" fill="url(#t6-14-o8_g4)" stroke="#332922" stroke-width="1.9"/>
+  <line x1="0" y1="9" x2="0" y2="-7" stroke="#2B7C45" stroke-width="1.4"/>
+  <line x1="0" y1="2" x2="-4" y2="-2" stroke="#2B7C45" stroke-width="1.1"/>
+  <line x1="0" y1="-1" x2="4" y2="-5" stroke="#2B7C45" stroke-width="1.1"/>
+  </g>
+  <path d="M36,101.7 C40.7,108.6 42.1,112.5 36,116.1 C29.9,112.5 31.3,108.6 36,101.7Z" fill="url(#t6-14-o8_r5)" stroke="#332922" stroke-width="1.8"/>
+  <ellipse cx="34.3" cy="111.2" rx="1.3" ry="2.3" transform="rotate(20 34.3 111.2)" fill="#FFFFFF" opacity="0.7"/>
+  <g transform="translate(166,108) scale(0.6)">
+  <path d="M0,14 C-18,3 -22,-13 -10,-16 C-4,-18 0,-11 0,-11 C0,-11 4,-18 10,-16 C22,-13 18,3 0,14 Z" fill="url(#t6-14-o8_r6)" stroke="#332922" stroke-width="1.6"/>
+  <ellipse cx="-7.5" cy="-8.5" rx="4.2" ry="2.2" transform="rotate(-32 -7.5 -8.5)" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+  <path d="M100,16 Q101,21 106,22 Q101,23 100,28 Q99,23 94,22 Q99,21 100,16Z" fill="#FDE047" stroke="#332922" stroke-width="1.2"/>
+</svg>

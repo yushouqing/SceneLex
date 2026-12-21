@@ -1,3 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="40" width="110" height="38" rx="8" fill="#3B82F6" stroke="#1E293B" stroke-width="2.4"/>
-  <circle cx="158" cy="48" r="24" fill="#E0F2FE" stroke="#0F766E" stroke-width="5"/>
-  <line x1="176" y1="66" x2="196" y2="86" stroke="#78350F" stroke-width="7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-6-a4-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-6-a4-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-6-a4-mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86EFAC"/><stop offset="55%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  <linearGradient id="t8-6-a4-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-6-a4-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="t8-6-a4-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-6-a4-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <linearGradient id="t8-6-a4-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE0C2"/><stop offset="100%" stop-color="#F0B68A"/></linearGradient>
+  <radialGradient id="t8-6-a4-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+</defs>
+
+  <ellipse cx="112" cy="92" rx="96" ry="6" fill="#2B2520" opacity="0.14"/>
+  <!-- dashed walk-around arc behind car -->
+  <path d="M74 28 Q144 2 204 34" fill="none" stroke="#4ADE80" stroke-width="3" stroke-dasharray="6 5"/>
+  <!-- shiny rental car being inspected -->
+  <g transform="translate(146,56) rotate(0) scale(1.5,1.5)">
+    <ellipse cx="0" cy="11" rx="22" ry="5" fill="#2B2520" opacity="0.22"/>
+    <path d="M-20 4 L-19 -2 Q-18 -5 -13 -6 L-9 -14 Q-6 -17 4 -17 Q10 -17 14 -10 L19 -5 Q22 -3 22 2 L22 7 Q22 9 19 9 L-19 9 Q-22 9 -22 6 Z" fill="url(#t8-6-a4-blue)" stroke="#332922" stroke-width="2"/>
+    <path d="M-8 -13 Q-6 -15 3 -15 Q8 -15 11 -9 L12 -6 H-10 Z" fill="url(#t8-6-a4-glass)" stroke="#332922" stroke-width="1.5"/>
+    <line x1="1" y1="-15" x2="1" y2="-6" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-18" y="0" width="6" height="3.5" rx="1.5" fill="#EF4444" stroke="#332922" stroke-width="1"/>
+    <rect x="15" y="-1" width="6" height="4" rx="1.5" fill="#FEF08A" stroke="#332922" stroke-width="1"/>
+    <path d="M-15 -2 Q-4 -3.5 14 -2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.45"/>
+    <g>
+    <circle cx="-11" cy="9" r="5.8" fill="url(#t8-6-a4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="-11" cy="9" r="3.6" fill="url(#t8-6-a4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="-11" cy="9" r="1.4" fill="#332922"/>
+    <path d="M-14.2 6.0 A4.2 4.2 0 0 1 -9.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+    <g>
+    <circle cx="12" cy="9" r="5.8" fill="url(#t8-6-a4-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="12" cy="9" r="3.6" fill="url(#t8-6-a4-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="12" cy="9" r="1.4" fill="#332922"/>
+    <path d="M8.8 6.0 A4.2 4.2 0 0 1 14.0 5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  </g>
+  <!-- camera flash sparkle on car fender -->
+  <circle cx="114" cy="48" r="13" fill="url(#t8-6-a4-glowYellow)"/>
+  <path d="M114 36 V60 M102 48 H126" stroke="#FFFFFF" stroke-width="2.6"/>
+  <!-- magnifying/camera renter inspecting side -->
+  <g transform="translate(52,46) scale(0.85,0.85)">
+    
+    
+      <rect x="-9" y="23" width="7.5" height="19" rx="3.5" fill="url(#t8-6-a4-slate)" stroke="#332922" stroke-width="1.8"/>
+      <rect x="1.5" y="23" width="7.5" height="19" rx="3.5" fill="url(#t8-6-a4-slate)" stroke="#332922" stroke-width="1.8"/>
+      <ellipse cx="-5.5" cy="43" rx="5.5" ry="3.2" fill="url(#t8-6-a4-dark)" stroke="#332922" stroke-width="1.6"/>
+      <ellipse cx="5.5" cy="43" rx="5.5" ry="3.2" fill="url(#t8-6-a4-dark)" stroke="#332922" stroke-width="1.6"/>
+    
+      <path d="M-10 8 L-15 19" stroke="#EF5A47" stroke-width="6.2"/>
+      <path d="M10 6 L23 0" stroke="#EF5A47" stroke-width="6.2"/>
+      <circle cx="25" cy="-1" r="3.8" fill="url(#t8-6-a4-skin)" stroke="#332922" stroke-width="1.5"/>
+    <rect x="-11.5" y="1" width="23" height="24" rx="8" fill="url(#t8-6-a4-coral)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M-7 5 Q0 3 7 5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+    <circle cx="0" cy="-11" r="11.5" fill="url(#t8-6-a4-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M-11.5 -13 Q-12 -24 0 -24 Q12 -24 11.5 -13 Q7 -18 0 -17.5 Q-7 -18 -11.5 -13 Z" fill="#4A3728" stroke="#332922" stroke-width="1.6"/>
+    <circle cx="-4" cy="-11" r="1.7" fill="#332922"/><circle cx="4" cy="-11" r="1.7" fill="#332922"/><path d="M-3.5 -6.5 Q0 -3.5 3.5 -6.5" fill="none" stroke="#332922" stroke-width="1.5"/>
+  </g>
+  <!-- camera body held in hand -->
+  <rect x="66" y="42" width="18" height="13" rx="3" fill="url(#t8-6-a4-dark)" stroke="#332922" stroke-width="1.5"/>
+  <circle cx="75" cy="48.5" r="3.6" fill="url(#t8-6-a4-glass)" stroke="#FFFFFF" stroke-width="1"/>
+  <!-- green check badge -->
+  <circle cx="196" cy="24" r="11" fill="url(#t8-6-a4-mint)" stroke="#332922" stroke-width="1.7"/>
+  <path d="M191 24 L195 28 L202 20" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+</svg>

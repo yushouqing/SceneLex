@@ -1,4 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><line x1="126" y1="12" x2="126" y2="66" stroke="#94A3B8" stroke-width="4"/>
-  <rect x="108" y="64" width="36" height="10" rx="3" fill="#EF4444"/>
-  <path d="M44 52 H96" stroke="#16A34A" stroke-width="6"/>
-  <polygon points="104,52 90,40 90,64" fill="#16A34A"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" width="224" height="104" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-2-a1-ps-frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="t12-2-a1-ps-parent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="t12-2-a1-ps-kid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="t12-2-a1-ps-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#E09152"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="112" cy="92" rx="96" ry="7" fill="#2B2520" opacity="0.14"/>
+    <line x1="94" y1="12" x2="206" y2="12" stroke="#0F766E" stroke-width="6"/>
+    <line x1="194" y1="12" x2="204" y2="90" stroke="#0F766E" stroke-width="5"/>
+    <path d="M108 66 Q134 86 164 66" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="4 3" fill="none"/>
+    <line x1="138" y1="14" x2="156" y2="62" stroke="#64748B" stroke-width="2"/>
+    <line x1="146" y1="14" x2="164" y2="62" stroke="#64748B" stroke-width="2"/>
+    <rect x="148" y="60" width="24" height="6" rx="2.5" fill="#D4A373" stroke="#332922" stroke-width="1.7"/>
+    <line x1="168" y1="58" x2="180" y2="48" stroke="#1E3A8A" stroke-width="4.5"/>
+    <rect x="150" y="42" width="16" height="19" rx="5" fill="url(#t12-2-a1-ps-kid)" stroke="#332922" stroke-width="1.8" transform="rotate(-12 158 51)"/>
+    <circle cx="154" cy="30" r="8" fill="url(#t12-2-a1-ps-skin)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="157" cy="29" r="1.2" fill="#332922"/>
+    <line x1="56" y1="68" x2="48" y2="90" stroke="#334155" stroke-width="5"/>
+    <line x1="68" y1="68" x2="78" y2="90" stroke="#1E293B" stroke-width="5"/>
+    <path d="M52 38 L76 40 L72 70 L50 70 Z" fill="url(#t12-2-a1-ps-parent)" stroke="#332922" stroke-width="1.9"/>
+    <circle cx="64" cy="25" r="9.5" fill="url(#t12-2-a1-ps-skin)" stroke="#332922" stroke-width="1.9"/>
+    <path d="M54 22 Q64 12 75 23" fill="#4B2E1E"/>
+    <path d="M74 44 L106 46 L142 50" stroke="#E09152" stroke-width="5" fill="none"/>
+    <path d="M98 40 L108 46 L98 52" stroke="#F59E0B" stroke-width="2" fill="none"/>
+  
+  </g>
+</svg>

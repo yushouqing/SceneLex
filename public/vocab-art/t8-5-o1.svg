@@ -1,4 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="56" fill="#FFFFFF" stroke="#0F766E" stroke-width="8"/>
-  <polygon points="100,32 114,80 100,80 86,80" fill="#EF4444"/>
-  <polygon points="100,128 114,80 100,80 86,80" fill="#334155"/>
-  <text x="100" y="24" font-size="14" font-weight="900" fill="#EF4444" text-anchor="middle">N</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-5-o1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-5-o1-amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="60%" stop-color="#F5B223"/><stop offset="100%" stop-color="#D4840B"/></linearGradient>
+  <linearGradient id="t8-5-o1-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-5-o1-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-5-o1-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8"/><stop offset="60%" stop-color="#64748B"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="56" ry="8" fill="#2B2520" opacity="0.14"/>
+  <!-- top lanyard ring -->
+  <circle cx="100" cy="24" r="11" fill="none" stroke="#F5B223" stroke-width="5"/>
+  <circle cx="100" cy="24" r="11" fill="none" stroke="#332922" stroke-width="1.6"/>
+  <!-- chunky brass compass bezel -->
+  <circle cx="100" cy="84" r="56" fill="url(#t8-5-o1-amber)" stroke="#332922" stroke-width="2.5"/>
+  <circle cx="100" cy="84" r="46" fill="url(#t8-5-o1-cream)" stroke="#332922" stroke-width="2"/>
+  <!-- subtle rose grid lines -->
+  <line x1="100" y1="46" x2="100" y2="122" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="62" y1="84" x2="138" y2="84" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- cardinal letters (1-char only!) -->
+  <text x="100" y="54" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#EF5A47">N</text>
+  <text x="100" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="12" fill="#332922">S</text>
+  <text x="134" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="12" fill="#332922">E</text>
+  <text x="66" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="12" fill="#332922">W</text>
+  <!-- tilted red/slate magnetized compass needle -->
+  <g transform="translate(100,84) rotate(24)">
+    <polygon points="0,-30 9,0 0,6 -9,0" fill="url(#t8-5-o1-coral)" stroke="#332922" stroke-width="1.8"/>
+    <polygon points="0,30 9,0 0,-6 -9,0" fill="url(#t8-5-o1-slate)" stroke="#332922" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="5" fill="url(#t8-5-o1-yellow)" stroke="#332922" stroke-width="1.7"/>
+  </g>
+  <!-- glossy glass dome reflection -->
+  <path d="M68 62 Q82 48 106 48" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.5"/>
+</svg>

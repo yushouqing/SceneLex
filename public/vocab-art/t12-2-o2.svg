@@ -1,6 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><line x1="36" y1="136" x2="64" y2="28" stroke="#475569" stroke-width="7"/>
-  <line x1="164" y1="136" x2="136" y2="28" stroke="#475569" stroke-width="7"/>
-  <line x1="56" y1="28" x2="144" y2="28" stroke="#475569" stroke-width="8"/>
-  <line x1="84" y1="28" x2="84" y2="96" stroke="#94A3B8" stroke-width="4"/>
-  <line x1="116" y1="28" x2="116" y2="96" stroke="#94A3B8" stroke-width="4"/>
-  <rect x="76" y="96" width="48" height="10" rx="4" fill="#EF4444"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160" fill="none">
+  <defs>
+    
+    <linearGradient id="t12-2-o2-ss-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="t12-2-o2-ss-chute" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>
+    <linearGradient id="t12-2-o2-ss-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>
+    <linearGradient id="t12-2-o2-ss-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E9C496"/><stop offset="100%" stop-color="#9A6B3E"/></linearGradient>
+  
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="58" cy="134" rx="44" ry="9" fill="#2B2520" opacity="0.14"/>
+    <ellipse cx="144" cy="134" rx="44" ry="9" fill="#2B2520" opacity="0.14"/>
+    <line x1="20" y1="130" x2="36" y2="42" stroke="#0F766E" stroke-width="6"/>
+    <line x1="52" y1="130" x2="36" y2="42" stroke="#0F766E" stroke-width="6"/>
+    <line x1="88" y1="130" x2="88" y2="42" stroke="#0F766E" stroke-width="6"/>
+    <line x1="32" y1="42" x2="94" y2="42" stroke="#0F766E" stroke-width="7"/>
+    <line x1="20" y1="130" x2="36" y2="42" stroke="#332922" stroke-width="1.8"/>
+    <line x1="88" y1="130" x2="88" y2="42" stroke="#332922" stroke-width="1.8"/>
+    <line x1="32" y1="42" x2="94" y2="42" stroke="#332922" stroke-width="1.9"/>
+    <line x1="52" y1="45" x2="46" y2="104" stroke="#64748B" stroke-width="2.2" stroke-dasharray="3 2"/>
+    <line x1="74" y1="45" x2="70" y2="104" stroke="#64748B" stroke-width="2.2" stroke-dasharray="3 2"/>
+    <rect x="42" y="102" width="32" height="8" rx="3" fill="url(#t12-2-o2-ss-wood)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="112" y="54" width="28" height="8" rx="2" fill="url(#t12-2-o2-ss-red)" stroke="#332922" stroke-width="1.8"/>
+    <line x1="116" y1="62" x2="116" y2="132" stroke="#BE123C" stroke-width="5"/>
+    <line x1="132" y1="62" x2="132" y2="132" stroke="#BE123C" stroke-width="5"/>
+    <line x1="116" y1="78" x2="132" y2="78" stroke="#332922" stroke-width="2.4"/>
+    <line x1="116" y1="95" x2="132" y2="95" stroke="#332922" stroke-width="2.4"/>
+    <line x1="116" y1="112" x2="132" y2="112" stroke="#332922" stroke-width="2.4"/>
+    <path d="M138 56 Q160 88 184 126 L170 132 Q146 94 126 62 Z" fill="url(#t12-2-o2-ss-chute)" stroke="#332922" stroke-width="2.1"/>
+    <path d="M140 60 Q158 90 179 123" stroke="#FFFBEB" stroke-width="2.5" opacity="0.7" fill="none"/>
+    <path d="M114 54 V40 Q126 32 138 40 V54" stroke="#BE123C" stroke-width="4" fill="none"/>
+    <path d="M114 54 V40 Q126 32 138 40 V54" stroke="#332922" stroke-width="1.5" fill="none"/>
+  
+  </g>
+</svg>

@@ -1,4 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="54" height="68" rx="6" fill="#EF4444" stroke="#1E293B" stroke-width="2.2"/>
-  <rect x="116" y="24" width="80" height="60" rx="8" fill="#1E293B" stroke="#1E293B" stroke-width="2.2"/>
-  <rect x="124" y="34" width="64" height="40" rx="4" fill="#22C55E"/>
-  <text x="156" y="61" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">F</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-7-a1-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-7-a1-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EEAD4"/><stop offset="55%" stop-color="#14B8A6"/><stop offset="100%" stop-color="#0F766E"/></linearGradient>
+  <linearGradient id="t8-7-a1-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#EDE2D0"/></linearGradient>
+  <linearGradient id="t8-7-a1-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-7-a1-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+</defs>
+
+  <ellipse cx="112" cy="92" rx="96" ry="6" fill="#2B2520" opacity="0.14"/>
+  <!-- teal car rear fender side filling up -->
+  <rect x="92" y="28" width="118" height="58" rx="14" fill="url(#t8-7-a1-teal)" stroke="#332922" stroke-width="2.1"/>
+  <rect x="112" y="38" width="76" height="16" rx="4" fill="url(#t8-7-a1-glass)" stroke="#332922" stroke-width="1.5"/>
+  <!-- open fuel filler port -->
+  <circle cx="118" cy="68" r="10" fill="url(#t8-7-a1-dark)" stroke="#332922" stroke-width="1.7"/>
+  <!-- gas nozzle inserted with pulsing amber flow -->
+  <path d="M36 46 Q56 96 106 72" fill="none" stroke="#3B322C" stroke-width="6.5"/>
+  <path d="M98 68 L118 68" stroke="#FACC15" stroke-width="6"/>
+  <rect x="14" y="18" width="34" height="66" rx="7" fill="url(#t8-7-a1-coral)" stroke="#332922" stroke-width="2"/>
+  <rect x="20" y="26" width="22" height="16" rx="3" fill="url(#t8-7-a1-cream)"/>
+  <!-- floating fuel gauge swinging FULL to 'F' -->
+  <g transform="translate(174,26)">
+    <circle cx="0" cy="0" r="22" fill="url(#t8-7-a1-cream)" stroke="#332922" stroke-width="2"/>
+    <path d="M-14 6 A16 16 0 0 1 14 6" fill="none" stroke="#CBD5E1" stroke-width="4.5"/>
+    <path d="M-14 6 A16 16 0 0 1 14 6" fill="none" stroke="#22C55E" stroke-width="4.5"/>
+    <line x1="0" y1="6" x2="11" y2="-5" stroke="#EF5A47" stroke-width="3"/>
+    <circle cx="0" cy="6" r="2.8" fill="#332922"/>
+    <text x="13" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="9" fill="#059669">F</text>
+    <text x="-13" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="9" fill="#EF4444">E</text>
+  </g>
+</svg>

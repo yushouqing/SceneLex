@@ -1,2 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="66" cy="80" rx="34" ry="28" fill="#FEF08A" stroke="#1E293B" stroke-width="3"/>
-  <polygon points="98,56 184,30 184,130 98,104" fill="#FEF08A" opacity="0.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-8-o2-skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E3A5F"/><stop offset="100%" stop-color="#335C81"/></linearGradient>
+  <linearGradient id="t8-8-o2-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-8-o2-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F1F5F9"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+  <linearGradient id="t8-8-o2-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#52463F"/><stop offset="100%" stop-color="#2E2621"/></linearGradient>
+  <linearGradient id="t8-8-o2-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+  <radialGradient id="t8-8-o2-glowYellow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/><stop offset="55%" stop-color="#FACC15" stop-opacity="0.45"/><stop offset="100%" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+  <linearGradient id="t8-8-o2-beam" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="#FEF08A" stop-opacity="0.88"/><stop offset="65%" stop-color="#FDE68A" stop-opacity="0.32"/><stop offset="100%" stop-color="#FEF9C3" stop-opacity="0"/></linearGradient>
+</defs>
+
+  <!-- soft twilight backdrop so golden headlight beams shine unmistakably -->
+  <rect x="10" y="14" width="180" height="132" rx="18" fill="url(#t8-8-o2-skyNight)" stroke="#332922" stroke-width="2"/>
+  <!-- asphalt lane at bottom -->
+  <polygon points="10,118 190,118 190,144 10,144" fill="#334155"/>
+  <!-- bright volumetric golden HEADLIGHT BEAMS radiating rightward -->
+  <polygon points="104,88 190,54 190,124 104,104" fill="url(#t8-8-o2-beam)"/>
+  <polygon points="82,92 178,66 178,132 82,108" fill="url(#t8-8-o2-beam)" opacity="0.72"/>
+  <!-- sleek front-3/4 slate-blue car nose -->
+  <ellipse cx="72" cy="126" rx="56" ry="7" fill="#2B2520" opacity="0.14"/>
+  <path d="M16 114 L18 76 Q20 62 38 56 L58 34 Q68 28 96 28 H114 Q122 28 128 48 L128 114 Z" fill="url(#t8-8-o2-blue)" stroke="#332922" stroke-width="2.2"/>
+  <path d="M62 38 H108 Q114 38 118 54 L60 56 Z" fill="url(#t8-8-o2-glass)" stroke="#332922" stroke-width="1.6"/>
+  <!-- front grille slats -->
+  <rect x="52" y="88" width="52" height="18" rx="5" fill="url(#t8-8-o2-dark)" stroke="#332922" stroke-width="1.6"/>
+  <line x1="56" y1="94" x2="100" y2="94" stroke="#94A3B8" stroke-width="1.8"/>
+  <line x1="56" y1="100" x2="100" y2="100" stroke="#94A3B8" stroke-width="1.8"/>
+  <!-- dual brightly glowing HEADLIGHTS -->
+  <circle cx="48" cy="88" r="14" fill="url(#t8-8-o2-glowYellow)"/>
+  <circle cx="108" cy="88" r="16" fill="url(#t8-8-o2-glowYellow)"/>
+  <ellipse cx="48" cy="88" rx="9" ry="7" fill="#FEF08A" stroke="#332922" stroke-width="2"/>
+  <ellipse cx="108" cy="88" rx="10" ry="7.5" fill="#FEF08A" stroke="#332922" stroke-width="2"/>
+  <g>
+    <circle cx="42" cy="118" r="12" fill="url(#t8-8-o2-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="42" cy="118" r="7.4" fill="url(#t8-8-o2-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="42" cy="118" r="3.0" fill="#332922"/>
+    <path d="M35.4 111.8 A8.6 8.6 0 0 1 46.2 110.1" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+  <g>
+    <circle cx="116" cy="118" r="12" fill="url(#t8-8-o2-dark)" stroke="#332922" stroke-width="2"/>
+    <circle cx="116" cy="118" r="7.4" fill="url(#t8-8-o2-metal)" stroke="#332922" stroke-width="1.5"/>
+    <circle cx="116" cy="118" r="3.0" fill="#332922"/>
+    <path d="M109.4 111.8 A8.6 8.6 0 0 1 120.2 110.1" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.35"/>
+  </g>
+</svg>

@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="34" width="156" height="94" rx="12" fill="#E0F2FE" stroke="#1E293B" stroke-width="3"/>
-  <rect x="36" y="54" width="42" height="52" rx="5" fill="#CBD5E1"/>
-  <circle cx="144" cy="64" r="18" fill="#FACC15" stroke="#B45309" stroke-width="2"/>
-  <text x="144" y="70" font-size="20" fill="#78350F" text-anchor="middle">★</text>
-  <line x1="92" y1="92" x2="156" y2="92" stroke="#64748B" stroke-width="4.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="t7-8-o7_cd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EFF6FF"/><stop offset="55%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient><radialGradient id="t7-8-o7_gd" cx="0.35" cy="0.3" r="0.7"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#D97706"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="142" rx="78" ry="9" fill="#332922" opacity="0.16"/><g transform="translate(100,82) rotate(3)"><rect x="-74" y="-46" width="148" height="92" rx="12" fill="url(#t7-8-o7_cd)" stroke="#332922" stroke-width="2.6"/><rect x="-74" y="-46" width="148" height="16" rx="7" fill="#3B82F6"/><rect x="-60" y="-16" width="40" height="46" rx="6" fill="#FFFFFF" stroke="#332922" stroke-width="2"/><circle cx="-40" cy="0" r="10" fill="#FCD5B5" stroke="#332922" stroke-width="1.6"/><path d="M-54 28 Q-54 14 -40 14 Q-26 14 -26 28 Z" fill="#1D4ED8"/><line x1="-10" y1="0" x2="30" y2="0" stroke="#332922" stroke-width="3.6"/><line x1="-10" y1="14" x2="22" y2="14" stroke="#64748B" stroke-width="3"/><path d="M-12 29 Q-2 22 6 29 Q14 23 22 28" fill="none" stroke="#1E3A8A" stroke-width="1.8"/><circle cx="48" cy="-16" r="19" fill="url(#t7-8-o7_gd)" stroke="#332922" stroke-width="2.2"/><polygon points="48,-28 51.5,-19.5 60.5,-18.8 53.5,-12.5 55.8,-3.5 48,-8.5 40.2,-3.5 42.5,-12.5 35.5,-18.8 44.5,-19.5" fill="#FFFFFF" stroke="#332922" stroke-width="1.2"/><rect x="30" y="20" width="24" height="14" rx="3" fill="#FDE047" stroke="#332922" stroke-width="1.5"/><line x1="-66" y1="36" x2="0" y2="-36" stroke="#FFFFFF" stroke-width="5" opacity="0.25"/></g>
+</svg>

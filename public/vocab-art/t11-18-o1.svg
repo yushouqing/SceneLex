@@ -1,2 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><polygon points="100,18 168,46 100,74 32,46" fill="#1E293B" stroke="#1E293B" stroke-width="2.6"/>
-  <path d="M56 80 H144 L158 140 H42 Z" fill="#1E3A8A" stroke="#1E293B" stroke-width="2.8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t1118o1_gown" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#334155"/><stop offset="55%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0F172A"/></linearGradient><linearGradient id="t1118o1_stole" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#D97706"/></linearGradient></defs>
+  <ellipse cx="100" cy="146" rx="54" ry="7" fill="#2B2520" opacity="0.16"/>
+   <path d="M68 62 L38 114 L56 122 L76 86 V142 H124 V86 L144 122 L162 114 L132 62 Z" fill="url(#t1118o1_gown)" stroke="#332922" stroke-width="2.1"/>
+   <path d="M84 62 L92 108 L100 100 L108 108 L116 62 Z" fill="url(#t1118o1_stole)" stroke="#332922" stroke-width="1.5"/>
+   <path d="M100 66 V142" stroke="#475569" stroke-width="1.6"/>
+   <rect x="86" y="42" width="28" height="16" rx="3" fill="#1E293B" stroke="#332922" stroke-width="1.8"/>
+   <polygon points="100,16 144,34 100,52 56,34" fill="#334155" stroke="#332922" stroke-width="2"/>
+   <circle cx="100" cy="34" r="3.2" fill="#FBBF24"/>
+   <path d="M100 34 L134 40 V62" fill="none" stroke="#FBBF24" stroke-width="2.8"/>
+   <path d="M130 62 H138 L140 72 H128 Z" fill="#F59E0B" stroke="#332922" stroke-width="1.2"/>
+</svg>

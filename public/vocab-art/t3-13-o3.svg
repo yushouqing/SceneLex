@@ -1,4 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="84" width="124" height="34" rx="10" fill="#0F766E" stroke="#1E293B" stroke-width="2.6"/>
-  <rect x="32" y="54" width="128" height="34" rx="10" fill="#38BDF8" stroke="#1E293B" stroke-width="2.6"/>
-  <path d="M44 68 H148 M48 98 H152" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="5 5"/>
-  <path d="M164,23 L167.08,30.92 L175,34 L167.08,37.08 L164,45 L160.92,37.08 L153,34 L160.92,30.92 Z" fill="#FACC15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t313o3_blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#BAE6FD"/><stop offset="60%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient><linearGradient id="t313o3_pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FBCFE8"/><stop offset="60%" stop-color="#F472B6"/><stop offset="100%" stop-color="#DB2777"/></linearGradient></defs>
+  <ellipse cx="100" cy="138" rx="68" ry="10" fill="#2B2520" opacity="0.14"/>
+  <path d="M 38 100 L 144 92 Q 160 92 162 108 L 160 124 Q 156 132 142 132 L 42 132 Q 30 132 30 120 Z" fill="url(#t313o3_pink)" stroke="#332922" stroke-width="2.4"/>
+  <path d="M 38 100 L 144 92 Q 156 92 152 106 L 44 114 Q 32 114 38 100 Z" fill="#FDE7F3" opacity="0.65"/>
+  <path d="M 34 74 L 136 56 Q 156 54 162 72 L 160 88 Q 154 98 136 98 L 40 108 Q 28 106 34 74 Z" fill="url(#t313o3_blue)" stroke="#332922" stroke-width="2.5"/>
+  <path d="M 36 86 Q 92 78 158 72" fill="none" stroke="#E0F2FE" stroke-width="3.2" opacity="0.72"/>
+  <line x1="54" y1="72" x2="61" y2="71" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+  <line x1="76" y1="68" x2="83" y2="67" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+  <line x1="98" y1="64" x2="105" y2="63" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+  <line x1="120" y1="62" x2="127" y2="61" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+  <line x1="62" y1="82" x2="69" y2="81" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+  <line x1="86" y1="78" x2="93" y2="77" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+  <line x1="112" y1="74" x2="119" y2="73" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+  <path d="M 156.0 30.0 L 157.8 34.2 L 162.0 36.0 L 157.8 37.8 L 156.0 42.0 L 154.2 37.8 L 150.0 36.0 L 154.2 34.2 Z" fill="#FEF08A" stroke="#D97706" stroke-width="1.0"/>
+  <path d="M 48.0 37.2 L 49.4 40.6 L 52.8 42.0 L 49.4 43.4 L 48.0 46.8 L 46.6 43.4 L 43.2 42.0 L 46.6 40.6 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9"/>
+</svg>

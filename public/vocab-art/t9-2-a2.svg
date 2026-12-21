@@ -1,2 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="16" width="172" height="72" rx="6" fill="#1D4ED8" stroke="#1E293B" stroke-width="2.4"/>
-  <polygon points="56,74 112,28 168,74" fill="none" stroke="#FFFFFF" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 104" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t9-2-a2-sh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4A3628" stop-opacity="0.24"/><stop offset="68%" stop-color="#4A3628" stop-opacity="0.10"/><stop offset="100%" stop-color="#4A3628" stop-opacity="0"/></radialGradient><linearGradient id="t9-2-a2-wd" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E8BE8D"/><stop offset="100%" stop-color="#A46A3B"/></linearGradient><linearGradient id="t9-2-a2-skY" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A3D8FF"/><stop offset="100%" stop-color="#3282CF"/></linearGradient><linearGradient id="t9-2-a2-am" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE999"/><stop offset="100%" stop-color="#E09A24"/></linearGradient></defs>
+<ellipse cx="112" cy="95" rx="88" ry="7" fill="url(#t9-2-a2-sh)"/>
+<defs><radialGradient id="t9-2-a2-p-sk" cx="36%" cy="30%" r="72%"><stop offset="0%" stop-color="#F6CE9E"/><stop offset="100%" stop-color="#D99962"/></radialGradient><linearGradient id="t9-2-a2-p-sh" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#495464"/><stop offset="100%" stop-color="#2E3642"/></linearGradient><radialGradient id="t9-2-a2-p-hr" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#48434A"/><stop offset="100%" stop-color="#232026"/></radialGradient></defs><g transform="translate(56,54) scale(0.88)">
+<path d="M-19 12 Q-25 26 -10 29" fill="none" stroke="#332922" stroke-width="14.8"/><path d="M-19 12 Q-25 26 -10 29" fill="none" stroke="#2E3642" stroke-width="10.4"/><circle cx="-9" cy="29" r="5.2" fill="url(#t9-2-a2-p-sk)" stroke="#332922" stroke-width="1.9"/>
+<path d="M19 12 Q32 16 39 10" fill="none" stroke="#332922" stroke-width="14.8"/><path d="M19 12 Q32 16 39 10" fill="none" stroke="#2E3642" stroke-width="10.4"/><circle cx="41" cy="9" r="5.2" fill="url(#t9-2-a2-p-sk)" stroke="#332922" stroke-width="1.9"/>
+<path d="M-21 39 Q-22 10 -12 5 Q0 2 12 5 Q22 10 21 39 Z" fill="url(#t9-2-a2-p-sh)" stroke="#332922" stroke-width="2.2"/>
+<ellipse cx="-10" cy="12" rx="6" ry="3" fill="#FFFFFF" opacity="0.25" transform="rotate(-18 -10 12)"/>
+<path d="M-9 3 L0 12 L9 3 Z" fill="#FFFFFF" stroke="#332922" stroke-width="1.6"/>
+<rect x="-5.5" y="-4" width="11" height="10" rx="4" fill="url(#t9-2-a2-p-sk)" stroke="#332922" stroke-width="1.8"/>
+<circle cx="-18" cy="-17" r="4.5" fill="url(#t9-2-a2-p-sk)" stroke="#332922" stroke-width="1.9"/>
+<circle cx="18" cy="-17" r="4.5" fill="url(#t9-2-a2-p-sk)" stroke="#332922" stroke-width="1.9"/>
+<circle cx="0" cy="-18" r="19" fill="url(#t9-2-a2-p-sk)" stroke="#332922" stroke-width="2.2"/>
+<ellipse cx="-7" cy="-29" rx="6.5" ry="3" fill="#FFFFFF" opacity="0.32" transform="rotate(-22 -7 -29)"/>
+<circle cx="-4.3" cy="-17.5" r="2.7" fill="#332922"/>
+<circle cx="9.3" cy="-17.5" r="2.7" fill="#332922"/>
+<circle cx="-5.2" cy="-18.6" r="1" fill="#FFFFFF"/>
+<circle cx="8.4" cy="-18.6" r="1" fill="#FFFFFF"/>
+<ellipse cx="-9" cy="-12.5" rx="3.4" ry="1.9" fill="#FF8C8C" opacity="0.45"/>
+<ellipse cx="14" cy="-12.5" rx="3.4" ry="1.9" fill="#FF8C8C" opacity="0.45"/><path d="M-3.5 -9.5 Q2.5 -3.5 8.5 -9.5" fill="none" stroke="#332922" stroke-width="2.1"/><path d="M-19 -20 Q-18 -38 0 -38 Q20 -38 19 -18 Q13 -28 2 -27 Q-9 -27 -15 -19 Z" fill="url(#t9-2-a2-p-hr)" stroke="#332922" stroke-width="2"/><path d="M-8 -33 Q0 -35 9 -32" fill="none" stroke="#FFFFFF" stroke-width="2.1" opacity="0.28"/>
+</g>
+<g transform="translate(136,64) rotate(-8)">
+<rect x="-46" y="-26" width="92" height="52" rx="6" fill="url(#t9-2-a2-skY)" stroke="#332922" stroke-width="2.2"/>
+<rect x="-38" y="-19" width="76" height="38" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M-24 12 V-6 L0 -16 L24 -6 V12 Z" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-width="1.9"/>
+<polygon points="-28,16 14,16 -28,-12" fill="url(#t9-2-a2-am)" stroke="#332922" stroke-width="1.8"/>
+</g>
+<g transform="translate(154,40) rotate(32)">
+<rect x="-3.5" y="-16" width="7" height="24" rx="2" fill="#FFD65A" stroke="#332922" stroke-width="1.7"/>
+<polygon points="-3.5,8 3.5,8 0,16" fill="#F4CE9E" stroke="#332922" stroke-width="1.6"/>
+</g>
+<g><rect x="26" y="84" width="174" height="11" rx="4" fill="url(#t9-2-a2-wd)" stroke="#332922" stroke-width="2.2"/><rect x="30" y="86.5" width="166" height="3.2" rx="1.6" fill="#FFFFFF" opacity="0.3"/></g>
+</svg>

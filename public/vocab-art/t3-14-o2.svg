@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M26 42 H174 L162 84 H38 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.8"/>
-  <path d="M32 54 H168 L160 80 H40 Z" fill="#38BDF8"/>
-  <rect x="84" y="84" width="32" height="58" fill="#94A3B8" stroke="#1E293B" stroke-width="2.6"/>
-  <circle cx="100" cy="108" r="14" fill="#78350F" stroke="#1E293B" stroke-width="2.4"/>
-  <path d="M92 104 L108 112 M108 104 L92 112" stroke="#FDE047" stroke-width="2.6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="t314o2_pipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="50%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#475569"/></linearGradient><linearGradient id="t314o2_water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#0369A1"/></linearGradient><radialGradient id="t314o2_clog" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#A16207"/><stop offset="70%" stop-color="#713F12"/><stop offset="100%" stop-color="#451A03"/></radialGradient></defs>
+  <ellipse cx="100" cy="142" rx="64" ry="9" fill="#2B2520" opacity="0.14"/>
+  <path d="M 38 28 L 162 28 L 146 60 L 54 60 Z" fill="#FFFFFF" stroke="#332922" stroke-width="2.5"/>
+  <rect x="46" y="38" width="108" height="20" rx="3" fill="url(#t314o2_water)" opacity="0.88"/>
+  <path d="M 48 40 Q 74 34 100 40 Q 126 46 152 40" fill="none" stroke="#E0F2FE" stroke-width="2.6"/>
+  <rect x="82" y="60" width="36" height="62" fill="url(#t314o2_pipe)" stroke="#332922" stroke-width="2.5"/>
+  <rect x="89" y="60" width="22" height="58" fill="#1E293B"/>
+  <rect x="89" y="60" width="22" height="32" fill="#0EA5E9" opacity="0.85"/>
+  <ellipse cx="100" cy="96" rx="13" ry="11" fill="url(#t314o2_clog)" stroke="#332922" stroke-width="2"/>
+  <path d="M 93 92 Q 100 98 107 90 M 94 100 Q 101 94 106 102" fill="none" stroke="#FDE047" stroke-width="1.6" opacity="0.5"/>
+  <rect x="114" y="102" width="52" height="24" rx="4" fill="url(#t314o2_pipe)" stroke="#332922" stroke-width="2.4"/>
+  <rect x="116" y="108" width="46" height="12" fill="#0F172A"/>
+  <circle cx="146" cy="28" r="13" fill="#EF4444" stroke="#332922" stroke-width="2"/>
+  <path d="M 141 23 L 151 33 M 151 23 L 141 33" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="74.0" cy="34.0" r="4.5" fill="#E0F2FE" fill-opacity="0.78" stroke="#38BDF8" stroke-width="1.2"/><circle cx="72.6" cy="32.6" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="112.0" cy="32.0" r="3.8" fill="#FFFFFF" fill-opacity="0.78" stroke="#38BDF8" stroke-width="1.1"/><circle cx="110.8" cy="30.8" r="1.0" fill="#FFFFFF" opacity="0.9"/>
+</svg>

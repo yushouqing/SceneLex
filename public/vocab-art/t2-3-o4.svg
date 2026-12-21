@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><path d="M52 54 Q52 16 100 16 Q148 16 148 54 Q118 38 100 38 Q82 38 52 54 Z" fill="#92400E" stroke="#1E293B" stroke-width="2.6"/>
-  <path d="M72 44 L100 64 L128 44" fill="#B45309" stroke="#1E293B" stroke-width="2.6"/>
-  <ellipse cx="86" cy="68" rx="16" ry="12" fill="#B45309" stroke="#1E293B" stroke-width="2.6" transform="rotate(26 86 68)"/>
-  <ellipse cx="114" cy="76" rx="16" ry="12" fill="#92400E" stroke="#1E293B" stroke-width="2.6" transform="rotate(-26 114 76)"/>
-  <ellipse cx="88" cy="92" rx="15" ry="11" fill="#B45309" stroke="#1E293B" stroke-width="2.6" transform="rotate(26 88 92)"/>
-  <ellipse cx="112" cy="100" rx="15" ry="11" fill="#92400E" stroke="#1E293B" stroke-width="2.6" transform="rotate(-26 112 100)"/>
-  <ellipse cx="90" cy="114" rx="13" ry="10" fill="#B45309" stroke="#1E293B" stroke-width="2.6" transform="rotate(26 90 114)"/>
-  <rect x="86" y="120" width="28" height="9" rx="4" fill="#F43F5E" stroke="#1E293B" stroke-width="2.2"/>
-  <path d="M90 129 Q100 148 110 129 Z" fill="#92400E" stroke="#1E293B" stroke-width="2.2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="t2-3-o4-aura" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="#FFF8F6" stop-opacity="0.94"/><stop offset="66%" stop-color="#F8E7E3" stop-opacity="0.48"/><stop offset="100%" stop-color="#F8E7E3" stop-opacity="0"/></radialGradient><linearGradient id="t2-3-o4-hairBrn" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#B97843"/><stop offset="52%" stop-color="#8E4918"/><stop offset="100%" stop-color="#58290A"/></linearGradient><linearGradient id="t2-3-o4-bronze" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#E59F52"/><stop offset="52%" stop-color="#BA5E15"/><stop offset="100%" stop-color="#7D3706"/></linearGradient><linearGradient id="t2-3-o4-rose" x1="15%" y1="5%" x2="85%" y2="95%"><stop offset="0%" stop-color="#FF9EB0"/><stop offset="52%" stop-color="#F04765"/><stop offset="100%" stop-color="#B51F3B"/></linearGradient></defs><ellipse cx="100" cy="78" rx="88" ry="62" fill="url(#t2-3-o4-aura)"/><ellipse cx="100" cy="138" rx="58" ry="8.5" fill="#2B2520" opacity="0.14"/><path d="M52 54 Q52 16 100 16 Q148 16 148 54 Q118 38 100 38 Q82 38 52 54 Z" fill="url(#t2-3-o4-hairBrn)" stroke="#332922" stroke-width="2.6"/>
+  <path d="M72 44 L100 64 L128 44" fill="url(#t2-3-o4-bronze)" stroke="#332922" stroke-width="2.6"/>
+  <ellipse cx="86" cy="68" rx="16" ry="12" fill="url(#t2-3-o4-bronze)" stroke="#332922" stroke-width="2.6" transform="rotate(26 86 68)"/>
+  <ellipse cx="114" cy="76" rx="16" ry="12" fill="url(#t2-3-o4-hairBrn)" stroke="#332922" stroke-width="2.6" transform="rotate(-26 114 76)"/>
+  <ellipse cx="88" cy="92" rx="15" ry="11" fill="url(#t2-3-o4-bronze)" stroke="#332922" stroke-width="2.6" transform="rotate(26 88 92)"/>
+  <ellipse cx="112" cy="100" rx="15" ry="11" fill="url(#t2-3-o4-hairBrn)" stroke="#332922" stroke-width="2.6" transform="rotate(-26 112 100)"/>
+  <ellipse cx="90" cy="114" rx="13" ry="10" fill="url(#t2-3-o4-bronze)" stroke="#332922" stroke-width="2.6" transform="rotate(26 90 114)"/>
+  <rect x="86" y="120" width="28" height="9" rx="4" fill="url(#t2-3-o4-rose)" stroke="#332922" stroke-width="2.2"/>
+  <path d="M90 129 Q100 148 110 129 Z" fill="url(#t2-3-o4-hairBrn)" stroke="#332922" stroke-width="2.2"/></svg>

@@ -1,3 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round"><rect x="44" y="28" width="112" height="106" rx="8" fill="#FACC15" stroke="#1E293B" stroke-width="4"/>
-  <path d="M100 120 V52" stroke="#1E293B" stroke-width="10"/>
-  <rect x="64" y="44" width="72" height="14" rx="3" fill="#DC2626"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="t8-4-o8-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+  <linearGradient id="t8-4-o8-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A3E686"/><stop offset="100%" stop-color="#58B86A"/></linearGradient>
+  <linearGradient id="t8-4-o8-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF8A75"/><stop offset="55%" stop-color="#EF5A47"/><stop offset="100%" stop-color="#C83E2E"/></linearGradient>
+  <linearGradient id="t8-4-o8-yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#CA8A04"/></linearGradient>
+  <linearGradient id="t8-4-o8-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CC4FF"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="t8-4-o8-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F7FF"/><stop offset="55%" stop-color="#93D5FA"/><stop offset="100%" stop-color="#5BA8DC"/></linearGradient>
+</defs>
+
+  <ellipse cx="100" cy="140" rx="84" ry="7" fill="#2B2520" opacity="0.14"/>
+  <!-- grass border & brick wall at end of street -->
+  <rect x="10" y="34" width="180" height="104" rx="16" fill="url(#t8-4-o8-grass)" stroke="#332922" stroke-width="1.8"/>
+  <rect x="34" y="48" width="132" height="28" rx="4" fill="url(#t8-4-o8-coral)" stroke="#332922" stroke-width="2"/>
+  <path d="M34 57 H166 M34 66 H166 M66 48 V57 M100 48 V57 M134 48 V57 M50 57 V66 M84 57 V66 M118 57 V66" stroke="#FFFFFF" stroke-width="1.5" opacity="0.55"/>
+  <!-- perspective dead-end road hitting the red barricade -->
+  <polygon points="24,136 176,136 142,76 58,76" fill="url(#t8-4-o8-asphalt)" stroke="#332922" stroke-width="2"/>
+  <line x1="100" y1="132" x2="100" y2="84" stroke="#FEF08A" stroke-width="2.2" stroke-dasharray="6 5"/>
+  <!-- red/white crash barricade -->
+  <rect x="56" y="70" width="88" height="14" rx="3" fill="url(#t8-4-o8-coral)" stroke="#332922" stroke-width="1.9"/>
+  <path d="M68 70 L62 84 M90 70 L84 84 M112 70 L106 84 M134 70 L128 84" stroke="#FFFFFF" stroke-width="5"/>
+  <!-- yellow diamond T-bar dead end sign -->
+  <g transform="translate(100,34)">
+    <polygon points="0,-24 26,0 0,24 -26,0" fill="url(#t8-4-o8-yellow)" stroke="#332922" stroke-width="2.2"/>
+    <path d="M0 12 V-6 M-11 -6 H11" fill="none" stroke="#332922" stroke-width="4.5"/>
+  </g>
+  <!-- dead-end car facing straight toward the barricade -->
+  <g transform="translate(100,114) rotate(-90) scale(0.72)">
+    <ellipse cx="2" cy="3" rx="18" ry="11" fill="#2B2520" opacity="0.22"/>
+    <rect x="-18" y="-10" width="36" height="20" rx="8" fill="url(#t8-4-o8-blue)" stroke="#332922" stroke-width="1.9"/>
+    <rect x="-8" y="-7.5" width="17" height="15" rx="4.5" fill="url(#t8-4-o8-glass)" stroke="#332922" stroke-width="1.4"/>
+    <rect x="-4" y="-6.2" width="9" height="12.4" rx="3" fill="url(#t8-4-o8-blue)" stroke="#332922" stroke-width="1.2"/>
+    <rect x="13.5" y="-7.5" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="13.5" y="3" width="3" height="4.5" rx="1" fill="#FEF08A"/>
+    <rect x="-16.5" y="-7" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <rect x="-16.5" y="3" width="2.5" height="4" rx="1" fill="#FCA5A5"/>
+    <path d="M-13 -8 H10" stroke="#FFFFFF" stroke-width="1.5" opacity="0.4"/>
+  </g>
+</svg>
