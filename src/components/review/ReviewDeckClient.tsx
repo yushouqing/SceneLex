@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { getAllVocab, getVocabById } from '@/data/scenes';
 import { exportAnkiCsv, exportStateJson, importStateJson } from '@/lib/fsrs-store';
+import { withBasePath } from '@/lib/base-path';
 import { decodeAndMergeSyncCode, encodeSyncCode } from '@/lib/sync-code';
 import { generateQrCode } from '@/lib/qrcode';
 import { getPhonicsBreakdown } from '@/lib/phonics';
@@ -88,7 +89,7 @@ export function ReviewDeckClient() {
   const handleCopySyncLink = () => {
     if (typeof window === 'undefined') return;
     const code = encodeSyncCode(state);
-    const url = `${window.location.origin}/review?sync=${encodeURIComponent(code)}`;
+    const url = `${window.location.origin}${withBasePath('/review')}?sync=${encodeURIComponent(code)}`;
     navigator.clipboard?.writeText(url).catch(() => {});
     setSyncCopied(true);
     setTimeout(() => setSyncCopied(false), 2200);

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAllVocab, getSceneBySlug, getVocabBySlug } from '@/data/scenes';
+import { withBasePath } from '@/lib/base-path';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
 import { WordDetailClient } from '@/components/scene/WordDetailClient';
 
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const parentScene = getSceneBySlug(item.sceneSlug);
   const ogImage =
     (parentScene ? getClayArtworkUrl(parentScene.id) : undefined) ??
-    '/scenes/kitchen-vocabulary.webp';
+    withBasePath('/scenes/kitchen-vocabulary.webp');
   const title = `${item.word} (${item.zhCN}) 英文图解、真人发音与实景用法`;
   const description = `${item.word} ${item.ipa} — ${item.zhCN} / ${item.zhTW}。高频搭配：${item.collocation}。例句：${item.example.en}`;
   return {

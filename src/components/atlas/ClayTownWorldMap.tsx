@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Sparkles, CloudFog, Sun, Download, ArrowRight } from 'lucide-react';
 import { UNITS } from '@/data/units';
 import { CLAY_ARTWORK_BY_SCENE_ID } from '@/components/illustrations/ClayArtworkMap';
+import { withBasePath } from '@/lib/base-path';
 import { useAppState } from '@/context/AppStateProvider';
 
 export interface TownDistrictSummary {
@@ -59,7 +60,7 @@ export function ClayTownWorldMap({ districts }: ClayTownWorldMapProps) {
 
     const lit = masteredCount >= 3 || pct >= 10;
     const foggy = lit && overdueCount > 0;
-    const clayImg = d ? CLAY_ARTWORK_BY_SCENE_ID[d.sceneId] : undefined;
+    const clayImg = d && CLAY_ARTWORK_BY_SCENE_ID[d.sceneId] ? withBasePath(CLAY_ARTWORK_BY_SCENE_ID[d.sceneId]) : undefined;
     const coord = ISLAND_COORDS[idx] ?? { x: 50, y: 50, zone: '' };
     return { unit, d, masteredCount, total, pct, overdueCount, lit, foggy, clayImg, coord };
   });

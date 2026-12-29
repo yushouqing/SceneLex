@@ -1,3 +1,5 @@
+import { withBasePath } from '@/lib/base-path';
+
 /**
  * Registry of Pixar-grade 3D Polymer Clay Isometric Diorama WebP artworks
  * stored in `public/scenes/` (1200x760 crisp WebP, ~44–84 KB each),
@@ -294,9 +296,11 @@ export const CLAY_HOTSPOT_OVERRIDES: Record<string, Record<string, CalibratedHot
 };
 
 export function getClayArtworkUrl(sceneId: string): string | undefined {
-  return CLAY_ARTWORK_BY_SCENE_ID[sceneId];
+  const url = CLAY_ARTWORK_BY_SCENE_ID[sceneId];
+  return url ? withBasePath(url) : undefined;
 }
 
 export function getClayEnvBackdropUrl(envId: string): string | undefined {
-  return CLAY_ENV_BACKDROP_BY_ID[envId];
+  const url = CLAY_ENV_BACKDROP_BY_ID[envId];
+  return url ? withBasePath(url) : undefined;
 }

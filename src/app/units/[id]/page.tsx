@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { UNITS, getUnitById } from '@/data/units';
 import { TOPIC_VISUALS, getSceneByUnitId, getScenesByUnitId, isFlagshipScene } from '@/data/scenes';
+import { withBasePath } from '@/lib/base-path';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
 import { UnitHubClient, type UnitTopicSummary } from '@/components/atlas/UnitHubClient';
 import type { SprintWordItem } from '@/components/atlas/UnitSprintModal';
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const unit = getUnitById(id);
   const scene = unit ? getSceneByUnitId(unit.id) : undefined;
   if (!unit) return { title: 'Unit Not Found' };
-  const ogImage = (scene ? getClayArtworkUrl(scene.id) : undefined) ?? '/scenes/kitchen-vocabulary.webp';
+  const ogImage = (scene ? getClayArtworkUrl(scene.id) : undefined) ?? withBasePath('/scenes/kitchen-vocabulary.webp');
   const title = `Unit ${unit.number}: ${unit.en} (${unit.zhCN}) — 词境 SceneLex`;
   const description = `${unit.summary.zhCN} ${unit.summary.en}`;
   return {

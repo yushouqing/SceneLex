@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { withBasePath } from '@/lib/base-path';
 import {
   Palette,
   Plus,
@@ -117,7 +118,7 @@ export function CustomSceneStudioClient({ backdrops }: { backdrops: BackdropOpti
   const validCards = cards.filter((c) => c.word.trim() && c.zh.trim());
   const deckObj: CustomClayDeck = { v: 1, title: title || 'Custom Clay Deck', backdrop, cards: validCards };
   const token = encodeCustomDeck(deckObj);
-  const shareUrl = origin ? `${origin}/studio?deck=${encodeURIComponent(token)}` : '';
+  const shareUrl = origin ? `${origin}${withBasePath('/studio')}?deck=${encodeURIComponent(token)}` : '';
   const qr = showQr && shareUrl ? generateQrCode(shareUrl, 3) : null;
 
   const handleCopyLink = () => {
@@ -226,7 +227,7 @@ export function CustomSceneStudioClient({ backdrops }: { backdrops: BackdropOpti
         >
           {/* 3D Clay Backdrop Banner */}
           <div className="relative aspect-[16/7] min-h-[220px] w-full overflow-hidden bg-slate-900">
-            <img src={backdrop} alt={title} className="h-full w-full object-cover" />
+            <img src={withBasePath(backdrop)} alt={title} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
             <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 text-white">
               <div>
@@ -362,7 +363,7 @@ export function CustomSceneStudioClient({ backdrops }: { backdrops: BackdropOpti
                         : 'border-transparent opacity-80 hover:opacity-100',
                     ].join(' ')}
                   >
-                    <img src={b.url} alt={b.label} loading="lazy" className="h-full w-full object-cover" />
+                    <img src={withBasePath(b.url)} alt={b.label} loading="lazy" className="h-full w-full object-cover" />
                     <span className="absolute bottom-0 left-0 right-0 truncate bg-slate-950/70 px-1.5 py-0.5 text-[9px] font-bold text-white">
                       {b.label}
                     </span>
@@ -427,7 +428,7 @@ export function CustomSceneStudioClient({ backdrops }: { backdrops: BackdropOpti
           <aside className="space-y-4 lg:col-span-5">
             <div className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-sm">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                <img src={backdrop} alt={title} className="h-full w-full object-cover" />
+                <img src={withBasePath(backdrop)} alt={title} className="h-full w-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent p-4 text-white">
                   <div className="flex items-center gap-1 text-[10px] font-bold text-amber-300">
                     <Sparkles className="h-3 w-3" />

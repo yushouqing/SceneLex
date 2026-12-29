@@ -1,3 +1,4 @@
+import { withBasePath } from '@/lib/base-path';
 import { SCENES, getAllVocab, getSceneByUnitId, getScenesByUnitId, isFlagshipScene } from '@/data/scenes';
 import { UNITS } from '@/data/units';
 import { HomeClient } from '@/components/atlas/HomeClient';
@@ -75,7 +76,7 @@ export default function HomePage() {
 
   return (
     <>
-      <link rel="preload" as="image" href="/scenes/kitchen-vocabulary.webp" />
+      <link rel="preload" as="image" href={withBasePath('/scenes/kitchen-vocabulary.webp')} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

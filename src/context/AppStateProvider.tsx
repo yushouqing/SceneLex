@@ -21,6 +21,7 @@ import {
 } from '@/lib/fsrs-store';
 import { getTodayDateString } from '@/lib/daily-challenge';
 import { setSoundEffectsEnabled } from '@/lib/sound-fx';
+import { withBasePath } from '@/lib/base-path';
 import { preloadAudioManifest } from '@/lib/speech';
 import { VALID_VOCAB_IDS } from '@/data/valid-vocab-ids';
 import type { DailyRecord, Locale, MistakeEntry, StudyTrack, UserState } from '@/types/scenelex';
@@ -65,7 +66,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       'serviceWorker' in navigator &&
       process.env.NODE_ENV === 'production'
     ) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register(withBasePath('/sw.js')).catch(() => {});
     }
   }, []);
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SCENES, TOPIC_VISUALS, getSceneBySlug } from '@/data/scenes';
 import { getUnitById } from '@/data/units';
+import { withBasePath } from '@/lib/base-path';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
 import { SceneStudioClient } from '@/components/scene/SceneStudioClient';
 
@@ -17,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const scene = getSceneBySlug(slug);
   if (!scene) return { title: 'Scene Not Found' };
-  const ogImage = getClayArtworkUrl(scene.id) ?? '/scenes/kitchen-vocabulary.webp';
+  const ogImage = getClayArtworkUrl(scene.id) ?? withBasePath('/scenes/kitchen-vocabulary.webp');
   const title = `${scene.topicCode} ${scene.title.en} (${scene.title.zhCN}) 图解英语互动场景`;
   const description = `${scene.subtitle.zhCN} ${scene.subtitle.en}`;
   return {

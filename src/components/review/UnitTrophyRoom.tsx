@@ -6,6 +6,7 @@ import { Award, Download, CheckCircle2, Lock } from 'lucide-react';
 import { UNITS } from '@/data/units';
 import { SCENES, isFlagshipScene } from '@/data/scenes';
 import { CLAY_ARTWORK_BY_SCENE_ID } from '@/components/illustrations/ClayArtworkMap';
+import { withBasePath } from '@/lib/base-path';
 import type { Locale } from '@/types/scenelex';
 
 interface UnitTrophyRoomProps {
@@ -25,7 +26,7 @@ export function UnitTrophyRoom({ masteredSet, streakDays, locale }: UnitTrophyRo
     const total = allWordIds.length;
     const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
     const flagship = unitScenes.find((s) => isFlagshipScene(s.slug)) ?? unitScenes[0];
-    const clayImg = flagship ? CLAY_ARTWORK_BY_SCENE_ID[flagship.id] : undefined;
+    const clayImg = flagship && CLAY_ARTWORK_BY_SCENE_ID[flagship.id] ? withBasePath(CLAY_ARTWORK_BY_SCENE_ID[flagship.id]) : undefined;
     // Unlock badge once learner masters >= 5 words in that domain (achievable milestone!)
     const unlocked = masteredCount >= 5 || pct >= 15;
     return { unit: u, masteredCount, total, pct, clayImg, unlocked, flagshipSlug: flagship?.slug };

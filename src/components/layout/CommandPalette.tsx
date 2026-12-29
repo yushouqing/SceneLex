@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, X, ArrowRight, Compass, Volume2 } from 'lucide-react';
 import { speakText } from '@/lib/speech';
+import { withBasePath } from '@/lib/base-path';
 import { useAppState } from '@/context/AppStateProvider';
 
 interface SearchEntry {
@@ -61,7 +62,7 @@ export function CommandPalette() {
       setEntries(cachedIndex);
       return;
     }
-    fetch('/search-index.json')
+    fetch(withBasePath('/search-index.json'))
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!data) return;

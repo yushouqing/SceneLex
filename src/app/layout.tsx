@@ -4,6 +4,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CommandPalette } from '@/components/layout/CommandPalette';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
+import { withBasePath } from '@/lib/base-path';
 import './globals.css';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://scenelex.app';
@@ -37,10 +38,10 @@ export const metadata: Metadata = {
     '免费英语学习网站',
   ],
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: withBasePath('/icon.svg'),
+    apple: withBasePath('/icon.svg'),
   },
-  manifest: '/manifest.webmanifest',
+  manifest: withBasePath('/manifest.webmanifest'),
   openGraph: {
     type: 'website',
     siteName: 'SceneLex 词境',
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
       '12 大人生领域 × 168 互动实景主题 × 2,369 条播客级真人发音。100% 永久免费、免登录、零广告。',
     images: [
       {
-        url: '/scenes/kitchen-vocabulary.webp',
+        url: withBasePath('/scenes/kitchen-vocabulary.webp'),
         width: 1200,
         height: 760,
         alt: 'SceneLex 3D Polymer Clay Kitchen English Diorama',
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SceneLex 词境 — 3D 粘土全景互动图解英语',
     description: '12 大领域 × 168 主题 × 2,369 条真人发音，100% 免费免登录。',
-    images: ['/scenes/kitchen-vocabulary.webp'],
+    images: [withBasePath('/scenes/kitchen-vocabulary.webp')],
   },
 };
 

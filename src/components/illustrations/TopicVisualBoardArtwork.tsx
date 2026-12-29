@@ -2,6 +2,7 @@ import { ACTION_TILE_SLOTS, type TopicVisualMetadata } from '@/data/topics/build
 import { isDarkEnvironment, SceneEnvironmentBackdrop, type SceneEnvironmentId } from './SceneEnvironments';
 import { ClayDioramaStage, getClayObjectFilterUrl } from './ClayStudioDefs';
 import { getClayEnvBackdropUrl } from './ClayArtworkMap';
+import { withBasePath } from '@/lib/base-path';
 
 export interface TopicArtworkProps {
   visual: TopicVisualMetadata;
@@ -257,7 +258,7 @@ export function TopicVisualBoardArtwork({
               filter={clayObjFilter}
             >
               <image
-                href={`/vocab-art/${hotspotId}.svg`}
+                href={withBasePath(`/vocab-art/${hotspotId}.svg`)}
                 x={artX}
                 y={artY}
                 width={drawW}
@@ -330,7 +331,7 @@ export function TopicVisualBoardArtwork({
               filter={clayObjFilter}
             >
               <image
-                href={`/vocab-art/${hotspotId}.svg`}
+                href={withBasePath(`/vocab-art/${hotspotId}.svg`)}
                 x={slot.x + 15}
                 y={slot.y + 10}
                 width="236"

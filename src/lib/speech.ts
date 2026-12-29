@@ -1,3 +1,5 @@
+import { withBasePath } from '@/lib/base-path';
+
 export interface SpeakOptions {
   accent?: 'en-US' | 'en-GB';
   rate?: number;
@@ -30,7 +32,7 @@ export function preloadAudioManifest(): Promise<AudioManifest | null> {
     return Promise.resolve(null);
   }
   if (!manifestPromise) {
-    manifestPromise = fetch('/audio-manifest.json')
+    manifestPromise = fetch(withBasePath('/audio-manifest.json'))
       .then((res) => (res.ok ? (res.json() as Promise<AudioManifest>) : null))
       .then((data) => {
         if (data && data.us) {
@@ -163,7 +165,7 @@ export function speakText(text: string, options: SpeakOptions = {}): { supported
   // Fast path: manifest already cached in memory
   if (cachedManifest) {
     const neuralSrc = lookupManifestSrc(cachedManifest, key, accent);
-    if (neuralSrc && playNeuralSrc(neuralSrc, text, accent, rate)) {
+    if (neuralSrc && playNeuralSrc(withBasePath(neuralSrc), text, accent, rate)) {
       return { supported: true };
     }
     return { supported: speakWithBrowserSynthesis(text, accent, rate) };

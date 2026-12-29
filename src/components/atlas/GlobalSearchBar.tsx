@@ -23,13 +23,15 @@ interface CompactVocabEntry {
   unitId: string;
 }
 
+import { withBasePath } from '@/lib/base-path';
+
 let cachedVocabIndex: CompactVocabEntry[] | null = null;
 let inflightFetch: Promise<CompactVocabEntry[]> | null = null;
 
 async function loadSearchIndex(): Promise<CompactVocabEntry[]> {
   if (cachedVocabIndex) return cachedVocabIndex;
   if (!inflightFetch) {
-    inflightFetch = fetch('/search-index.json')
+    inflightFetch = fetch(withBasePath('/search-index.json'))
       .then((res) => (res.ok ? (res.json() as Promise<CompactVocabEntry[]>) : []))
       .then((data) => {
         cachedVocabIndex = Array.isArray(data) ? data : [];

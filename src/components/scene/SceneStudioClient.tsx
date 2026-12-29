@@ -46,6 +46,7 @@ import {
   playTapTone,
   playWrongBuzz,
 } from '@/lib/sound-fx';
+import { withBasePath } from '@/lib/base-path';
 import { getUnitById } from '@/data/units';
 import { getClayArtworkUrl } from '@/components/illustrations/ClayArtworkMap';
 import type { TopicVisualMetadata } from '@/data/topics/builder';
@@ -465,7 +466,7 @@ export function SceneStudioClient({
 
   const copyAssignmentLink = () => {
     if (typeof window === 'undefined') return;
-    const url = `${window.location.origin}/scenes/${scene.slug}?mode=focus&hideZh=1`;
+    const url = `${window.location.origin}${withBasePath(`/scenes/${scene.slug}`)}?mode=focus&hideZh=1`;
     navigator.clipboard?.writeText(url).catch(() => {});
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);

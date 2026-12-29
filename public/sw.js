@@ -1,10 +1,13 @@
-const CACHE_NAME = 'scenelex-v6-offline';
+const CACHE_NAME = 'scenelex-v7-offline';
+const BASE = self.location.pathname.replace(/\/sw\.js$/, '');
+const withBase = (p) => `${BASE}${p}`;
+
 const CORE_ASSETS = [
-  '/',
-  '/icon.svg',
-  '/manifest.webmanifest',
-  '/audio-manifest.json',
-  '/scenes/kitchen-vocabulary.webp',
+  withBase('/'),
+  withBase('/icon.svg'),
+  withBase('/manifest.webmanifest'),
+  withBase('/audio-manifest.json'),
+  withBase('/scenes/kitchen-vocabulary.webp'),
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,14 +34,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-First for immutable media: Pixar 3D clay WebPs, Neural Human MP3s & search index
+  const relPath = BASE && url.pathname.startsWith(BASE)
+    ? url.pathname.slice(BASE.length) || '/'
+    : url.pathname;
+
+  // Cache-First for immutable media: Pixar 3D clay WebPs, SVGs, Neural Human MP3s & search index
   if (
-    url.pathname.startsWith('/scenes/') ||
-    url.pathname.startsWith('/vocab-art/') ||
-    url.pathname.startsWith('/audio/') ||
-    url.pathname === '/audio-manifest.json' ||
-    url.pathname === '/search-index.json' ||
-    url.pathname === '/icon.svg'
+    relPath.startsWith('/scenes/') ||
+    relPath.startsWith('/vocab-art/') ||
+    relPath.startsWith('/audio/') ||
+    relPath === '/audio-manifest.json' ||
+    relPath === '/search-index.json' ||
+    relPath === '/icon.svg'
   ) {
     event.respondWith(
       caches.match(req).then(
@@ -60,12 +67,12 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok && (url.pathname.startsWith('/_next/static/') || req.mode === 'navigate')) {
+        if (res.ok && (relPath.startsWith('/_next/static/') || req.mode === 'navigate')) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match('/')))
+      .catch(() => caches.match(req).then((cached) => cached || caches.match(withBase('/'))))
   );
 });

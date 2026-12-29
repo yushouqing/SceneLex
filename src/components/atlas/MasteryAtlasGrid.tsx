@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { UNITS, TOTAL_TOPICS } from '@/data/units';
 import { CLAY_ARTWORK_BY_SCENE_ID } from '@/components/illustrations/ClayArtworkMap';
+import { withBasePath } from '@/lib/base-path';
 import { useAppState } from '@/context/AppStateProvider';
 
 export interface AtlasTopicMeta {
@@ -204,7 +205,7 @@ export function MasteryAtlasGrid({ summary }: { summary?: AtlasSummaryData }) {
           const flagshipZh = isTW
             ? uSummary?.flagshipTitleZhTW ?? fallbackFlagship?.zhTW ?? ''
             : uSummary?.flagshipTitleZhCN ?? fallbackFlagship?.zhCN ?? '';
-          const clayWebp = CLAY_ARTWORK_BY_SCENE_ID[flagshipId] ?? '/scenes/kitchen-vocabulary.webp';
+          const clayWebp = withBasePath(CLAY_ARTWORK_BY_SCENE_ID[flagshipId] ?? '/scenes/kitchen-vocabulary.webp');
 
           const totalUnitWords = uSummary?.totalWords ?? unit.topics.length * 12;
           const masteredUnitWords = uSummary
