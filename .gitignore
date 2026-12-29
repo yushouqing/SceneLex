@@ -4,3 +4,5 @@ out/
 .superpowers/
 *.log
 .env*
+tsconfig.tsbuildinfo
+docs
